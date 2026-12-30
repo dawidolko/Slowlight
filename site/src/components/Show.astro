@@ -30,8 +30,8 @@ const names = JSON.stringify(Object.fromEntries((home ? scenes : [scene]).map(({
   <div class="show-text"><slot /></div>
   {!home && (
     <nav class="sides" aria-label={t.neighbours}>
-      <a href={scenePath(lang, before.id)} data-side="left" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{before.name}</span></a>
-      <a href={scenePath(lang, after.id)} data-side="right" rel="next"><span>{after.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a>
+      <a href={scenePath(lang, before.id)} data-side="left" rel="prev" aria-label={before.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{before.name}</span></a>
+      <a href={scenePath(lang, after.id)} data-side="right" rel="next" aria-label={after.name}><span>{after.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a>
     </nav>
   )}
   <button type="button" class="hold" data-motion><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /><path d="M8 5l11 7-11 7z" /></svg><span>{t.pause}</span></button>

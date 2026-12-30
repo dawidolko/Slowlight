@@ -36,7 +36,7 @@ export const ui = {
       all: 'All wallpapers',
       choose: 'Choose a wallpaper',
       colours: 'Colours',
-      hour: 'Hour of the day',
+      hour: 'Hour',
       sunrise: 'Sunrise',
       sunset: 'Sunset',
       day: 'Play a whole day',

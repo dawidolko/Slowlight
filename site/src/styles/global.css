@@ -284,7 +284,7 @@ img[data-first] {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: clamp(27rem, calc(100svh - 21rem), 56rem);
+  min-height: clamp(27rem, calc(100svh - 25.5rem), 56rem);
   background: #17141a;
   color: #fff;
 }
@@ -297,8 +297,15 @@ img[data-first] {
 .show-text {
   position: relative;
   padding: 5rem var(--edge) 2.25rem;
-  background: linear-gradient(to top, #000000c7, #000000a3 55%, #0000);
   pointer-events: none;
+}
+
+/* A shade under the text, as large as the picture, so that it has no edge. */
+.show .scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000000c7, #000000a3 45%, #0000 85%);
 }
 
 .show-text > * {
@@ -368,7 +375,6 @@ img[data-first] {
 
 .hold,
 .sides a {
-  position: absolute;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -389,6 +395,7 @@ img[data-first] {
 }
 
 .hold {
+  position: absolute;
   top: 1rem;
   right: var(--edge);
 }
@@ -402,16 +409,12 @@ img[data-first] {
   display: inline;
 }
 
-.sides a {
-  top: 42%;
-}
-
-.sides [data-side='left'] {
-  left: var(--edge);
-}
-
-.sides [data-side='right'] {
+.sides {
+  position: absolute;
   right: var(--edge);
+  bottom: 2.25rem;
+  display: flex;
+  gap: 0.6rem;
 }
 
 .controls {
@@ -540,6 +543,11 @@ img[data-first] {
   grid-template-columns: 1fr auto;
   align-items: center;
   column-gap: 1rem;
+}
+
+.day > label,
+.day-marks span {
+  white-space: nowrap;
 }
 
 .day > label {
@@ -1132,6 +1140,7 @@ figcaption {
 .render :is(input, select) {
   display: block;
   width: 100%;
+  height: 2.75rem;
 }
 
 .render p {
@@ -1144,7 +1153,7 @@ figcaption {
 .inner,
 .inner-head,
 .inner-wide {
-  max-width: 108rem;
+  max-width: 120rem;
   margin-inline: auto;
   padding-inline: var(--edge);
 }
@@ -1155,6 +1164,7 @@ figcaption {
 
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem clamp(2rem, 4vw, 5rem);
 }
 
@@ -1211,6 +1221,10 @@ figcaption {
 
 .group {
   margin-bottom: 2.75rem;
+}
+
+.prose .group h2 {
+  font-size: 1.6rem;
 }
 
 .question {
@@ -1365,6 +1379,20 @@ td {
   background: #000;
 }
 
+@media (max-width: 40rem) {
+  .chips > div {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 4px var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips label {
+    flex: none;
+  }
+}
+
 @media (max-width: 52rem) {
   .menu-button {
     display: inline-block;
@@ -1401,12 +1429,16 @@ td {
     margin-left: 0;
   }
 
+  .sides {
+    inset: 1rem auto auto var(--edge);
+  }
+
   .sides span {
     display: none;
   }
 
   .sides a {
-    top: 30%;
+    justify-content: center;
     padding: 0.3rem 0.65rem;
   }
 
@@ -1440,8 +1472,12 @@ td {
     display: flex;
   }
 
-  .show-text {
-    background: linear-gradient(80deg, #000000c7, #00000099 38%, #0000 68%);
+  .show .scene::after {
+    background: linear-gradient(80deg, #000000bf, #00000094 30%, #0000 62%);
+  }
+
+  .show-scene .scene::after {
+    background: radial-gradient(130% 130% at 0 100%, #000000c7, #00000080 35%, #0000 60%);
   }
 }
 
@@ -1557,8 +1593,11 @@ td {
   }
 
   .help {
+    position: sticky;
+    top: 1.5rem;
     grid-column: 3;
     grid-template-columns: minmax(0, 1fr);
+    align-self: start;
   }
 }
 

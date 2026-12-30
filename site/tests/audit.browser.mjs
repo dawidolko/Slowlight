@@ -29,19 +29,70 @@ async function open(options, path) {
   return { context, page }
 }
 
+async function audit(page, name) {
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  if (wide > 0) problems.push(`${name}: ${wide} px wider than the screen`)
+  if (!(await page.evaluate(() => 'axe' in globalThis))) await page.addScriptTag({ content: axe })
+  const found = await page.evaluate(async () => {
+    const { violations } = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })
+    return violations.map(({ id, nodes }) => `${id}, ${nodes.length} times, first ${nodes[0].target}`)
+  })
+  problems.push(...found.map((text) => `${name}: ${text}`))
+}
+
+const expect = (truth, text) => truth || problems.push(text)
+const small = { viewport: { width: 320, height: 640 }, reducedMotion: 'reduce', bypassCSP: true }
+
 for (const path of paths)
   for (const colorScheme of ['light', 'dark']) {
-    const { context, page } = await open({ viewport: { width: 320, height: 640 }, colorScheme, reducedMotion: 'reduce', bypassCSP: true }, path)
-    const wide = await page.evaluate(() => document.documentElement.scrollWidth)
-    if (wide > 320) problems.push(`${path} ${colorScheme}: ${wide} px wide at 320 px`)
-    await page.addScriptTag({ content: axe })
-    const found = await page.evaluate(async () => {
-      const { violations } = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })
-      return violations.map(({ id, nodes }) => `${id}, ${nodes.length} times, first ${nodes[0].target}`)
-    })
-    problems.push(...found.map((text) => `${path} ${colorScheme}: ${text}`))
+    const { context, page } = await open({ ...small, colorScheme }, path)
+    await audit(page, `${path} ${colorScheme}`)
     await context.close()
   }
+
+/* What a visitor does: choose, open the window with the command, filter, keep, go to the neighbour. */
+if (!only) {
+  if (folder) mkdirSync(folder, { recursive: true })
+  const picture = (page, name) => folder && page.screenshot({ path: join(folder, `${name}.png`) })
+  for (const width of [390, 1440]) {
+    const size = { ...small, viewport: { width, height: 844 } }
+    const { context, page } = await open(size, '/')
+    if (width === 390) {
+      await page.click('.menu-button')
+      expect(await page.isVisible('#menu'), 'the menu does not open')
+      await picture(page, 'menu-390')
+      await page.keyboard.press('Escape')
+    }
+    await page.click('.strip label:has([value=tideline])')
+    await page.waitForFunction(() => document.querySelectorAll('[name=palette]')[1]?.value === 'baltic')
+    await page.click('.colours label:has([value=baltic])')
+    await page.click('[data-use]')
+    const command = await page.textContent('[data-command]')
+    expect(command.includes('set tideline --palette baltic'), `the command is ${command}`)
+    expect(page.url().endsWith('?scene=tideline&palette=baltic'), `the address is ${page.url()}`)
+    await audit(page, `use ${width}`)
+    await picture(page, `use-${width}`)
+    await page.keyboard.press('Escape')
+    await page.reload()
+    expect(await page.isChecked('[value=tideline]'), 'a reload forgets the scene')
+
+    await page.goto(`${base}/wallpapers/?colour=green&light=night`)
+    const names = () => page.locator('[data-scene-card]:visible').count()
+    const green = await names()
+    expect(green > 2 && green < 10, `${green} green wallpapers`)
+    await page.locator('[data-keep]:visible').first().click()
+    await page.click('.chip:has([name=favourites])')
+    expect((await names()) === 1, 'the favourite is not kept')
+    await audit(page, `filters ${width}`)
+    await picture(page, `filters-${width}`)
+    await page.locator('[data-scene-card]:visible a').click()
+    await page.waitForURL(/palette=.*hour=/)
+    const before = page.url()
+    await page.keyboard.press('ArrowRight')
+    await page.waitForURL((url) => url.href !== before)
+    await context.close()
+  }
+}
 
 if (folder) {
   mkdirSync(folder, { recursive: true })
