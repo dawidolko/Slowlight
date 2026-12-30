@@ -24,7 +24,7 @@ jobs:
     defaults:
       run: { shell: bash }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - run: rustup toolchain install stable --profile minimal && rustup target add ${{ matrix.targets }}
       - name: Build
         run: for target in ${{ matrix.targets }}; do cargo build --locked --release -p slowlight --target $target; done
@@ -48,7 +48,7 @@ jobs:
         run: |
           pack/slowlight version
           pack/slowlight list > /dev/null
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: 'release-${{ matrix.name }}', path: out, compression-level: 0 }
 
   publish:
@@ -58,8 +58,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with: { pattern: release-*, path: out, merge-multiple: true }
       - name: Publish
         env:
