@@ -1,13 +1,39 @@
 ---
+/* The wallpapers side by side, on their own page with filters that work without a reload. */
 import { scenes } from '../data/site.js'
+import { ui } from '../data/ui.js'
 import Card from './Card.astro'
 
-const { lang, level, only = scenes.length } = Astro.props
+const { lang, level, only = scenes.length, filters = false } = Astro.props
+const t = ui[lang].filter
+const groups = [['mood', t.mood, t.moods], ['colour', t.colour, t.colours], ['light', t.light, t.lights]]
+const words = JSON.stringify({ count: t.count, none: t.none, noneKept: t.noneKept })
 ---
 
+{filters && (
+  <form class="filters" data-filters data-words={words} aria-label={t.label} hidden>
+    {groups.map(([name, label, values]) => (
+      <fieldset class="chips">
+        <legend>{label}</legend>
+        <div>
+          {Object.entries(values).map(([value, text], i) => (
+            <label><input type="radio" name={name} value={i ? value : ''} checked={i === 0} autocomplete="off" /><span>{name === 'colour' && i > 0 && <i class={`hue hue-${value}`} />}{text}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="filters-end">
+      <label class="chip"><input type="checkbox" name="favourites" value="1" autocomplete="off" /><span>{t.favourites}</span></label>
+      <button type="button" class="button quiet" data-surprise>{t.surprise}</button>
+      <p role="status" data-count></p>
+      <button type="button" class="plain" data-clear hidden>{t.clear}</button>
+    </div>
+  </form>
+)}
 <div class="gallery">
-  {scenes.slice(0, only).map((scene) => <Card lang={lang} scene={scene} level={level} />)}
+  {scenes.slice(0, only).map((scene) => <Card lang={lang} scene={scene} level={level} keep={filters} />)}
 </div>
 <script>
   import '../scripts/gallery.js'
+  import '../scripts/filters.js'
 </script>

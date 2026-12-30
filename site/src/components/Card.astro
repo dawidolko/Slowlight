@@ -3,16 +3,19 @@
 import { picture, scenePath, srcset } from '../data/site.js'
 import { ui } from '../data/ui.js'
 
-const { lang, scene, sizes = '(min-width: 60rem) 32vw, (min-width: 40rem) 50vw, 100vw', level = 'h3' } = Astro.props
+const { lang, scene, sizes = '(min-width: 60rem) 32vw, (min-width: 40rem) 50vw, 100vw', level = 'h3', keep = false } = Astro.props
 const Heading = level
 const [first] = scene.palettes
 ---
 
-<article class="card" data-scene-card={scene.id} data-hour={scene.hour}>
+<article class="card" data-scene-card={scene.id} data-hour={scene.hour} data-night={scene.night} data-moods={scene.moods.join(' ')} data-colours={JSON.stringify(scene.palettes.map(({ id }) => [id, scene.colours[id]]))}>
   <div class="card-picture scene" data-scene data-shape="wide">
     <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading="lazy" />
   </div>
   <Heading><a href={scenePath(lang, scene.id)}>{scene.name}</a></Heading>
   <p>{scene[lang].summary}</p>
   <p class="card-note">{ui[lang].card.palettes.replace('{count}', scene.palettes.length)}</p>
+  {keep && (
+    <button type="button" class="keep" data-keep aria-pressed="false" aria-label={ui[lang].filter.keep.replace('{name}', scene.name)} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.4 12.8a4.9 4.9 0 0 1 7-6.9l.6.7.6-.7a4.9 4.9 0 0 1 7 6.9z" /></svg></button>
+  )}
 </article>

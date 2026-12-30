@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { ui } from '../src/data/ui.js'
+import { wallpapers } from '../src/data/wallpapers.js'
 import { homeFor } from '../src/scripts/language.js'
 
 const dist = new URL('../dist/', import.meta.url).pathname
@@ -89,5 +91,20 @@ test('structured data parses, and texts have no em dash', () => {
   for (const { file, html } of pages) {
     for (const [, text] of html.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(text)
     assert.ok(!html.includes('—'), `${file}: em dash`)
+  }
+})
+
+test('both languages have the same texts', () => {
+  const keys = (value, path = '') => (value && typeof value === 'object' ? Object.entries(value).flatMap(([key, one]) => keys(one, `${path}.${key}`)) : [path])
+  assert.deepEqual(keys(ui.pl), keys(ui.en))
+})
+
+test('every wallpaper can be found with the filters', () => {
+  const index = JSON.parse(readFileSync(new URL('../src/generated/index.json', import.meta.url), 'utf8'))
+  for (const { id, palettes } of index) {
+    const { moods, colours } = wallpapers[id]
+    assert.ok(moods.length && moods.every((mood) => mood in ui.en.filter.moods), `${id}: moods`)
+    assert.deepEqual(Object.keys(colours).sort(), palettes.map((palette) => palette.id).sort(), `${id}: colours`)
+    assert.ok(Object.values(colours).every((colour) => colour in ui.en.filter.colours), `${id}: unknown colour`)
   }
 })

@@ -455,7 +455,7 @@ img[data-first] {
   font-size: 0.95rem;
 }
 
-:is(.strip, .colours, .segments) input {
+:is(.strip, .colours, .chips, .chip, .segments) input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -488,17 +488,22 @@ img[data-first] {
   margin-top: 0.75rem;
 }
 
-.colours > div {
+.colours > div,
+.chips > div {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.colours label {
+.colours label,
+.chips label,
+.chip {
   position: relative;
 }
 
-.colours label > span {
+.colours label > span,
+.chips label > span,
+.chip > span {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -509,17 +514,17 @@ img[data-first] {
   background: var(--page);
 }
 
-.colours label:hover > span {
+:is(.colours label, .chips label, .chip):hover > span {
   border-color: var(--ink);
 }
 
-.colours input:checked + span {
+:is(.colours, .chips, .chip) input:checked + span {
   border-color: var(--violet);
   box-shadow: inset 0 0 0 1px var(--violet);
   font-weight: 700;
 }
 
-.colours input:focus-visible + span,
+:is(.colours, .chips, .chip) input:focus-visible + span,
 .segments input:focus-visible + span {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -901,6 +906,97 @@ img[data-first] {
 
 .card .card-note {
   font-size: 0.95rem;
+}
+
+/* Filters of the gallery */
+
+.filters {
+  display: grid;
+  gap: 1rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-bottom: 2rem;
+}
+
+.chips legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+:is(.chips label, .chip) > span {
+  padding-inline: 0.8rem;
+}
+
+.hue {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #d9823b;
+}
+
+.hue-red {
+  background: #c2334d;
+}
+
+.hue-green {
+  background: #5c9a4e;
+}
+
+.hue-blue {
+  background: #2f74b5;
+}
+
+.hue-violet {
+  background: #9a78c9;
+}
+
+.hue-neutral {
+  background: linear-gradient(90deg, #e2dfda 50%, #6f6b70 50%);
+}
+
+.filters-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.filters-end p {
+  margin: 0;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.keep {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #17141ae0;
+  cursor: pointer;
+}
+
+.keep svg {
+  width: 1.45rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.keep:hover {
+  border-color: #fff;
+  background: #17141a;
+}
+
+.keep[aria-pressed='true'] svg {
+  fill: #fff;
 }
 
 .after {
@@ -1366,6 +1462,11 @@ td {
 }
 
 @media (min-width: 60rem) {
+  .filters {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
   .gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

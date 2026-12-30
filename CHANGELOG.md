@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The website is built around one live wallpaper: a strip of all scenes, their palettes and a slider for the hour, which plays through one day by itself on the first visit.
+- Every wallpaper has a full preview with its neighbours, an address that keeps the choice, and a window that writes the command for your system.
+- The gallery has filters by mood, colour and light, favourites kept in your browser, and "Surprise me".
+- FAQ and guides use the whole width: questions in groups with a search, and a table of what happens when.
+
 ## 0.1.0 (2026-12-30)
 
 The first version.

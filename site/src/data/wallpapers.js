@@ -1,9 +1,14 @@
-/* What the pages say about each wallpaper. `hour` is the light of its still, `night` a second one after dark. */
+/*
+ * What the pages say about each wallpaper. `hour` is the light of its still, `night` a second one after dark.
+ * `moods` and `colours` (one for each palette, chosen by eye) feed the filters of the gallery.
+ */
 
 export const wallpapers = {
   dunes: {
     hour: 18.6,
     night: 22.5,
+    moods: ['nature', 'minimal'],
+    colours: { erg: 'warm', namib: 'warm', 'white-sands': 'neutral', ash: 'neutral' },
     en: {
       title: 'Dunes: animated desert wallpaper for your desktop',
       description:
@@ -34,6 +39,8 @@ export const wallpapers = {
   tideline: {
     hour: 9,
     night: 22.5,
+    moods: ['nature', 'water'],
+    colours: { atlantic: 'blue', baltic: 'green', 'black-sand': 'blue' },
     en: {
       title: 'Tideline: animated beach and sea wallpaper',
       description:
@@ -64,6 +71,8 @@ export const wallpapers = {
   papercut: {
     hour: 9,
     night: 23,
+    moods: ['abstract', 'minimal'],
+    colours: { canyon: 'warm', lagoon: 'blue', orchard: 'green', 'paper-white': 'neutral' },
     en: {
       title: 'Papercut: animated paper layers wallpaper',
       description:
@@ -94,6 +103,8 @@ export const wallpapers = {
   aurora: {
     hour: 23,
     night: 13,
+    moods: ['nature', 'sky', 'water'],
+    colours: { tromso: 'green', 'solar-storm': 'red', glacier: 'blue' },
     en: {
       title: 'Aurora: animated northern lights wallpaper',
       description:
@@ -124,6 +135,8 @@ export const wallpapers = {
   contours: {
     hour: 10,
     night: 23,
+    moods: ['abstract', 'minimal'],
+    colours: { survey: 'neutral', ink: 'neutral', moss: 'green', blueprint: 'blue' },
     en: {
       title: 'Contours: animated topographic map wallpaper',
       description:
@@ -154,6 +167,8 @@ export const wallpapers = {
   pines: {
     hour: 7.3,
     night: 21.5,
+    moods: ['nature'],
+    colours: { karkonosze: 'warm', redwood: 'warm', taiga: 'violet' },
     en: {
       title: 'Pines: animated misty forest wallpaper',
       description:
@@ -184,6 +199,8 @@ export const wallpapers = {
   ink: {
     hour: 11,
     night: 23,
+    moods: ['abstract', 'water'],
+    colours: { indigo: 'blue', sumi: 'neutral', madder: 'red', verdigris: 'green' },
     en: {
       title: 'Ink: animated ink in water wallpaper',
       description:
@@ -214,6 +231,8 @@ export const wallpapers = {
   meadow: {
     hour: 18.8,
     night: 22,
+    moods: ['nature', 'sky'],
+    colours: { june: 'green', heather: 'violet', barley: 'warm' },
     en: {
       title: 'Meadow: animated grass and fireflies wallpaper',
       description:
@@ -244,6 +263,8 @@ export const wallpapers = {
   rain: {
     hour: 22,
     night: 12,
+    moods: ['city', 'water'],
+    colours: { city: 'blue', harbour: 'green', 'neon-arcade': 'violet' },
     en: {
       title: 'Rain: animated rain on window wallpaper',
       description:
@@ -274,6 +295,8 @@ export const wallpapers = {
   polaris: {
     hour: 23.5,
     night: 12,
+    moods: ['sky', 'minimal'],
+    colours: { observatory: 'blue', 'copper-plate': 'warm', cyanotype: 'blue' },
     en: {
       title: 'Polaris: animated night sky wallpaper',
       description:

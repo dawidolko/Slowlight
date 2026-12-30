@@ -25,8 +25,7 @@ const render = (id, palette, size, hour, file) => {
 for (const { id, palettes } of index) {
   const { hour, night } = wallpapers[id]
   for (const [i, palette] of palettes.entries()) {
-    const views = i === 0 ? [['', hour], ['-night', night]] : [['', hour]]
-    for (const [mark, at] of views) {
+    for (const [mark, at] of [['', hour], ['-night', night]]) {
       const name = `${out}/${id}-${palette.id}${mark}-animated-wallpaper`
       if (existsSync(`${name}-1280w.webp`)) continue
       const source = `${out}/source.png`
