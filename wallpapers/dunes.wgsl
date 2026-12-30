@@ -132,7 +132,7 @@ fn sky(p: vec2f, disc: f32) -> vec3f {
   return colour;
 }
 
-fn paint(p: vec2f, uv: vec2f) -> vec3f {
+fn view(p: vec2f, uv: vec2f) -> vec3f {
   let layer = baked(uv);
   if (layer.x < 0.0) { return sky(p, 1.0); }
   let above = sky(vec2f(p.x, HORIZON), 0.0);
@@ -147,4 +147,26 @@ fn paint(p: vec2f, uv: vec2f) -> vec3f {
   colour = mix(colour, tone(5), lifted * (0.16 + 0.22 * dusk()));
   let haze = 1.0 - exp(-pow(layer.x * 0.0125, 1.25));
   return mix(colour, above, haze * 0.93);
+}
+
+/* A crest is one step in depth, so only the few pixels on it are drawn five times and mixed. */
+fn paint(p: vec2f, uv: vec2f) -> vec3f {
+  let step = frame.size.zw * 0.75;
+  let depth = vec4f(
+    baked(uv + vec2f(step.x, step.y)).x,
+    baked(uv + vec2f(-step.x, step.y)).x,
+    baked(uv + vec2f(step.x, -step.y)).x,
+    baked(uv - step).x);
+  let near = min(min(depth.x, depth.y), min(depth.z, depth.w));
+  let far = max(max(depth.x, depth.y), max(depth.z, depth.w));
+  var colour = view(p, uv);
+  if (far - near > abs(far) * 0.06) {
+    let q = vec2f(step.x * 2.0 * aspect(), step.y * -2.0);
+    colour += view(p + q, uv + step);
+    colour += view(p + vec2f(-q.x, q.y), uv + vec2f(-step.x, step.y));
+    colour += view(p + vec2f(q.x, -q.y), uv + vec2f(step.x, -step.y));
+    colour += view(p - q, uv - step);
+    colour *= 0.2;
+  }
+  return colour;
 }

@@ -24,6 +24,11 @@ pub struct Shot<'a> {
     pub daylight: (f64, f64),
 }
 
+/* A still has the time for four samples a pixel, as long as the larger picture fits the card and its memory. */
+fn fine((width, height): (u32, u32), limit: u32) -> bool {
+    width.max(height) <= limit / 2 && u64::from(width) * u64::from(height) <= 3840 * 2160
+}
+
 pub struct Studio {
     gpu: Gpu,
     painter: Painter,
@@ -55,7 +60,8 @@ impl Studio {
             moment: shot.moment,
         };
         let view = picture.create_view(&Default::default());
-        self.painter.draw(&self.gpu, &view, shot.size, 1.0, &look, true);
+        let scale = if fine(shot.size, limit) { 2.0 } else { 1.0 };
+        self.painter.draw(&self.gpu, &view, shot.size, scale, &look, true);
         let row = (width * 4).next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT);
         let buffer = self.gpu.device.create_buffer(&BufferDescriptor {
             label: None,
@@ -145,7 +151,11 @@ pub fn gnome(
 }
 
 fn escape(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
 }
 
 fn gnome_timing(picture: &dyn Fn(u32) -> PathBuf) -> String {
@@ -193,6 +203,20 @@ fn script() -> String {
     text
 }
 
+/* In JSON a `<` can only be inside a string, where its escape means the same and cannot close the script. */
+fn web_page(title: &str, data: &serde_json::Value) -> String {
+    let (title, data) = (escape(title), data.to_string().replace('<', "\\u003c"));
+    format!(
+        "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n\
+         <meta name=\"viewport\" content=\"width=device-width\">\n<title>{title}, a Slowlight wallpaper</title>\n\
+         <style>html,body{{margin:0;height:100%;overflow:hidden;background:#000 url(preview.jpg) center/cover}}\
+         canvas{{display:block;width:100vw;height:100vh}}canvas[hidden]{{display:none}}</style>\n\
+         <canvas hidden role=\"img\" aria-label=\"{title}\"></canvas>\n\
+         <script type=\"application/json\" id=\"slowlight\">{data}</script>\n<script type=\"module\">\n{}</script>\n",
+        script()
+    )
+}
+
 pub fn web(wallpaper: &Wallpaper, palette: &Palette, daylight: (f64, f64), out: &Path) -> Result<PathBuf, String> {
     let write = |name: &str, text: String| {
         let path = out.join(name);
@@ -217,17 +241,6 @@ pub fn web(wallpaper: &Wallpaper, palette: &Palette, daylight: (f64, f64), out: 
             "glsl": { "present": glsl::present().map_err(|e| e.to_string())? },
         },
     });
-    let data = data.to_string().replace("</", "<\\/");
-    let title = escape(&wallpaper.title);
-    let page = format!(
-        "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n\
-         <meta name=\"viewport\" content=\"width=device-width\">\n<title>{title}, a Slowlight wallpaper</title>\n\
-         <style>html,body{{margin:0;height:100%;overflow:hidden;background:#000 url(preview.jpg) center/cover}}\
-         canvas{{display:block;width:100vw;height:100vh}}canvas[hidden]{{display:none}}</style>\n\
-         <canvas hidden role=\"img\" aria-label=\"{title}\"></canvas>\n\
-         <script type=\"application/json\" id=\"slowlight\">{data}</script>\n<script type=\"module\">\n{}</script>\n",
-        script()
-    );
     let titles: Vec<_> = wallpaper.palettes.iter().map(|palette| &palette.title).collect();
     let about = serde_json::json!({
         "AppVersion": "2.0.0.0", "Title": format!("Slowlight {}", wallpaper.title), "Thumbnail": "preview.jpg",
@@ -243,7 +256,7 @@ pub fn web(wallpaper: &Wallpaper, palette: &Palette, daylight: (f64, f64), out: 
     let pretty = |value| serde_json::to_string_pretty(&value).map_err(|e| e.to_string());
     write("LivelyInfo.json", pretty(about)?)?;
     write("LivelyProperties.json", pretty(knobs)?)?;
-    write("index.html", page)
+    write("index.html", web_page(&wallpaper.title, &data))
 }
 
 pub fn default_picture(wallpaper: &Wallpaper, palette: &Palette, size: (u32, u32)) -> PathBuf {
@@ -266,6 +279,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn stills_up_to_4k_get_four_samples_a_pixel() {
+        assert!(fine((3840, 2160), 16384));
+        assert!(fine((1290, 2796), 8192));
+        assert!(!fine((5120, 2880), 16384));
+        assert!(!fine((3840, 2160), 4096));
+    }
+
+    #[test]
     fn the_gnome_day_has_exactly_24_hours() {
         let xml = gnome_timing(&|hour| format!("/a & b/{:02}.jpg", hour % 24).into());
         let total: u32 =
@@ -280,5 +301,17 @@ mod tests {
         let script = script();
         assert!(script.contains("async function createPlayer"));
         assert!(!script.lines().any(|line| line.starts_with("import ") || line.starts_with("export ")));
+    }
+
+    #[test]
+    fn a_title_with_quotes_stays_inside_its_attribute() {
+        let title = "Say \"hi\" onclick=\"alert(1)\" 'now' <b>";
+        let page = web_page(title, &serde_json::json!({ "title": "</script><!--<script>" }));
+        let safe = "Say &quot;hi&quot; onclick=&quot;alert(1)&quot; &#39;now&#39; &lt;b&gt;";
+        assert!(page.contains(&format!("<canvas hidden role=\"img\" aria-label=\"{safe}\"></canvas>")));
+        assert!(page.contains(&format!("<title>{safe}, a Slowlight wallpaper</title>")));
+        assert!(!page.contains("onclick=\""));
+        assert_eq!(page.matches("<script").count(), 2);
+        assert_eq!(page.matches("</script>").count(), 2);
     }
 }
