@@ -1,3 +1,171 @@
-# Slowlight
+<p align="center">
+  <img src="docs/readme/banner.jpg" alt="Slowlight, drawn over its own wallpaper Dunes at sunset" width="100%">
+</p>
 
-Light animated wallpapers for Windows, macOS and Linux. The first version is being built; there is no release yet.
+<h1 align="center">Slowlight</h1>
+
+> Ten animated wallpapers that follow the hour of the day and stop when you cannot see them. One small program for Windows, macOS and Linux.
+
+Each wallpaper is a shader of one to two hundred lines, not a video. It draws at most 24 frames a second, sleeps between them, stops completely behind windows and on the lock screen, and draws one frame a minute on battery. No network access, no account, no statistics.
+
+[![CI](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml/badge.svg)](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dawidolko/Slowlight)](https://github.com/dawidolko/Slowlight/releases/latest)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-a800d1)](LICENSE)
+
+**[See them move in your browser](https://slowlight.dawidolko.pl)** | [Install guide](https://slowlight.dawidolko.pl/install/) | [Settings](https://slowlight.dawidolko.pl/settings/) | [Write your own](https://slowlight.dawidolko.pl/write-your-own/)
+
+![Four wallpapers going from sunrise to night](docs/readme/a-day-in-four-seconds.webp)
+
+A day in four seconds, for Dunes, Papercut, Aurora and Tideline. On your desktop the same day takes a day.
+
+## Install in 30 seconds
+
+**macOS**
+
+```bash
+curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-macos-universal.tar.gz | tar xz
+./slowlight set dunes && ./slowlight start
+```
+
+**Windows** (PowerShell)
+
+```powershell
+curl.exe -LO https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-windows-x64.zip
+tar -xf slowlight-windows-x64.zip
+.\slowlight.exe set dunes; .\slowlight.exe start
+```
+
+**Linux**
+
+```bash
+curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-linux-x64.tar.gz | tar xz
+./slowlight set dunes && ./slowlight start
+```
+
+`slowlight stop` ends it, `slowlight autostart on` starts it with your session. Your own desktop picture is never changed.
+
+> [!IMPORTANT]
+> **The programs are not signed**, because a certificate costs money every year.
+>
+> - macOS: a file fetched with `curl` opens normally. After a download with a browser, run `xattr -d com.apple.quarantine slowlight`, or choose Open Anyway in System Settings, Privacy & Security.
+> - Windows: if SmartScreen appears, choose More info, then Run anyway.
+> - Every release has `SHA256SUMS.txt`, and `cargo install --git https://github.com/dawidolko/Slowlight slowlight` builds it from source.
+
+## The wallpapers
+
+| | | |
+| --- | --- | --- |
+| [![Dunes](docs/readme/dunes.webp)](https://slowlight.dawidolko.pl/wallpapers/dunes/) **Dunes** Shadows as long as the hour makes them | [![Tideline](docs/readme/tideline.webp)](https://slowlight.dawidolko.pl/wallpapers/tideline/) **Tideline** Foam that runs up the sand and slides back | [![Papercut](docs/readme/papercut.webp)](https://slowlight.dawidolko.pl/wallpapers/papercut/) **Papercut** Nine sheets of paper under one sun |
+| [![Aurora](docs/readme/aurora.webp)](https://slowlight.dawidolko.pl/wallpapers/aurora/) **Aurora** Curtains of light over a frozen ridge | [![Contours](docs/readme/contours.webp)](https://slowlight.dawidolko.pl/wallpapers/contours/) **Contours** A map of land that never stops forming | [![Pines](docs/readme/pines.webp)](https://slowlight.dawidolko.pl/wallpapers/pines/) **Pines** Mist moving between ridges of trees |
+| [![Ink](docs/readme/ink.webp)](https://slowlight.dawidolko.pl/wallpapers/ink/) **Ink** Two inks folding into still water | [![Meadow](docs/readme/meadow.webp)](https://slowlight.dawidolko.pl/wallpapers/meadow/) **Meadow** Wind by day, fireflies after dark | [![Rain](docs/readme/rain.webp)](https://slowlight.dawidolko.pl/wallpapers/rain/) **Rain** Each drop holds the street upside down |
+| [![Polaris](docs/readme/polaris.webp)](https://slowlight.dawidolko.pl/wallpapers/polaris/) **Polaris** The sky at its real speed | | |
+
+Each one has three or four palettes, 34 in all, and each palette has a day, a dusk and a night. Free stills in 4K and in a phone size are on the pages of the wallpapers.
+
+## How it stays light
+
+| Moment | What it does |
+| --- | --- |
+| Windows cover a screen | That screen stops. Other screens go on |
+| Locked, or the display sleeps | Everything stops |
+| On battery | One frame a minute, so the light still follows the hour. You can choose half or full speed |
+| Between frames | Sleeps until the exact time of the next one. There is no busy loop |
+| Costly parts, such as the terrain of Dunes | Drawn once a minute, in 32 strips over 32 frames |
+| A frame takes more than 4 ms of the graphics card | Draws a smaller picture and enlarges it carefully |
+
+<!-- measured:start -->
+<!-- measured:end -->
+
+Measure your own computer with `slowlight measure`. The long version is in [How it stays light](https://slowlight.dawidolko.pl/how-it-stays-light/).
+
+## Tested on
+
+CI starts the real program on every push, takes a picture of the desktop and fails if the wallpaper does not stop under a window.
+
+| System | Started by | Result |
+| --- | --- | --- |
+| Windows Server 2025, build 26100, the same shell as Windows 11 24H2 | CI, software renderer | Behind the icons, stops when covered |
+| macOS 26, Apple silicon | CI, virtual graphics card | Under the icons and the Dock, stops when covered |
+| Ubuntu 26.04, X11 with Openbox | CI, software renderer | Under the windows, stops when covered |
+| Ubuntu 26.04, Wayland with Sway, two outputs, one scaled 1.25 | CI, software renderer | On the background layer, stops when covered |
+| Hyprland, KDE Plasma, Xfce, Cinnamon, Windows 10, Mac with Intel | nobody yet | [Tell us how it went](https://github.com/dawidolko/Slowlight/issues/new?template=works_or_not.md) |
+
+**GNOME on Wayland** gives programs no place behind the icons, so nothing can move there. `slowlight export gnome dunes` saves 24 pictures and the timed XML that GNOME blends through the day by itself.
+
+## Compared with others
+
+| | Slowlight | [Lively](https://github.com/lively-community/lively) | [Wallpaper Engine](https://www.wallpaperengine.io) | [Plash](https://github.com/sindresorhus/Plash) | [Hidamari](https://github.com/jeffshee/hidamari) |
+| --- | --- | --- | --- | --- | --- |
+| Systems | Windows, macOS, Linux | Windows | Windows, Android | macOS | Linux |
+| Shows | shaders | videos, web, shaders | scenes, videos, web | web pages | videos, web |
+| Choice | ten, and your own | large | huge | any website | your videos |
+| Settings window | no | yes | yes | yes | yes |
+| Price | free, MIT | free, GPL-3.0 | paid | free | free, GPL-3.0 |
+
+Read on 30 December 2026. If you want videos or a big library, Lively and Wallpaper Engine are the better choice. More in the [comparison](https://slowlight.dawidolko.pl/compare/) and in [research.md](docs/research.md).
+
+## Your own wallpaper is one file
+
+```wgsl
+/*
+Two sentences about the idea.
+---
+title = "Hills"
+summary = "One sentence about what it shows."
+fps = 24
+
+[[palette]]
+id = "plain"
+title = "Plain"
+day =   ["#cfe3ea", "#f4efe2", "#d98a4b", "#7a4a35", "#fff3d6", "#2f4a52"]
+dusk =  ["#54557a", "#e8a878", "#c96a3e", "#553040", "#ffd9a0", "#2a2c44"]
+night = ["#0b1020", "#1c2440", "#8a5a3c", "#1a1420", "#ffcf8a", "#080a14"]
+*/
+
+fn paint(p: vec2f, uv: vec2f) -> vec3f {
+  let sky = mix(tone(1), tone(0), uv.y);
+  let hill = soft(vec2f(p.x * 0.7 + seconds() * 0.004, 3.0)) * 0.3 - 0.3;
+  return mix(tone(3), sky, smoothstep(0.0, 2.0 * pixel(), p.y - hill));
+}
+```
+
+```bash
+slowlight run --window --wallpaper hills.wgsl
+```
+
+It changes each time you save. There is a [live editor](https://slowlight.dawidolko.pl/write-your-own/) in the browser too. To share it, put the file in `wallpapers/` and open a pull request; nothing has to be registered. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Inside
+
+| Part | Made with |
+| --- | --- |
+| Engine | Rust, [wgpu](https://wgpu.rs) on Metal, Direct3D 12, Vulkan or OpenGL |
+| Windows | [winit](https://github.com/rust-windowing/winit) on macOS, Windows and X11, the [layer shell](https://github.com/Smithay/client-toolkit) on Wayland |
+| Website | [Astro](https://astro.build), the same shaders through WebGPU, or WebGL 2 with GLSL written by [naga](https://github.com/gfx-rs/wgpu/tree/trunk/naga) |
+
+```text
+wallpapers/      one .wgsl file for each wallpaper
+shaders/         functions that every wallpaper may call, and the last pass
+crates/scenes/   headers, palettes, clock, shader check, GLSL
+crates/app/      the program
+web/             the player for browsers and for Lively and Plash
+site/            the website, in English and Polish
+.docs/           architecture, roadmap, known weak points
+```
+
+```bash
+cargo run --release -p slowlight -- run --window
+cargo test --workspace
+```
+
+## Accessibility
+
+The website is made for WCAG 2.2 AA: everything works from the keyboard, each motion has a pause, and with reduced motion you see stills. On the desktop, `--still` or `still = true` leaves only the light of the hour.
+
+## Support
+
+If Slowlight is on your desktop, you can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [buycoffee.to](https://buycoffee.to/dawidolko). A star or a report from a desktop that is not in the table helps too.
+
+## Licence
+
+[MIT](LICENSE), code, wallpapers and stills. Copyright 2026 Dawid Olko.
