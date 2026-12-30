@@ -71,7 +71,7 @@ Each one has three or four palettes, 34 in all, and each palette has a day, a du
 | On battery | One frame a minute, so the light still follows the hour. You can choose half or full speed |
 | Between frames | Sleeps until the exact time of the next one. There is no busy loop |
 | Costly parts, such as the terrain of Dunes | Drawn once a minute, in 32 strips over 32 frames |
-| A frame takes more than 4 ms of the graphics card | Draws a smaller picture and enlarges it carefully |
+| The graphics card works more than a fifth of the time | Draws a smaller picture and enlarges it carefully |
 
 <!-- measured:start -->
 <!-- measured:end -->

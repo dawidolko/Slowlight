@@ -25,7 +25,7 @@ pub struct Config {
     pub palette: String,
     pub fps: u32,
     pub scale: f64,
-    pub gpu_budget: f64,
+    pub gpu_share: f64,
     pub pause_when_covered: bool,
     pub on_battery: OnBattery,
     pub still: bool,
@@ -54,7 +54,7 @@ impl Default for Config {
             palette: String::new(),
             fps: 24,
             scale: 0.0,
-            gpu_budget: 4.0,
+            gpu_share: 0.2,
             pause_when_covered: true,
             on_battery: OnBattery::Still,
             still: false,
@@ -99,6 +99,15 @@ impl Config {
             return Err("sunset has to be at least an hour after sunrise".into());
         }
         Ok((sunrise, sunset))
+    }
+
+    /*
+     * Milliseconds that one frame may take. It is a share of the time between two
+     * frames, because a card with little to do lowers its clock and then every
+     * frame takes longer without costing more power.
+     */
+    pub fn frame_budget(&self, wallpaper_fps: u32) -> f64 {
+        self.gpu_share.clamp(0.01, 1.0) * 1000.0 / f64::from(self.fps.min(wallpaper_fps).max(1))
     }
 
     /* The wallpaper and the palette of one screen at this hour, counted in hours since 1970. */
@@ -209,6 +218,14 @@ pub fn pick<'a>(wallpaper: &'a Wallpaper, palette: &str) -> Result<&'a Palette, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_budget_is_a_share_of_the_time_between_frames() {
+        let config = Config { fps: 24, gpu_share: 0.2, ..Config::default() };
+        assert!((config.frame_budget(24) - 8.333).abs() < 0.001);
+        assert!((config.frame_budget(12) - 16.667).abs() < 0.001);
+        assert!((config.frame_budget(60) - 8.333).abs() < 0.001);
+    }
 
     #[test]
     fn the_first_file_equals_the_defaults() {

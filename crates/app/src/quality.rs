@@ -45,7 +45,7 @@ impl Quality {
             return;
         }
         let growth = (STEPS[self.step - 1] / STEPS[self.step]).powi(2);
-        if milliseconds * growth < self.budget * 0.8 {
+        if milliseconds * growth < self.budget * 0.5 {
             self.fast += 1;
             if self.fast >= FAST_RUN {
                 self.step -= 1;

@@ -48,8 +48,8 @@ fn chosen(config: &Config, name: &str) -> Result<(Wallpaper, Palette), String> {
     Ok((wallpaper, palette))
 }
 
-fn quality(config: &Config) -> Quality {
-    Quality::new((config.scale > 0.0).then_some(config.scale), config.gpu_budget)
+fn quality(config: &Config, wallpaper: &Wallpaper) -> Quality {
+    Quality::new((config.scale > 0.0).then_some(config.scale), config.frame_budget(wallpaper.fps))
 }
 
 impl Screen {
@@ -79,6 +79,7 @@ impl Screen {
         let (wallpaper, palette) = chosen(config, &name)?;
         let painter = Painter::new(gpu, &wallpaper, format);
         let mode = mode(config, wallpaper.fps, Situation::default());
+        let start = quality(config, &wallpaper);
         Ok(Self {
             name,
             situation: Situation::default(),
@@ -89,7 +90,7 @@ impl Screen {
             wallpaper,
             palette,
             painter,
-            quality: quality(config),
+            quality: start,
             mode,
             due: Instant::now(),
             frozen: None,
@@ -114,7 +115,7 @@ impl Screen {
         }
         self.wallpaper = wallpaper;
         self.palette = palette;
-        self.quality = quality(config);
+        self.quality = quality(config, &self.wallpaper);
         self.due = Instant::now();
         Ok(())
     }

@@ -30,7 +30,7 @@ Wydmy, góry i las są drogie w liczeniu, ale zmieniają się tylko ze słońcem
 
 Miękkie rzeczy, takie jak mgła, piasek i woda, nie potrzebują każdego piksela. Scena zaczyna od 75% szerokości i wysokości, czyli 56% pikseli, i jest powiększana filtrem, który zachowuje ostre krawędzie. Drobny szum, mniejszy niż jeden stopień koloru, ukrywa pasy, które byłoby widać na łagodnym przejściu.
 
-Silnik pyta kartę graficzną, ile trwała każda klatka. Jeśli klatka potrzebuje więcej niż 4 ms, obraz zmniejsza się o jeden stopień. Rośnie z powrotem dopiero wtedy, gdy większy rozmiar na pewno się zmieści, więc nie skacze między dwoma.
+Silnik pyta kartę graficzną, ile trwała każda klatka. Jeśli karta pracuje dłużej niż jedną piątą czasu między klatkami, obraz zmniejsza się o jeden stopień. To część czasu, a nie liczba milisekund, bo karta, która ma mało pracy, zwalnia zegar i tę samą klatkę rysuje dłużej. Rośnie z powrotem dopiero wtedy, gdy większy rozmiar na pewno się zmieści, więc nie skacze między dwoma.
 
 ## 5. Wybrać właściwą kartę graficzną
 

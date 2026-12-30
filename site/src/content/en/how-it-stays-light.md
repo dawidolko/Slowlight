@@ -30,7 +30,7 @@ The dunes, the mountains and the forest are costly to compute, but they change o
 
 Soft things such as mist, sand and water do not need every pixel. The scene starts at 75% of the width and height, which is 56% of the pixels, and is enlarged with a filter that keeps edges sharp. Fine noise, smaller than one step of colour, hides the bands that a slow gradient would show.
 
-The engine asks the graphics card how long each frame took. If a frame needs more than 4 ms, the picture becomes smaller by one step. It grows back only when the larger size would clearly fit, so it does not swing between two sizes.
+The engine asks the graphics card how long each frame took. If the card works more than a fifth of the time between two frames, the picture becomes smaller by one step. It is a share and not a number of milliseconds, because a card with little to do lowers its clock and takes longer for the same frame. It grows back only when the larger size would clearly fit, so it does not swing between two sizes.
 
 ## 5. Use the right graphics card
 

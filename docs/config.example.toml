@@ -9,11 +9,12 @@ palette = ""
 # The most frames a second. A wallpaper may ask for fewer, never for more.
 fps = 24
 
-# Size of the drawn picture against the screen, 0.2 to 1. 0 adjusts it by itself to gpu_budget.
+# Size of the drawn picture against the screen, 0.2 to 1. 0 adjusts it by itself to gpu_share.
 scale = 0.0
 
-# Milliseconds of graphics time one frame may take before the picture is drawn smaller.
-gpu_budget = 4.0
+# The part of the time between two frames that the graphics card may work, 0.01 to 1.
+# At 24 frames a second 0.2 is 8 milliseconds. Above it the picture is drawn smaller.
+gpu_share = 0.2
 
 # Stop completely while windows cover a screen. Every screen is judged on its own.
 pause_when_covered = true

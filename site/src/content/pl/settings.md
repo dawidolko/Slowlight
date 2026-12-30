@@ -34,7 +34,7 @@ Działająca tapeta czyta ustawienia ponownie w ciągu sekundy od zapisania plik
 | `palette = ""` | Puste oznacza pierwszą paletę |
 | `fps = 24` | Górna granica. Tapeta może prosić o mniej |
 | `scale = 0.0` | Rozmiar rysowanego obrazu względem ekranu. `0.0` zostawia wybór silnikowi |
-| `gpu_budget = 4.0` | Ile milisekund karty graficznej może zająć klatka, gdy wybiera silnik |
+| `gpu_share = 0.2` | Jaką część czasu między klatkami może pracować karta graficzna, gdy wybiera silnik |
 | `pause_when_covered = true` | Brak klatek, gdy okna zasłaniają ekran |
 | `on_battery = "still"` | `still`: jedna klatka na minutę. `slow`: połowa prędkości. `run`: bez zmian |
 | `still = false` | `true` zawsze rysuje jedną klatkę na minutę |

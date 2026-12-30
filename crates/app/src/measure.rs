@@ -33,7 +33,7 @@ pub fn measure(
     let gpu = Gpu::new(gpu::instance(None), None)?;
     let format = TextureFormat::Bgra8Unorm;
     let mut painter = Painter::new(&gpu, wallpaper, format);
-    let mut quality = Quality::new((config.scale > 0.0).then_some(config.scale), config.gpu_budget);
+    let mut quality = Quality::new((config.scale > 0.0).then_some(config.scale), config.frame_budget(wallpaper.fps));
     let view = gpu.texture(size, format, TextureUsages::empty()).create_view(&Default::default());
     let (sunrise, sunset) = config.daylight()?;
     let fps = config.fps.min(wallpaper.fps).max(1);

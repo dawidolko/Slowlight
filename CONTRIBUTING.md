@@ -10,7 +10,7 @@ The most welcome contribution is a wallpaper. It is one file.
 4. Run `cargo test -p slowlight-scenes`. The tests find the new file by themselves.
 5. Open a pull request with a still for the day and one for the night: `slowlight still <your-id> --hour 13`.
 
-What we look at: is it calm, can icons be read on it, does it look right at 8, 13, 19 and 23 o'clock, and does `slowlight measure` stay under about 4 ms on an integrated graphics card. It has to be your own work. Shaders from Shadertoy or other projects cannot be accepted, also when changed.
+What we look at: is it calm, can icons be read on it, does it look right at 8, 13, 19 and 23 o'clock, and does `slowlight measure` keep the drawn size at 0.55 or more on an integrated graphics card. It has to be your own work. Shaders from Shadertoy or other projects cannot be accepted, also when changed.
 
 ## Report how it runs on your system
 

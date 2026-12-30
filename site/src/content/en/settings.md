@@ -34,7 +34,7 @@ A running wallpaper reads its settings again within a second after you save them
 | `palette = ""` | Empty means the first palette |
 | `fps = 24` | The upper limit. A wallpaper may ask for less |
 | `scale = 0.0` | Size of the drawn picture against the screen. `0.0` lets the engine choose |
-| `gpu_budget = 4.0` | Milliseconds of the graphics card that a frame may take when the engine chooses |
+| `gpu_share = 0.2` | The part of the time between two frames that the graphics card may work when the engine chooses |
 | `pause_when_covered = true` | No frames while windows cover the screen |
 | `on_battery = "still"` | `still`: one frame a minute. `slow`: half the speed. `run`: no change |
 | `still = false` | `true` draws one frame a minute, always |
