@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
+import sharp from 'sharp'
 import { dist, launch, serve } from './serve.mjs'
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
@@ -49,6 +50,42 @@ for (const path of paths)
     await audit(page, `${path} ${colorScheme}`)
     await context.close()
   }
+
+/* White text over the lightest wallpapers at noon: the picture behind it must stay dark enough. */
+async function behind(page, name) {
+  await page.waitForTimeout(1500)
+  const boxes = await page.evaluate(() => [...document.querySelectorAll('.show-text :is(h1, p:not(.actions))')].map((one) => {
+    const range = document.createRange()
+    range.selectNodeContents(one)
+    const { x, y, width, height } = range.getBoundingClientRect()
+    return { left: Math.ceil(x), top: Math.ceil(y), width: Math.floor(width), height: Math.floor(height) }
+  }))
+  await page.addStyleTag({ content: '.show-text { visibility: hidden }' })
+  const shot = await page.screenshot()
+  for (const box of boxes) {
+    const pixels = await sharp(shot).extract(box).removeAlpha().raw().toBuffer()
+    const light = []
+    for (let i = 0; i < pixels.length; i += 3) {
+      const [r, g, b] = [0, 1, 2].map((k) => ((pixels[i + k] / 255 + 0.055) / 1.055) ** 2.4)
+      light.push(0.2126 * r + 0.7152 * g + 0.0722 * b)
+    }
+    const contrast = 1.05 / (light.sort((a, b) => a - b)[Math.floor(light.length * 0.99)] + 0.05)
+    if (contrast < 4.5) problems.push(`${name}: text at ${box.top} px has a contrast of ${contrast.toFixed(2)}`)
+  }
+}
+
+if (!only)
+  for (const width of [390, 1440, 1920])
+    for (const path of ['/?scene=ink&palette=sumi&hour=12', '/?scene=contours&hour=12', '/wallpapers/contours/?hour=12', '/wallpapers/papercut/?palette=paper-white&hour=12']) {
+      const { context, page } = await open({ ...small, viewport: { width, height: 900 } }, path)
+      await behind(page, `${path} ${width}`)
+      if (folder && width !== 1920) {
+        mkdirSync(folder, { recursive: true })
+        await page.addStyleTag({ content: '.show-text { visibility: visible !important }' })
+        await page.screenshot({ path: join(folder, `light-${path.replaceAll(/[^a-z]+/g, '-')}-${width}.png`) })
+      }
+      await context.close()
+    }
 
 /* What a visitor does: choose, open the window with the command, filter, keep, go to the neighbour. */
 if (!only) {

@@ -300,12 +300,19 @@ img[data-first] {
   pointer-events: none;
 }
 
-/* A shade under the text, as large as the picture, so that it has no edge. */
+/*
+ * A shade under the text, as large as the picture, so that it has no edge. At
+ * 0.58 white text keeps 4.5:1 on a white wallpaper; a browser test measures it.
+ */
 .show .scene::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #000000c7, #000000a3 45%, #0000 85%);
+  background: linear-gradient(to top, #000000b3, #0000009c 85%, #0000);
+}
+
+.show-scene .scene::after {
+  background: linear-gradient(to top, #000000b3, #0000009c 68%, #0000);
 }
 
 .show-text > * {
@@ -1473,11 +1480,12 @@ td {
   }
 
   .show .scene::after {
-    background: linear-gradient(80deg, #000000bf, #00000094 30%, #0000 62%);
+    background: linear-gradient(90deg, #000000ad, #0000009c calc(var(--edge) + 34rem), #0000 calc(var(--edge) + 64rem));
+    mask-image: linear-gradient(to top, #000 82%, #0004);
   }
 
   .show-scene .scene::after {
-    background: radial-gradient(130% 130% at 0 100%, #000000c7, #00000080 35%, #0000 60%);
+    mask-image: linear-gradient(to top, #000 55%, #0000);
   }
 }
 
