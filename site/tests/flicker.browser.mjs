@@ -48,9 +48,10 @@ async function film(page, go) {
 async function brightness(frames, box, width) {
   const values = []
   for (const { at, data } of frames) {
-    const { width: real } = await sharp(data).metadata()
+    const { width: real, height: tall } = await sharp(data).metadata()
     const k = real / width
-    const area = { left: Math.ceil(box.x * k), top: Math.ceil(box.y * k), width: Math.floor(box.width * k) - 1, height: Math.floor(box.height * k) - 1 }
+    const [left, top] = [Math.ceil(box.x * k), Math.ceil(box.y * k)]
+    const area = { left, top, width: Math.min(real - left, Math.floor(box.width * k)), height: Math.min(tall - top, Math.floor(box.height * k)) }
     const { channels } = await sharp(await sharp(data).removeAlpha().extract(area).png().toBuffer()).stats()
     values.push({ at, light: channels.reduce((sum, { mean }) => sum + mean, 0) / 765 })
   }
@@ -60,7 +61,7 @@ async function brightness(frames, box, width) {
 let failed = 0
 for (const path of ['/', '/wallpapers/rain/'])
   for (const [width, height] of [[1440, 900], [390, 844]])
-    for (const hour of [13, 19.25, 23]) {
+    for (const hour of [13, 19.4, 23]) {
       const context = await browser.newContext({ viewport: { width, height } })
       await context.addInitScript(prepare, hour)
       const page = await context.newPage()

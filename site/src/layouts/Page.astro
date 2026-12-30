@@ -23,6 +23,7 @@ const policy =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     {[head, text].map((file) => <link rel="preload" href={file} as="font" type="font/woff2" crossorigin />)}
+    {!bare && <link rel="expect" href="#ready" blocking="render" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     {hidden ? <meta name="robots" content="noindex" /> : (
@@ -66,6 +67,7 @@ const policy =
           <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
         </header>
         <main id="content"><slot /></main>
+        <span id="ready"></span>
         <footer class="bottom">
           <div>
             <p>{t.footer.text}</p>

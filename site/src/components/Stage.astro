@@ -18,7 +18,7 @@ const glyphs = [
 <div class:list={['stage', desktop && 'with-desktop']} data-stage data-wallpaper={scene.id} data-system={desktop ? 'macos' : undefined}>
   <div class="scene" data-scene data-hours={first}>
     <img data-first alt={desktop ? '' : scene[lang].alt} fetchpriority="high" />
-    <noscript><img src={hourPicture(scene.id, 18.5, 'wide')} alt={scene[lang].alt} width="1600" height="900" /></noscript>
+    <noscript><img src={hourPicture(scene.id, 18.25, 'wide')} alt={scene[lang].alt} width="1600" height="900" /></noscript>
   </div>
   <script is:inline set:html={script} />
   {desktop && (
