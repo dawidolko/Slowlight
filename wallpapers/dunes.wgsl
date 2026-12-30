@@ -149,24 +149,19 @@ fn view(p: vec2f, uv: vec2f) -> vec3f {
   return mix(colour, above, haze * 0.93);
 }
 
-/* A crest is one step in depth, so only the few pixels on it are drawn five times and mixed. */
+/* A crest is a jump in depth. Only the few pixels on it are mixed with their four neighbours. */
 fn paint(p: vec2f, uv: vec2f) -> vec3f {
-  let step = frame.size.zw * 0.75;
-  let depth = vec4f(
-    baked(uv + vec2f(step.x, step.y)).x,
-    baked(uv + vec2f(-step.x, step.y)).x,
-    baked(uv + vec2f(step.x, -step.y)).x,
-    baked(uv - step).x);
+  let x = vec2f(frame.size.z, 0.0);
+  let y = vec2f(0.0, frame.size.w);
+  let depth = vec4f(baked(uv + x).x, baked(uv - x).x, baked(uv + y).x, baked(uv - y).x);
   let near = min(min(depth.x, depth.y), min(depth.z, depth.w));
   let far = max(max(depth.x, depth.y), max(depth.z, depth.w));
   var colour = view(p, uv);
   if (far - near > abs(far) * 0.06) {
-    let q = vec2f(step.x * 2.0 * aspect(), step.y * -2.0);
-    colour += view(p + q, uv + step);
-    colour += view(p + vec2f(-q.x, q.y), uv + vec2f(-step.x, step.y));
-    colour += view(p + vec2f(q.x, -q.y), uv + vec2f(step.x, -step.y));
-    colour += view(p - q, uv - step);
-    colour *= 0.2;
+    let right = vec2f(x.x * 2.0 * aspect(), 0.0);
+    let down = vec2f(0.0, y.y * -2.0);
+    let around = view(p + right, uv + x) + view(p - right, uv - x) + view(p + down, uv + y) + view(p - down, uv - y);
+    colour = (colour * 2.0 + around) / 6.0;
   }
   return colour;
 }
