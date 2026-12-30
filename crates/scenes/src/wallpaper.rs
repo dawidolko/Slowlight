@@ -108,7 +108,9 @@ mod tests {
 
     #[test]
     fn every_wallpaper_is_complete() {
-        assert_eq!(built_in().len(), 10);
+        let folder = std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../wallpapers")).unwrap();
+        let files = folder.filter(|file| file.as_ref().unwrap().path().extension().is_some_and(|e| e == "wgsl"));
+        assert_eq!(built_in().len(), files.count());
         for wallpaper in built_in() {
             assert!((3..=4).contains(&wallpaper.palettes.len()), "{}", wallpaper.id);
             assert!(wallpaper.summary.len() <= 110, "{}", wallpaper.id);
