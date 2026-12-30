@@ -52,8 +52,9 @@ struct Timer {
 }
 
 const FREE: u8 = 0;
-const WAITING: u8 = 1;
-const READY: u8 = 2;
+const BUSY: u8 = 1;
+const DRAWN: u8 = 2;
+const READY: u8 = 3;
 
 pub struct Painter {
     module: ShaderModule,
@@ -183,6 +184,12 @@ impl Painter {
         gpu.queue.write_buffer(&self.present, 0, bytemuck::cast_slice(&present));
 
         let mut encoder = gpu.device.create_command_encoder(&Default::default());
+        let timer = self.timer.as_ref().filter(|timer| timer.state.load(Relaxed) == FREE);
+        let mut start = timer.map(|timer| RenderPassTimestampWrites {
+            query_set: &timer.queries,
+            beginning_of_pass_write_index: Some(0),
+            end_of_pass_write_index: None,
+        });
         let group = Self::scene_group(gpu, &self.uniforms[0], &self.empty);
         if let Some(baked) = &mut sized.baked {
             let first = baked.fresh.is_none() || whole_bake;
@@ -192,7 +199,7 @@ impl Painter {
                 let (top, height) = if first { (0, size.1) } else { (baked.strip * rows, rows) };
                 if top < size.1 {
                     let view = baked.back.create_view(&Default::default());
-                    let mut pass = begin(&mut encoder, &view, top == 0, None);
+                    let mut pass = begin(&mut encoder, &view, top == 0, start.take());
                     pass.set_pipeline(&baked.pipeline);
                     pass.set_bind_group(0, &group, &[]);
                     pass.set_scissor_rect(0, top, size.0, height.min(size.1 - top));
@@ -207,17 +214,11 @@ impl Painter {
             }
         }
 
-        let timer = self.timer.as_ref().filter(|timer| timer.state.load(Relaxed) == FREE);
         let layer = sized.baked.as_ref().map_or(&self.empty, |baked| &baked.front);
         for i in 0..frames {
             let view = sized.scenes[i].create_view(&Default::default());
             let group = Self::scene_group(gpu, &self.uniforms[i], layer);
-            let stamp = timer.filter(|_| i == 0).map(|timer| RenderPassTimestampWrites {
-                query_set: &timer.queries,
-                beginning_of_pass_write_index: Some(0),
-                end_of_pass_write_index: None,
-            });
-            let mut pass = begin(&mut encoder, &view, true, stamp);
+            let mut pass = begin(&mut encoder, &view, true, start.take());
             pass.set_pipeline(&self.scene);
             pass.set_bind_group(0, &group, &[]);
             pass.draw(0..3, 0..1);
@@ -245,24 +246,40 @@ impl Painter {
             pass.set_bind_group(0, &group, &[]);
             pass.draw(0..3, 0..1);
         }
-        if let Some(timer) = timer {
-            encoder.resolve_query_set(&timer.queries, 0..2, &timer.resolve, 0);
-            encoder.copy_buffer_to_buffer(&timer.resolve, 0, &timer.read, 0, 16);
-        }
         gpu.queue.submit([encoder.finish()]);
         if let Some(timer) = timer {
-            timer.state.store(WAITING, Relaxed);
+            timer.state.store(BUSY, Relaxed);
             let state = timer.state.clone();
-            timer.read.map_async(MapMode::Read, .., move |answer| {
-                state.store(if answer.is_ok() { READY } else { FREE }, Relaxed);
-            });
+            gpu.queue.on_submitted_work_done(move || state.store(DRAWN, Relaxed));
         }
     }
 
-    /* Milliseconds of graphics time of an earlier frame, once for each measured frame. */
+    /*
+     * Metal does not wait for a pass before it copies the times of that pass, so
+     * the copy is a submission of its own, made once the card says the frame is done.
+     */
+    fn collect(timer: &Timer, gpu: &Gpu) {
+        let mut encoder = gpu.device.create_command_encoder(&Default::default());
+        encoder.resolve_query_set(&timer.queries, 0..2, &timer.resolve, 0);
+        encoder.copy_buffer_to_buffer(&timer.resolve, 0, &timer.read, 0, 16);
+        gpu.queue.submit([encoder.finish()]);
+        timer.state.store(BUSY, Relaxed);
+        let state = timer.state.clone();
+        timer.read.map_async(MapMode::Read, .., move |answer| {
+            state.store(if answer.is_ok() { READY } else { FREE }, Relaxed);
+        });
+    }
+
+    /* Milliseconds of graphics time of an earlier frame, once for each frame that was timed. */
     pub fn measured(&self, gpu: &Gpu) -> Option<f64> {
         let _ = gpu.device.poll(PollType::Poll);
-        let timer = self.timer.as_ref().filter(|timer| timer.state.load(Relaxed) == READY)?;
+        let timer = self.timer.as_ref()?;
+        if timer.state.load(Relaxed) == DRAWN {
+            Self::collect(timer, gpu);
+        }
+        if timer.state.load(Relaxed) != READY {
+            return None;
+        }
         let ticks = {
             let view = timer.read.get_mapped_range(..).ok()?;
             let bytes: [u8; 16] = view[..16].try_into().ok()?;
