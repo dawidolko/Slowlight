@@ -10,4 +10,4 @@ The first version.
 - Chooses the size of the drawn picture from the measured time of its frames.
 - Saves stills of any size, a timed set for GNOME and a folder for Lively, Plash or a browser.
 - Your own wallpaper from one `.wgsl` file, which changes while you edit it.
-- A website with every wallpaper live. It opens in English; Polish is at /pl/ and is remembered once you choose it.
+- A website with every wallpaper live, which shows the light of your hour from the first paint. It opens in English; Polish is at /pl/ and is remembered once you choose it.

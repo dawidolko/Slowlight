@@ -1,5 +1,6 @@
 ---
 /* Controls of the large wallpaper. Hidden until the script is there to answer them. */
+import { script } from '../data/early.js'
 import { scenes } from '../data/site.js'
 import { ui } from '../data/ui.js'
 import DayStrip from './DayStrip.astro'
@@ -53,3 +54,4 @@ const words = JSON.stringify({ ...t.readout, pause: t.controls.pause, play: t.co
   </div>
   <p class="readout" data-readout>{t.readout.starting}</p>
 </section>
+<script is:inline set:html={script} />

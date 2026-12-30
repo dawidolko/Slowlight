@@ -1,5 +1,6 @@
 /* Reads the built pages and checks what search engines and readers depend on. */
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -77,8 +78,10 @@ test('nothing inline that the policy would block', () => {
   for (const { file, html } of pages) {
     assert.ok(!/ style="/.test(html), `${file}: style attribute`)
     assert.ok(!/<style/.test(html), `${file}: style element`)
-    for (const [tag] of html.matchAll(/<script[^>]*>/g))
-      assert.ok(/ src=|application\/ld\+json/.test(tag), `${file}: ${tag}`)
+    for (const [, tag, text] of html.matchAll(/<script([^>]*)>([^]*?)<\/script>/g)) {
+      const hash = `'sha256-${createHash('sha256').update(text).digest('base64')}'`
+      assert.ok(/ src=|application\/ld\+json/.test(tag) || html.includes(hash), `${file}: ${tag}`)
+    }
   }
 })
 

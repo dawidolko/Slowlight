@@ -14,5 +14,9 @@
     "@fontsource-variable/familjen-grotesk": "^6.0.2",
     "astro": "^7.5.5",
     "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
   }
 }

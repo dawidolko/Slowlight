@@ -1,9 +1,15 @@
 /* A moving wallpaper laid over its still picture. Only one of them runs on a page at a time. */
 import { createPlayer } from '../../../web/player.js'
+import { shapes } from '../data/hours.js'
 
 const files = import.meta.glob('../generated/*.json', { query: '?url', import: 'default', eager: true })
 const loaded = new Map()
 export const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+/* The second of the animation that every still of the site shows. */
+const STILL = 900
+const FADE = 400
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
 
 export function load(name) {
   if (!loaded.has(name)) loaded.set(name, fetch(files[`../generated/${name}.json`]).then((answer) => answer.json()))
@@ -23,7 +29,11 @@ export class Live {
     this.settings = {}
   }
 
-  /* Draws the first frame before it takes the place of the picture, so nothing flashes. */
+  /*
+   * The canvas starts at the same second of the animation and with the same
+   * framing as the still under it. It stays invisible until its first frame has
+   * been drawn and shown to the compositor, and then fades in over the still.
+   */
   async show(id, settings = {}) {
     const turn = ++this.turn
     this.settings = { ...this.settings, ...settings }
@@ -31,26 +41,42 @@ export class Live {
     if (turn !== this.turn) return
     const canvas = document.createElement('canvas')
     canvas.setAttribute('aria-hidden', 'true')
-    const player = await createPlayer(canvas, wallpaper, shaders, { scale: this.scale, ratio: this.fit(canvas), ...this.settings })
+    const player = await createPlayer(canvas, wallpaper, shaders, { scale: this.scale, origin: STILL, ...this.fit(canvas), ...this.settings })
+    const drop = () => (player.destroy(), canvas.remove())
+    if (turn !== this.turn) return drop()
+    this.holder.append(canvas)
+    player.set(this.settings)
     await player.still()
-    if (turn !== this.turn) return player.destroy()
-    this.clear()
+    await nextFrame()
+    await nextFrame()
+    if (turn !== this.turn) return drop()
+    const before = [this.player, this.canvas]
+    this.watcher?.disconnect()
     this.player = player
     this.canvas = canvas
-    this.holder.append(canvas)
-    requestAnimationFrame(() => canvas.classList.add('shown'))
-    this.watcher = new ResizeObserver(() => player.set({ ratio: this.fit(canvas) }))
+    canvas.classList.add('shown')
+    before[0]?.stop()
+    setTimeout(() => (before[0]?.destroy(), before[1]?.remove()), FADE + 50)
+    this.watcher = new ResizeObserver(() => {
+      const [width, height] = [canvas.width, canvas.height]
+      const fit = this.fit(canvas)
+      player.set(fit)
+      if (player.running && (canvas.width !== width || canvas.height !== height)) player.redraw()
+    })
     this.watcher.observe(this.holder)
     player.lost.then(() => this.player === player && this.clear())
     if (this.wants) this.start()
   }
 
+  /* The canvas has the shape of the still and covers the holder like it; only the part in view is drawn. */
   fit(canvas) {
     const ratio = Math.min(devicePixelRatio || 1, this.sharpness)
-    const width = Math.max(16, Math.round(this.holder.clientWidth * ratio))
-    const height = Math.max(16, Math.round(this.holder.clientHeight * ratio))
+    const [across, down] = [Math.max(16, this.holder.clientWidth), Math.max(16, this.holder.clientHeight)]
+    const shape = shapes[this.holder.dataset.shape] ?? across / down
+    const whole = [Math.max(across, down * shape), Math.max(down, across / shape)]
+    const [width, height] = whole.map((side) => Math.round(side * ratio))
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
-    return ratio
+    return { ratio, crop: [across / whole[0], down / whole[1]] }
   }
 
   set(settings) {

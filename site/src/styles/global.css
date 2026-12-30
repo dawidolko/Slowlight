@@ -255,9 +255,13 @@ fieldset {
   object-fit: cover;
 }
 
+img[data-first] {
+  visibility: hidden;
+}
+
 .scene canvas {
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity 0.4s;
 }
 
 .scene canvas.shown {
@@ -989,6 +993,8 @@ figcaption {
   width: fit-content;
   min-width: min(44rem, 100%);
   max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .prose h2 {
@@ -1076,6 +1082,7 @@ td {
 .editor label input {
   display: block;
   width: 100%;
+  height: 2.75rem;
   accent-color: var(--violet);
 }
 

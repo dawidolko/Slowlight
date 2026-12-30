@@ -20,11 +20,32 @@ export function frameData(options, size, output, seconds) {
   return data;
 }
 
+let shared = null;
+
+/* One device serves every player of the page, so that a second scene starts at once. */
+function sharedDevice() {
+  const open = async () => {
+    const adapter = await navigator.gpu?.requestAdapter({ powerPreference: 'low-power' });
+    if (!adapter) return null;
+    const timed = adapter.features.has('timestamp-query');
+    const device = await adapter.requestDevice({ requiredFeatures: timed ? ['timestamp-query'] : [] });
+    device.lost.then(() => (shared = null));
+    return device;
+  };
+  return (shared ??= open().catch(() => null));
+}
+
+/* The visible part of the picture, centred, in whole pixels of a target. */
+function visible([width, height], [across, down]) {
+  const w = Math.min(width, Math.ceil(width * across) + 4);
+  const h = Math.min(height, Math.ceil(height * down) + 4);
+  return [Math.floor((width - w) / 2), Math.floor((height - h) / 2), w, h];
+}
+
 async function webgpu(canvas, wallpaper, shaders) {
-  const adapter = await navigator.gpu?.requestAdapter({ powerPreference: 'low-power' });
-  if (!adapter) return null;
-  const timed = adapter.features.has('timestamp-query');
-  const device = await adapter.requestDevice({ requiredFeatures: timed ? ['timestamp-query'] : [] });
+  const device = await sharedDevice();
+  if (!device) return null;
+  const timed = device.features.has('timestamp-query');
   const context = canvas.getContext('webgpu');
   const format = navigator.gpu.getPreferredCanvasFormat();
   context.configure({ device, format, alphaMode: 'opaque' });
@@ -34,7 +55,6 @@ async function webgpu(canvas, wallpaper, shaders) {
   const errors = info.messages.filter((m) => m.type === 'error');
   if (errors.length) {
     const before = shaders.lib.split('\n').length;
-    device.destroy();
     throw Object.assign(new Error(errors.map((m) => `line ${m.lineNum - before}: ${m.message}`).join('\n')), {
       name: 'ShaderError',
     });
@@ -87,13 +107,14 @@ async function webgpu(canvas, wallpaper, shaders) {
   };
   let targets = [];
   let still = null;
-  const pass = (encoder, target, pipe, group, extra) => {
+  const pass = (encoder, target, crop, pipe, group, extra) => {
     const run = encoder.beginRenderPass({
       colorAttachments: [{ view: target.createView(), loadOp: 'clear', storeOp: 'store' }],
       ...extra,
     });
     run.setPipeline(pipe);
     run.setBindGroup(0, group);
+    run.setScissorRect(...visible([target.width, target.height], crop));
     run.draw(3);
     run.end();
   };
@@ -114,16 +135,17 @@ async function webgpu(canvas, wallpaper, shaders) {
       targets = [texture(size, 'rgb10a2unorm'), texture(size, 'rgb10a2unorm')];
       still = wallpaper.bake ? texture(size, 'rgba16float') : null;
     },
-    draw(frames, present, rebake, onTime) {
+    draw(frames, present, rebake, crop, onTime) {
       const encoder = device.createCommandEncoder();
       frames.forEach((data, i) => device.queue.writeBuffer(buffers[i], 0, data));
       device.queue.writeBuffer(buffers[2], 0, present);
-      if (rebake && still) pass(encoder, still, bakePipeline, sceneGroup(buffers[0], empty));
+      if (rebake && still) pass(encoder, still, crop, bakePipeline, sceneGroup(buffers[0], empty));
       const measure = clock && !clock.busy && onTime;
       frames.forEach((_, i) =>
         pass(
           encoder,
           targets[i],
+          crop,
           scenePipeline,
           sceneGroup(buffers[i], still ?? empty),
           measure && i === 0 ? { timestampWrites: { querySet: clock.set, beginningOfPassWriteIndex: 0 } } : {},
@@ -141,6 +163,7 @@ async function webgpu(canvas, wallpaper, shaders) {
       pass(
         encoder,
         context.getCurrentTexture(),
+        crop,
         finishPipeline,
         group,
         measure ? { timestampWrites: { querySet: clock.set, endOfPassWriteIndex: 1 } } : {},
@@ -164,7 +187,10 @@ async function webgpu(canvas, wallpaper, shaders) {
       }
     },
     settled: () => device.queue.onSubmittedWorkDone(),
-    destroy: () => device.destroy(),
+    destroy() {
+      [...targets, still, empty, ...buffers, clock?.set, clock?.resolve, clock?.read].forEach((part) => part?.destroy());
+      context.unconfigure();
+    },
   };
 }
 
@@ -220,9 +246,12 @@ function webgl(canvas, wallpaper, shaders) {
     gl.deleteTexture(t.texture);
     gl.deleteFramebuffer(t.framebuffer);
   };
-  const pass = (to, id, buffer, textures) => {
+  gl.enable(gl.SCISSOR_TEST);
+  const pass = (to, crop, id, buffer, textures) => {
+    const size = to?.size ?? [canvas.width, canvas.height];
     gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.framebuffer : null);
-    gl.viewport(0, 0, to ? to.size[0] : canvas.width, to ? to.size[1] : canvas.height);
+    gl.viewport(0, 0, ...size);
+    gl.scissor(...visible(size, crop));
     gl.useProgram(id);
     gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, buffer);
     textures.forEach((t, unit) => {
@@ -243,12 +272,12 @@ function webgl(canvas, wallpaper, shaders) {
       targets = [target(size, false), target(size, false)];
       still = wallpaper.bake ? target(size, true) : null;
     },
-    draw(frames, present, rebake) {
+    draw(frames, present, rebake, crop) {
       frames.forEach((data, i) => write(i, data));
       write(2, present);
-      if (rebake && still) pass(still, baking, buffers[0], [null]);
-      frames.forEach((_, i) => pass(targets[i], scene, buffers[i], [still]));
-      pass(null, finish, buffers[2], [targets[0], frames.length > 1 ? targets[1] : targets[0]]);
+      if (rebake && still) pass(still, crop, baking, buffers[0], [null]);
+      frames.forEach((_, i) => pass(targets[i], crop, scene, buffers[i], [still]));
+      pass(null, crop, finish, buffers[2], [targets[0], frames.length > 1 ? targets[1] : targets[0]]);
     },
     settled: async () => gl.finish(),
     destroy: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
@@ -257,10 +286,12 @@ function webgl(canvas, wallpaper, shaders) {
 
 /*
  * `wallpaper` is { source, bake, fps, palettes, glsl }, `shaders` holds the shared
- * parts. `settings` may give palette (index), hour, fps, scale, ratio, backend.
+ * parts. `settings` may give palette (index), hour, fps, scale, ratio, backend,
+ * crop (the visible part of the width and of the height) and origin: the second of
+ * the animation to start from. With an origin the animation waits while it is stopped.
  */
 export async function createPlayer(canvas, wallpaper, shaders, settings = {}) {
-  const state = { palette: 0, hour: null, fps: wallpaper.fps ?? 24, scale: 0.75, ratio: 1, ...settings };
+  const state = { palette: 0, hour: null, fps: wallpaper.fps ?? 24, scale: 0.75, ratio: 1, crop: [1, 1], ...settings };
   let backend = null;
   if (state.backend !== 'webgl') backend = await webgpu(canvas, wallpaper, shaders);
   if (!backend && state.backend !== 'webgpu') backend = webgl(canvas, wallpaper, shaders);
@@ -274,9 +305,11 @@ export async function createPlayer(canvas, wallpaper, shaders, settings = {}) {
   let running = false;
   let due = 0;
   let recent = [];
+  let own = state.origin;
+  let drawnAt = null;
 
   const seconds = (date) =>
-    state.seconds ?? (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds() + date.getMilliseconds() / 1000) % PERIOD;
+    state.seconds ?? own ?? (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds() + date.getMilliseconds() / 1000) % PERIOD;
 
   function draw() {
     const begun = performance.now();
@@ -288,6 +321,8 @@ export async function createPlayer(canvas, wallpaper, shaders, settings = {}) {
       backend.resize(size);
       bakedAt = null;
     }
+    if (own !== undefined && running && drawnAt !== null) own = (own + Math.min(begun - drawnAt, 250) / 1000) % PERIOD;
+    drawnAt = running ? begun : null;
     const date = new Date();
     const options = {
       palette: wallpaper.palettes[state.palette] ?? wallpaper.palettes[0],
@@ -303,10 +338,10 @@ export async function createPlayer(canvas, wallpaper, shaders, settings = {}) {
     if (blend > 0) frames.push(frameData(options, size, output, t - PERIOD));
     const enlarge = size[1] < output[1] ? 1 : 0;
     const present = new Float32Array([...size, 1 / size[0], 1 / size[1], blend, enlarge, 0, 0]);
-    const key = `${state.palette}/${options.hour.toFixed(2)}`;
-    const rebake = bakedAt === null || (bakedAt.key !== key && (state.hour !== null || begun - bakedAt.time > BAKE_SECONDS * 1000));
-    if (rebake) bakedAt = { key, time: begun };
-    backend.draw(frames, present, rebake, (ms) => {
+    const key = `${state.palette}/${options.hour.toFixed(2)}/${state.crop}`;
+    const rebake = bakedAt === null || (bakedAt.key !== key && (state.hour !== null || `${state.crop}` !== bakedAt.crop || begun - bakedAt.time > BAKE_SECONDS * 1000));
+    if (rebake) bakedAt = { key, crop: `${state.crop}`, time: begun };
+    backend.draw(frames, present, rebake, state.crop, (ms) => {
       stats.gpu = stats.gpu === null ? ms : stats.gpu * 0.9 + ms * 0.1;
     });
     const now = performance.now();
@@ -347,6 +382,7 @@ export async function createPlayer(canvas, wallpaper, shaders, settings = {}) {
       cancelAnimationFrame(request);
       clearTimeout(timer);
     },
+    redraw: draw,
     async still() {
       draw();
       await backend.settled();

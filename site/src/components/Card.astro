@@ -10,7 +10,7 @@ const [first] = scene.palettes
 ---
 
 <article class="card" data-scene-card={scene.id} data-hour={scene.hour}>
-  <a class="card-picture scene" href={scenePath(lang, scene.id)} tabindex="-1" aria-hidden="true" data-scene>
+  <a class="card-picture scene" href={scenePath(lang, scene.id)} tabindex="-1" aria-hidden="true" data-scene data-shape="wide">
     <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading={lazy ? 'lazy' : 'eager'} />
   </a>
   <div class="card-line">
