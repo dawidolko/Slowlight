@@ -1,6 +1,6 @@
 /*
- * Time, sun and colour rules in JavaScript. They mirror crates/engine/src/clock.rs
- * and palette.rs; tests/fixtures/clock.json holds the values both must return.
+ * Time, sun and colour rules in JavaScript. They mirror crates/scenes/src/clock.rs
+ * and palette.rs; `slowlight-scenes` writes the values both must return.
  */
 
 export const PERIOD = 14400;

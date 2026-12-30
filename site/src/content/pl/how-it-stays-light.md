@@ -1,0 +1,37 @@
+---
+title: Jak Slowlight oszczędza energię, z pomiarami
+description: "Dlaczego animowana tapeta może być tania: dokładny sen, warstwa liczona rzadko, mniejszy obraz i pełny postój za oknami oraz po blokadzie."
+heading: Dlaczego jest lekki
+---
+
+Animowane tapety mają złą opinię i jest ku temu powód: wiele z nich odtwarza film 4K albo uruchamia przeglądarkę w 60 klatkach na sekundę, przez cały dzień, za oknami. Slowlight usuwa tę pracę w ustalonej kolejności. Najlepsza klatka to ta, której nie trzeba rysować.
+
+## 1. Nie rysować, gdy nikt nie patrzy
+
+Raz na sekundę program sprawdza każdy ekran.
+
+- **Okna zasłaniają ekran.** Na macOS, w Windows i na X11 program sumuje dokładną powierzchnię okien nad pulpitem. Od 97% ekran całkiem staje. Wystarczy jedno okno na pełnym ekranie albo dwa obok siebie.
+- **Wayland** nie mówi programom o innych oknach. Tam kompozytor prosi o następną klatkę tylko wtedy, gdy tapetę widać, a Slowlight na to czeka.
+- **Komputer jest zablokowany albo ekran śpi.** Wszystko staje.
+
+Każdy ekran decyduje za siebie, więc film na jednym nie zatrzymuje drugiego.
+
+## 2. Rysować mało klatek i dokładnie spać
+
+Granicą są 24 klatki na sekundę, a niektóre sceny proszą o 12 albo 15, bo nic w nich nie rusza się na tyle szybko, żeby potrzebować więcej. Między klatkami program podaje systemowi dokładną porę następnej i śpi. Żadna pętla nie pyta w kółko, czy to już.
+
+Na baterii domyślnie rysuje się jedna klatka na minutę. Światło dalej idzie za godziną.
+
+## 3. Kosztowną część liczyć rzadko
+
+Wydmy, góry i las są drogie w liczeniu, ale zmieniają się tylko ze słońcem. Trafiają do osobnej warstwy raz na minutę, a i to w 32 pasach, żeby żadna klatka nie trwała długo. Zwykła klatka czyta tę warstwę i dodaje to, co się rusza.
+
+## 4. Rysować mniejszy obraz
+
+Miękkie rzeczy, takie jak mgła, piasek i woda, nie potrzebują każdego piksela. Scena zaczyna od 75% szerokości i wysokości, czyli 56% pikseli, i jest powiększana filtrem, który zachowuje ostre krawędzie. Drobny szum, mniejszy niż jeden stopień koloru, ukrywa pasy, które byłoby widać na łagodnym przejściu.
+
+Silnik pyta kartę graficzną, ile trwała każda klatka. Jeśli klatka potrzebuje więcej niż 4 ms, obraz zmniejsza się o jeden stopień. Rośnie z powrotem dopiero wtedy, gdy większy rozmiar na pewno się zmieści, więc nie skacze między dwoma.
+
+## 5. Wybrać właściwą kartę graficzną
+
+Laptop z dwiema kartami używa tej, która bierze mniej prądu. Program trzyma kilka tekstur wielkości ekranu i żadnych filmów, przeglądarki ani plików z obrazami.

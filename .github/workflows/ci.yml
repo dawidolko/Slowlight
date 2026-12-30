@@ -44,7 +44,9 @@ jobs:
       - run: cargo test --workspace
       - name: Shaders for the web
         if: runner.os == 'Linux'
-        run: cargo run -p slowlight-scenes -- web-data
+        run: |
+          cargo run -p slowlight-scenes -- web-data
+          WEB_DATA=web-data node --test tests/
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:
@@ -104,6 +106,12 @@ jobs:
         with:
           name: shots-${{ matrix.name }}
           path: shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: program-${{ matrix.name }}
+          path: |
+            target/release/slowlight
+            target/release/slowlight.exe
       - name: Check the reports
         shell: bash
         run: node .tools/ci/check-report.mjs $(ls shots/*.json)
