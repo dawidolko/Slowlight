@@ -250,9 +250,9 @@ pub fn default_picture(wallpaper: &Wallpaper, palette: &Palette, size: (u32, u32
 }
 
 pub fn gnome_folder(wallpaper: &Wallpaper) -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).unwrap_or_else(|| {
-        PathBuf::from(std::env::var_os("HOME").unwrap_or_else(|| ".".into())).join(".local/share")
-    });
+    let data = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_else(|| ".".into())).join(".local/share"));
     if cfg!(target_os = "linux") {
         data.join("backgrounds/slowlight").join(&wallpaper.id)
     } else {
@@ -267,11 +267,8 @@ mod tests {
     #[test]
     fn the_gnome_day_has_exactly_24_hours() {
         let xml = gnome_timing(&|hour| format!("/a & b/{:02}.jpg", hour % 24).into());
-        let total: u32 = xml
-            .split("<duration>")
-            .skip(1)
-            .map(|rest| rest.split('<').next().unwrap().parse::<u32>().unwrap())
-            .sum();
+        let total: u32 =
+            xml.split("<duration>").skip(1).map(|rest| rest.split('<').next().unwrap().parse::<u32>().unwrap()).sum();
         assert_eq!(total, 86_400);
         assert!(xml.contains("<to>/a &amp; b/00.jpg</to>"));
         assert!(!xml.contains("24.jpg"));

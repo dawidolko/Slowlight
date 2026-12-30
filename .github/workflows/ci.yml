@@ -55,3 +55,55 @@ jobs:
       - name: Refuse unformatted code
         if: env.wrong
         run: exit 1
+
+  start:
+    name: Start on ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-latest }
+          - { name: macOS, os: macos-latest }
+          - { name: Windows, os: windows-latest }
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -p slowlight
+      - name: Programs for the test
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers libvulkan1 libwayland-client0 \
+            libx11-xcb1 libxkbcommon-x11-0 libxcursor1 libxi6 xvfb openbox xterm imagemagick sway foot grim fonts-dejavu-core
+      - name: Offscreen picture
+        shell: bash
+        run: |
+          mkdir -p shots
+          SLOWLIGHT_HOME=$PWD/shots/home target/release/slowlight list
+          SLOWLIGHT_HOME=$PWD/shots/home target/release/slowlight still dunes --size 1600x900 --hour 19 --verbose --out shots/still-dunes.png
+      - name: X11
+        if: runner.os == 'Linux'
+        run: .tools/ci/start-x11.sh target/release/slowlight shots
+      - name: Wayland
+        if: runner.os == 'Linux' && !cancelled()
+        run: .tools/ci/start-wayland.sh target/release/slowlight shots
+      - name: Desktop of macOS
+        if: runner.os == 'macOS'
+        run: .tools/ci/start-macos.sh target/release/slowlight shots
+      - name: Desktop of Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .tools/ci/start-windows.ps1 -Program target/release/slowlight.exe -Out shots
+      - name: Measure
+        shell: bash
+        run: SLOWLIGHT_HOME=$PWD/shots/home target/release/slowlight measure dunes --size 1920x1080 --for 6 | tee shots/measure.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.name }}
+          path: shots
+      - name: Check the reports
+        shell: bash
+        run: node .tools/ci/check-report.mjs $(ls shots/*.json)

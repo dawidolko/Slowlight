@@ -3,9 +3,7 @@
  * says when a surface can be seen: no frame callback, no next frame.
  */
 
-use crate::{
-    Options, config::Config, control::Running, gpu, gpu::Gpu, report, screen::Screen, system, watch::Watch,
-};
+use crate::{Options, config::Config, control::Running, gpu, gpu::Gpu, report, screen::Screen, system, watch::Watch};
 use raw_window_handle::{
     DisplayHandle, HandleError, HasDisplayHandle, RawDisplayHandle, RawWindowHandle, WaylandDisplayHandle,
     WaylandWindowHandle,
@@ -99,10 +97,8 @@ struct Wayland {
 fn pixel_ratio(info: &OutputInfo) -> f64 {
     let whole = f64::from(info.scale_factor.max(1));
     let Some(mode) = info.modes.iter().find(|mode| mode.current) else { return whole };
-    let turned = matches!(
-        info.transform,
-        Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270
-    );
+    let turned =
+        matches!(info.transform, Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270);
     let width = if turned { mode.dimensions.1 } else { mode.dimensions.0 };
     match info.logical_size {
         Some((logical, _)) if logical > 0 && width > 0 => f64::from(width) / f64::from(logical),
@@ -340,15 +336,7 @@ impl Dispatch2<WpViewporter, Wayland> for Quiet {
 }
 
 impl Dispatch2<WpViewport, Wayland> for Quiet {
-    fn event(
-        &self,
-        _: &mut Wayland,
-        _: &WpViewport,
-        _: wp_viewport::Event,
-        _: &Connection,
-        _: &QueueHandle<Wayland>,
-    ) {
-    }
+    fn event(&self, _: &mut Wayland, _: &WpViewport, _: wp_viewport::Event, _: &Connection, _: &QueueHandle<Wayland>) {}
 }
 
 delegate_registry!(Wayland);

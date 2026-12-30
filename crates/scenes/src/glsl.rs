@@ -25,6 +25,9 @@ pub struct Programs {
     pub bake: Option<Program>,
 }
 
+/* The text, the names of its uniform blocks and the unit of each texture. */
+type Stage = (String, Vec<String>, BTreeMap<String, u32>);
+
 /* A texture is written upside down in WebGL, so `flip` is on for every pass but the last. */
 fn stage(
     module: &naga::Module,
@@ -32,7 +35,7 @@ fn stage(
     stage: ShaderStage,
     entry: &str,
     flip: bool,
-) -> Result<(String, Vec<String>, BTreeMap<String, u32>), Problem> {
+) -> Result<Stage, Problem> {
     let options = Options {
         version: Version::Embedded { version: 300, is_webgl: true },
         writer_flags: if flip { WriterFlags::ADJUST_COORDINATE_SPACE } else { WriterFlags::empty() },

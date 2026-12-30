@@ -93,9 +93,7 @@ mod place {
     }
 
     pub fn is_on() -> bool {
-        unsafe {
-            RegGetValueW(HKEY_CURRENT_USER, KEY, NAME, RRF_RT_REG_SZ, null_mut(), null_mut(), null_mut()) == 0
-        }
+        unsafe { RegGetValueW(HKEY_CURRENT_USER, KEY, NAME, RRF_RT_REG_SZ, null_mut(), null_mut(), null_mut()) == 0 }
     }
 }
 

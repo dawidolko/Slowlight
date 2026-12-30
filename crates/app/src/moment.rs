@@ -16,7 +16,11 @@ impl Moment {
         let now = Local::now();
         let today = f64::from(now.num_seconds_from_midnight()) + f64::from(now.nanosecond()) / 1e9;
         let unix = now.timestamp() as f64 + f64::from(now.timestamp_subsec_millis()) / 1e3;
-        Self { seconds: today.rem_euclid(PERIOD), hour: (today / 3600.0).rem_euclid(24.0), sidereal: earth_rotation(unix) }
+        Self {
+            seconds: today.rem_euclid(PERIOD),
+            hour: (today / 3600.0).rem_euclid(24.0),
+            sidereal: earth_rotation(unix),
+        }
     }
 
     pub fn at_hour(hour: f64) -> Self {
