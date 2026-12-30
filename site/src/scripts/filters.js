@@ -26,16 +26,18 @@ function start() {
     const list = JSON.parse(colours)
     const at = colour ? list.findIndex(([, one]) => one === colour) : 0
     if (at < 0) return false
-    const state = `${at}${light}`
+    /* A wallpaper whose own hour is a dark one has no second picture for the night. */
+    const late = card.dataset.night ? light : ''
+    const state = `${at}${late}`
     if (state !== (card.dataset.state ?? '0')) {
-      const picture = (width) => `/stills/${id}-${list[at][0]}${light && '-night'}-animated-wallpaper-${width}w.webp`
+      const picture = (width) => `/stills/${id}-${list[at][0]}${late && '-night'}-animated-wallpaper-${width}w.webp`
       const image = card.querySelector('img')
       image.srcset = [640, 1280].map((width) => `${picture(width)} ${width}w`).join(', ')
       image.src = picture(1280)
       card.dataset.state = state
       card.dataset.palette = at
-      card.dataset.light = light || 'hour'
-      const query = new URLSearchParams({ ...(at && { palette: list[at][0] }), ...(light && { hour: card.dataset.night }) })
+      card.dataset.light = late || 'hour'
+      const query = new URLSearchParams({ ...(at && { palette: list[at][0] }), ...(light && { hour: card.dataset.night ?? card.dataset.hour }) })
       const link = card.querySelector('a')
       link.search = query
     }

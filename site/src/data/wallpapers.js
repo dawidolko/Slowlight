@@ -1,5 +1,6 @@
 /*
- * What the pages say about each wallpaper. `hour` is the light of its still, `night` a second one after dark.
+ * What the pages say about each wallpaper. `hour` is the light of its still, `night` a second one,
+ * which is after dark unless the first already is.
  * `moods` and `colours` (one for each palette, chosen by eye) feed the filters of the gallery.
  */
 
@@ -324,7 +325,170 @@ export const wallpapers = {
       ],
     },
   },
+  riverside: {
+    hour: 22,
+    night: 19.4,
+    moods: ['city', 'water'],
+    colours: { 'harbour-steel': 'blue', brick: 'warm', jade: 'green' },
+    en: {
+      title: 'Riverside: animated city skyline wallpaper',
+      description:
+        'A city across a river whose windows light up in the evening and go out one by one at night. Free animated skyline for Windows, macOS and Linux.',
+      summary: 'A city across a river, where the windows light up and go out with the hour.',
+      alt: 'City skyline at night with a suspension bridge and lights reflected in a river',
+      motion: 'Cars cross the bridge, the river breaks the lights into long strokes, and thin cloud passes behind the towers.',
+      day: 'Windows come on after five, about half of them are lit at nine, and few are left at three in the morning. Some wake before six.',
+      how: [
+        'Every window has a number that says when its people go to sleep. A frame compares it with the hour, so the city never blinks at random.',
+        'The buildings are drawn once a minute. The river shows the same picture upside down, taken at four heights and mixed, which makes the lights long as on real water.',
+      ],
+    },
+    pl: {
+      title: 'Riverside: animowana tapeta z panoramą miasta',
+      description:
+        'Miasto za rzeką, w którym okna zapalają się wieczorem i gasną po kolei w nocy. Darmowa animowana panorama na Windows, macOS i Linux.',
+      summary: 'Miasto za rzeką, w którym okna zapalają się i gasną zgodnie z godziną.',
+      alt: 'Panorama miasta nocą z mostem wiszącym i światłami odbitymi w rzece',
+      motion: 'Auta jadą przez most, rzeka rozciąga światła w długie smugi, a za wieżowcami przesuwa się cienka chmura.',
+      day: 'Okna zapalają się po piątej, o dziewiątej świeci około połowa, a o trzeciej w nocy zostaje kilka. Niektóre budzą się przed szóstą.',
+      how: [
+        'Każde okno ma liczbę, która mówi, kiedy jego mieszkańcy idą spać. Klatka porównuje ją z godziną, więc miasto nigdy nie miga przypadkowo.',
+        'Budynki rysują się raz na minutę. Rzeka pokazuje ten sam obraz do góry nogami, wzięty z czterech wysokości i zmieszany, przez co światła są długie jak na prawdziwej wodzie.',
+      ],
+    },
+  },
+  pond: {
+    hour: 11,
+    night: 23,
+    moods: ['water', 'nature'],
+    colours: { 'june-garden': 'green', lotus: 'red', october: 'warm' },
+    en: {
+      title: 'Pond: animated koi and water lily wallpaper',
+      description:
+        'Lily pads and carp seen from above. The flowers open in the morning and close for the night. Free animated wallpaper for Windows, macOS, Linux.',
+      summary: 'Lily pads and carp from above; the flowers close for the night.',
+      alt: 'Lily pads with white flowers and orange carp in green water, seen from above',
+      motion: 'Carp swim slow loops under the pads, the pads lean with the water, and a ring spreads where something touched the surface.',
+      day: 'The flowers are open by day, half closed at dusk and shut at night, when the moon lies in the water.',
+      how: [
+        'A pad is a circle with a notch, placed on a loose grid that is empty in the middle, so the centre of your screen stays calm.',
+        'A carp is one curve from nose to tail. The swing grows towards the tail, which is all that a fish needs to look alive.',
+      ],
+    },
+    pl: {
+      title: 'Pond: animowana tapeta z karpiami i liliami',
+      description:
+        'Liście lilii i karpie widziane z góry. Kwiaty otwierają się rano i zamykają na noc. Darmowa animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Liście lilii i karpie z góry; kwiaty zamykają się na noc.',
+      alt: 'Liście lilii z białymi kwiatami i pomarańczowe karpie w zielonej wodzie, widok z góry',
+      motion: 'Karpie krążą powoli pod liśćmi, liście kołyszą się z wodą, a tam, gdzie coś dotknęło powierzchni, rozchodzi się krąg.',
+      day: 'W dzień kwiaty są otwarte, o zmierzchu przymknięte, a w nocy zamknięte, gdy w wodzie leży księżyc.',
+      how: [
+        'Liść to koło z wycięciem na luźnej siatce, która jest pusta w środku, więc środek ekranu zostaje spokojny.',
+        'Karp to jedna krzywa od nosa do ogona. Wychylenie rośnie ku ogonowi i to wystarcza, żeby ryba wyglądała na żywą.',
+      ],
+    },
+  },
+  windowlight: {
+    hour: 17.6,
+    night: 23,
+    moods: ['minimal'],
+    colours: { plaster: 'neutral', terracotta: 'warm', sage: 'green' },
+    en: {
+      title: 'Windowlight: minimal animated wallpaper',
+      description:
+        'The light of a window crosses a plain wall with the sun, with the shadow of a branch. A free minimal wallpaper for Windows, macOS and Linux.',
+      summary: 'The light of a window crossing a plain wall through the day.',
+      alt: 'Warm light of a window with the shadow of leaves on a wall beside a vase',
+      motion: 'The branch outside moves in the wind and dust drifts in the light. At night a car passes now and then and its lamps sweep the wall.',
+      day: 'In the morning the light falls on one side, at noon it is small and straight, and in the evening it is long and orange on the other. After dark a street lamp stays.',
+      how: [
+        'There is no window in the picture, only its light. The shape leans with the place of the sun and gets a softer edge as the sun goes down.',
+        'The plaster, the shelf and the vase are drawn once a minute. A frame moves only the leaves and the dust.',
+      ],
+    },
+    pl: {
+      title: 'Windowlight: minimalistyczna animowana tapeta',
+      description:
+        'Światło okna idzie po gładkiej ścianie razem ze słońcem, z cieniem gałęzi. Darmowa minimalistyczna tapeta na Windows, macOS i Linux.',
+      summary: 'Światło okna, które przez cały dzień wędruje po gładkiej ścianie.',
+      alt: 'Ciepłe światło okna z cieniem liści na ścianie obok wazonu',
+      motion: 'Gałąź za oknem rusza się na wietrze, a w świetle unosi się kurz. Nocą co jakiś czas przejeżdża auto i jego lampy omiatają ścianę.',
+      day: 'Rano światło pada z jednej strony, w południe jest małe i proste, a wieczorem długie i pomarańczowe po drugiej. Po zmroku zostaje latarnia.',
+      how: [
+        'Na obrazie nie ma okna, jest tylko jego światło. Kształt pochyla się zgodnie z położeniem słońca, a jego brzeg mięknie, gdy słońce się zniża.',
+        'Tynk, półka i wazon rysują się raz na minutę. Klatka porusza tylko liście i kurz.',
+      ],
+    },
+  },
+  pleat: {
+    hour: 18.9,
+    night: 23,
+    moods: ['abstract', 'minimal'],
+    colours: { porcelain: 'neutral', tangerine: 'warm', 'lagoon-paper': 'blue', ultraviolet: 'violet' },
+    en: {
+      title: 'Pleat: abstract folded paper animated wallpaper',
+      description:
+        'One sheet of folded paper that opens and closes as slowly as breath, lit by the sun of your hour. Free abstract wallpaper for every desktop.',
+      summary: 'A folded sheet that opens and closes as slowly as breath.',
+      alt: 'Folded paper in a zigzag pattern with light and violet sides',
+      motion: 'A wave goes through the folds, so some open while others close. It takes most of a minute.',
+      day: 'The sun decides which side of a fold is bright, so the pattern turns over between morning and evening. At night lamps wander behind the paper.',
+      how: [
+        'The pattern is a real fold that is used to pack maps and solar panels. Each side of it is one flat facet with one direction.',
+        'The shader finds the facet of a pixel with two divisions, so there is nothing to search and no layer to keep.',
+      ],
+    },
+    pl: {
+      title: 'Pleat: animowana tapeta ze składanym papierem',
+      description:
+        'Jeden arkusz złożonego papieru, który otwiera się i zamyka powoli jak oddech, w świetle Twojej godziny. Darmowa abstrakcyjna tapeta.',
+      summary: 'Złożony arkusz, który otwiera się i zamyka powoli jak oddech.',
+      alt: 'Papier złożony w zygzak z jasnymi i fioletowymi ściankami',
+      motion: 'Przez zagięcia idzie fala, więc jedne się otwierają, gdy inne się zamykają. Trwa to prawie minutę.',
+      day: 'Słońce decyduje, która ścianka jest jasna, więc wzór odwraca się między rankiem a wieczorem. Nocą za papierem wędrują lampy.',
+      how: [
+        'Wzór to prawdziwe złożenie, którym pakuje się mapy i panele słoneczne. Każda jego ścianka jest płaska i ma jeden kierunek.',
+        'Shader znajduje ściankę piksela dwoma dzieleniami, więc niczego nie szuka i nie trzyma żadnej warstwy.',
+      ],
+    },
+  },
+  beacon: {
+    hour: 19.7,
+    night: 23,
+    moods: ['water', 'nature', 'sky'],
+    colours: { 'atlantic-coast': 'violet', 'copper-evening': 'warm', northern: 'blue' },
+    en: {
+      title: 'Beacon: animated lighthouse wallpaper',
+      description:
+        'A lighthouse on a headland that turns its beam through the sea mist after dark. Free animated sea wallpaper for Windows, macOS and Linux.',
+      summary: 'A lighthouse turning its beam through the sea mist after dark.',
+      alt: 'Red and white lighthouse on a cliff above a calm sea at sunset',
+      motion: 'The swell rolls in under slow clouds. After dark the lamp needs 26 seconds for one turn, and its light runs over the water.',
+      day: 'By day the lamp is off and the sun crosses the sky. The windows of the house light up at dusk and go out after midnight.',
+      how: [
+        'The beam is two cones seen from the side. They grow short when they point at you, and the mist decides how much of them you see.',
+        'The lamp turns slowly on purpose. A real one is faster, but a wallpaper should not call you.',
+      ],
+    },
+    pl: {
+      title: 'Beacon: animowana tapeta z latarnią morską',
+      description:
+        'Latarnia na przylądku, która po zmroku obraca snop światła w morskiej mgle. Darmowa animowana tapeta z morzem na Windows, macOS i Linux.',
+      summary: 'Latarnia morska, która po zmroku obraca snop światła w morskiej mgle.',
+      alt: 'Biało-czerwona latarnia na klifie nad spokojnym morzem o zachodzie słońca',
+      motion: 'Fale przychodzą pod powolnymi chmurami. Po zmroku lampa obraca się raz na 26 sekund, a jej światło biegnie po wodzie.',
+      day: 'W dzień lampa jest zgaszona, a słońce idzie po niebie. Okna domu zapalają się o zmierzchu i gasną po północy.',
+      how: [
+        'Snop to dwa stożki widziane z boku. Skracają się, gdy celują w Ciebie, a mgła decyduje, ile z nich widać.',
+        'Lampa celowo obraca się powoli. Prawdziwa jest szybsza, ale tapeta nie powinna Cię wołać.',
+      ],
+    },
+  },
 }
 
-export const order = Object.keys(wallpapers)
+/* The first ones, for a varied start. Every other wallpaper follows in the order of this file. */
+const first = ['dunes', 'riverside', 'tideline', 'windowlight', 'papercut', 'aurora', 'pond', 'pleat', 'beacon']
+
+export const order = [...first, ...Object.keys(wallpapers).filter((id) => !first.includes(id))]
 export const name = (id) => id[0].toUpperCase() + id.slice(1)

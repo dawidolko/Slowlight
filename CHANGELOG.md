@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-31)
 
+Five new wallpapers and a new website.
+
+- Riverside: a city across the water. Its windows keep the hours of the people in them, and few are lit late at night.
+- Pond: lily pads from above with carp passing under them. The flowers close for the night.
+- Windowlight: the sun through a window crosses a plaster wall, with the shadow of a branch that moves in the wind.
+- Pleat: one folded sheet that slowly opens and closes, lit by the sun of the hour.
+- Beacon: a lighthouse above a slow sea, with a beam that turns after sunset.
+- In the gallery, "At night" keeps the own picture of a scene that is dark already.
 - The website is built around one live wallpaper: a strip of all scenes, their palettes and a slider for the hour, which plays through one day by itself on the first visit.
 - Every wallpaper has a full preview with its neighbours, an address that keeps the choice, and a window that writes the command for your system.
 - The gallery has filters by mood, colour and light, favourites kept in your browser, and "Surprise me".

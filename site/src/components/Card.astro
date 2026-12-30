@@ -6,9 +6,10 @@ import { ui } from '../data/ui.js'
 const { lang, scene, sizes = '(min-width: 60rem) 32vw, (min-width: 40rem) 50vw, 100vw', level = 'h3', keep = false } = Astro.props
 const Heading = level
 const [first] = scene.palettes
+const dark = (hour) => hour > 20.5 || hour < 5.5
 ---
 
-<article class="card" data-scene-card={scene.id} data-hour={scene.hour} data-night={scene.night} data-moods={scene.moods.join(' ')} data-colours={JSON.stringify(scene.palettes.map(({ id }) => [id, scene.colours[id]]))}>
+<article class="card" data-scene-card={scene.id} data-hour={scene.hour} data-night={dark(scene.night) ? scene.night : undefined} data-moods={scene.moods.join(' ')} data-colours={JSON.stringify(scene.palettes.map(({ id }) => [id, scene.colours[id]]))}>
   <div class="card-picture scene" data-scene data-shape="wide">
     <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading="lazy" />
   </div>
