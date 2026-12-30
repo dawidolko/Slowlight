@@ -67,6 +67,7 @@ if (!only) {
     await page.waitForFunction(() => document.querySelectorAll('[name=palette]')[1]?.value === 'baltic')
     await page.click('.colours label:has([value=baltic])')
     await page.click('[data-use]')
+    expect(/ Tideline /.test(await page.textContent('#use-name')), 'the window does not name the wallpaper')
     const command = await page.textContent('[data-command]')
     expect(command.includes('set tideline --palette baltic'), `the command is ${command}`)
     expect(page.url().endsWith('?scene=tideline&palette=baltic'), `the address is ${page.url()}`)

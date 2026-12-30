@@ -4,11 +4,12 @@ import { ui } from '../data/ui.js'
 
 const { lang, scene } = Astro.props
 const t = ui[lang].use
+const [before, after] = t.heading.split('{name}')
 ---
 
 <dialog class="use" data-use-box aria-labelledby="use-name" closedby="any">
   <form method="dialog"><button class="shut" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></form>
-  <h2 id="use-name">{t.heading.replace('{name}', '')}<span data-use-name>{scene.name}</span></h2>
+  <h2 id="use-name">{before}<span data-use-name>{scene.name}</span>{after}</h2>
   <fieldset class="segments">
     <legend class="hidden">{t.system}</legend>
     {[['macos', 'macOS'], ['windows', 'Windows'], ['linux', 'Linux']].map(([value, label]) => (

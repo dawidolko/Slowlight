@@ -1602,6 +1602,12 @@ td {
 }
 
 @media (min-width: 110rem) {
+  .question {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
   .gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
