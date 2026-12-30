@@ -27,7 +27,7 @@ jobs:
           path: |
             site/public/stills
             site/src/generated
-          key: stills-${{ hashFiles('wallpapers/**', 'shaders/**', 'crates/**', 'site/scripts/stills.mjs', 'site/src/data/wallpapers.js') }}
+          key: stills-${{ hashFiles('wallpapers/**', 'shaders/**', 'crates/**', 'site/scripts/stills.mjs', 'site/src/data/wallpapers.js', 'site/src/data/hours.js') }}
       - if: steps.stills.outputs.cache-hit != 'true'
         run: rustup toolchain install stable --profile minimal
       - if: steps.stills.outputs.cache-hit != 'true'
