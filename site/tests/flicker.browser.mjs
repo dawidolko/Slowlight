@@ -14,7 +14,7 @@ const keep = process.argv[2]
 const { base, close } = await serve()
 const browser = await launch()
 
-/* The page believes that it is this hour, and collects every layout shift. */
+/* The page believes that it is this hour, does not play its day, and collects every layout shift. */
 const prepare = (hour) => {
   const Real = Date
   const now = new Real()
@@ -25,6 +25,7 @@ const prepare = (hour) => {
     }
     static now = () => Real.now() + move
   }
+  sessionStorage.setItem('slowlight-day', 'played')
   globalThis.shifts = 0
   new PerformanceObserver((list) => list.getEntries().forEach((entry) => (globalThis.shifts += entry.value))).observe({ type: 'layout-shift', buffered: true })
 }

@@ -1,0 +1,50 @@
+---
+/* What helps beside a guide: a scene that moves, what happens when, files, or examples to read. */
+import { scenes } from '../data/site.js'
+import { repository, root, ui } from '../data/ui.js'
+import Card from './Card.astro'
+
+const { lang, guide } = Astro.props
+const t = ui[lang].aside
+const files = { macos: 'macos-universal.tar.gz', windows: 'windows-x64.zip', linux: 'linux-x64.tar.gz' }
+const shown = { faq: 'rain', install: 'pines', settings: 'contours', 'how-it-stays-light': 'dunes', 'write-your-own': 'ink' }[guide]
+const scene = scenes.find(({ id }) => id === shown)
+---
+
+<aside class="help">
+  {guide === 'install' && (
+    <section>
+      <h2>{t.get}</h2>
+      <ul class="file-list">
+        {Object.entries(files).map(([system, file]) => <li><a href={`${repository}/releases/latest/download/slowlight-${file}`}>{t.files[system]}</a></li>)}
+      </ul>
+      <p><a href={`${repository}/releases`}>{t.sums}</a></p>
+    </section>
+  )}
+  {['faq', 'how-it-stays-light', 'settings'].includes(guide) && (
+    <section>
+      <h2 id="when">{t.whenHeading}</h2>
+      <dl class="when">{t.when.map(([moment, result]) => <div><dt>{moment}</dt><dd>{result}</dd></div>)}</dl>
+    </section>
+  )}
+  {guide === 'how-it-stays-light' && (
+    <section>
+      <h2>{t.number}</h2>
+      <p>{t.numberText}</p>
+      <pre tabindex="0"><code>slowlight measure</code></pre>
+    </section>
+  )}
+  {guide === 'write-your-own' && (
+    <section>
+      <h2>{t.examples}</h2>
+      <ul class="file-list">
+        {scenes.map(({ id, name }) => <li><a href={`${repository}/blob/main/wallpapers/${id}.wgsl`}>{name}</a></li>)}
+      </ul>
+    </section>
+  )}
+  <Card lang={lang} scene={scene} level="h2" sizes="(min-width: 75rem) 22rem, (min-width: 40rem) 50vw, 100vw" />
+  {guide === 'faq' && <p><a class="button quiet" href={`${repository}/issues/new`}>{t.ask}</a></p>}
+</aside>
+<script>
+  import '../scripts/gallery.js'
+</script>

@@ -1,0 +1,96 @@
+---
+/*
+ * The large live wallpaper with everything that changes it. On the home page it
+ * carries the headline and a strip of all scenes, on the page of a wallpaper the
+ * way to the neighbours. The controls stay below the picture and never cover it.
+ */
+import { script } from '../data/early.js'
+import { hourPicture, hours } from '../data/hours.js'
+import { downloads, picture, scenePath, scenes } from '../data/site.js'
+import { root, ui } from '../data/ui.js'
+import skies from '../generated/skies.json'
+import DayStrip from './DayStrip.astro'
+import Swatch from './Swatch.astro'
+
+const { lang, scene, home = false } = Astro.props
+const t = ui[lang].show
+const at = scenes.indexOf(scene)
+const [before, after] = [scenes[(at + scenes.length - 1) % scenes.length], scenes[(at + 1) % scenes.length]]
+const first = JSON.stringify({ id: scene.id, ids: home ? scenes.map(({ id }) => id) : [scene.id], palettes: scene.palettes.map(({ id }) => id), hours, sky: skies[scene.id] })
+const words = JSON.stringify({ pause: t.pause, play: t.play, day: t.day, stop: t.stop, copied: t.copied, share: t.share })
+const names = JSON.stringify(Object.fromEntries((home ? scenes : [scene]).map(({ id, name }) => [id, name])))
+---
+
+<section class:list={['show', home ? 'show-home' : 'show-scene']} data-stage data-wallpaper={scene.id} data-home={home || undefined} aria-label={t.label}>
+  <div class="scene" data-scene data-hours={first}>
+    <img data-first alt={home ? '' : scene[lang].alt} fetchpriority="high" />
+    <noscript><img src={hourPicture(scene.id, 18.25, 'wide')} alt={scene[lang].alt} width="1600" height="900" /></noscript>
+  </div>
+  <script is:inline set:html={script} />
+  <div class="show-text"><slot /></div>
+  {!home && (
+    <nav class="sides" aria-label={t.neighbours}>
+      <a href={scenePath(lang, before.id)} data-side="left" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{before.name}</span></a>
+      <a href={scenePath(lang, after.id)} data-side="right" rel="next"><span>{after.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a>
+    </nav>
+  )}
+  <button type="button" class="hold" data-motion><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /><path d="M8 5l11 7-11 7z" /></svg><span>{t.pause}</span></button>
+</section>
+
+<section class="controls" data-panel data-words={words} data-names={names} data-root={root(lang)} aria-label={t.controls} hidden>
+  {home && (
+    <fieldset class="strip">
+      <legend>{t.choose}</legend>
+      <div class="strip-row" data-strip>
+        {scenes.map((one) => (
+          <label>
+            <input type="radio" name="scene" value={one.id} checked={one === scene} autocomplete="off" />
+            <img src={picture(one.id, one.palettes[0].id, '320w')} width="320" height="180" alt="" loading="lazy" />
+            <span>{one.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+  <div class="tune">
+    <fieldset class="colours">
+      <legend>{t.colours}</legend>
+      <div data-colours>
+        {scene.palettes.map((palette, i) => (
+          <label><input type="radio" name="palette" value={palette.id} checked={i === 0} autocomplete="off" /><span><Swatch palette={palette} />{palette.title}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="day">
+      <label for="hour">{t.hour} <output data-clock>12:00</output></label>
+      <div class="day-slider">
+        <DayStrip palette={scene.palettes[0]} />
+        <input id="hour" type="range" min="0" max="23.95" step="0.05" value="12" data-hour />
+      </div>
+      <div class="day-marks" aria-hidden="true"><span class="rise">{t.sunrise} 6:30</span><span class="set">{t.sunset} 20:00</span></div>
+      <div class="day-buttons">
+        <button type="button" class="plain" data-day-play>{t.day}</button>
+        <button type="button" class="plain" data-now>{t.now}</button>
+      </div>
+    </div>
+    <div class="take">
+      <button type="button" class="button" data-use aria-haspopup="dialog">{t.use}</button>
+      {home ? (
+        <a class="button quiet" href={scenePath(lang, scene.id)} data-open>{t.full}</a>
+      ) : (
+        <Fragment>
+          <button type="button" class="button quiet" popovertarget="sizes">{t.picture}</button>
+          <div id="sizes" class="sizes" popover data-sizes>
+            {downloads.map((size) => <a href={picture(scene.id, scene.palettes[0].id, size)} data-size={size} download>{ui[lang].page.sizes[size]}</a>)}
+            <a href="#render">{t.other}</a>
+          </div>
+          <button type="button" class="button quiet" data-share>{t.share}</button>
+        </Fragment>
+      )}
+    </div>
+  </div>
+</section>
+<script is:inline set:html={script} />
+<script>
+  import '../scripts/show.js'
+</script>

@@ -5,9 +5,7 @@ const WAIT = 180
 
 document.querySelectorAll('[data-scene-card]').forEach((card) => {
   const holder = card.querySelector('[data-scene]')
-  const image = holder.querySelector('img')
   let live = null
-  let palette = 0
   let timer = 0
 
   const begin = () => {
@@ -17,7 +15,7 @@ document.querySelectorAll('[data-scene-card]').forEach((card) => {
       live = new Live(holder, { sharpness: 1 })
       live.onInterrupt = end
       live.start()
-      live.show(card.dataset.sceneCard, { palette, hour: Number(card.dataset.hour) }).catch(() => {})
+      live.show(card.dataset.sceneCard, { hour: Number(card.dataset.hour) }).catch(() => {})
     }, WAIT)
   }
   const end = () => {
@@ -30,9 +28,4 @@ document.querySelectorAll('[data-scene-card]').forEach((card) => {
   card.addEventListener('pointerleave', () => !card.matches(':focus-within') && end())
   card.addEventListener('focusin', () => card.matches(':has(:focus-visible)') && begin())
   card.addEventListener('focusout', (event) => !card.contains(event.relatedTarget) && end())
-  card.addEventListener('change', ({ target }) => {
-    palette = Number(target.value)
-    image.srcset = target.dataset.srcset
-    live?.set({ palette })
-  })
 })

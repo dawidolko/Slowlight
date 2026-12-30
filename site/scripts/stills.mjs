@@ -32,9 +32,9 @@ for (const { id, palettes } of index) {
       const source = `${out}/source.png`
       rmSync(source, { force: true })
       render(id, palette.id, '2560x1440', at, source)
-      const widths = i === 0 ? [640, 1280, 2560] : [640, 1280]
+      const widths = i === 0 && !mark ? [320, 640, 1280] : [640, 1280]
       for (const width of widths) {
-        await sharp(source).resize(width).webp({ quality: width > 2000 ? 80 : 84, effort: 5 }).toFile(`${name}-${width}w.webp`)
+        await sharp(source).resize(width).webp({ quality: 84, effort: 5 }).toFile(`${name}-${width}w.webp`)
       }
       rmSync(source)
     }

@@ -1,0 +1,32 @@
+---
+/* A drawn desktop that shows one thing: the engine stops as soon as a window covers the wallpaper. */
+import { picture, scenes, srcset } from '../data/site.js'
+import { root, ui } from '../data/ui.js'
+
+const { lang, id = 'meadow' } = Astro.props
+const t = ui[lang].demo
+const scene = scenes.find((one) => one.id === id)
+const words = JSON.stringify(t.states)
+---
+
+<section class="block demo" aria-labelledby="demo">
+  <div class="demo-text">
+    <h2 id="demo">{t.heading}</h2>
+    <p>{t.text}</p>
+    <p><button type="button" class="button" data-cover data-on={t.uncover} hidden>{t.cover}</button></p>
+    <p class="demo-says" data-says data-words={words}></p>
+    <p>{t.short} <a href={`${root(lang)}how-it-stays-light/`}>{t.more}</a></p>
+  </div>
+  <figure>
+    <div class="desk" data-desk data-id={id} data-hour={scene.hour}>
+      <div class="scene" data-scene data-shape="wide">
+        <img src={picture(id, scene.palettes[0].id, '1280w')} srcset={srcset(id, scene.palettes[0].id)} sizes="(min-width: 60rem) 55vw, 100vw" width="1280" height="720" alt="" loading="lazy" />
+      </div>
+      <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <figcaption>{t.caption}</figcaption>
+  </figure>
+</section>
+<script>
+  import '../scripts/demo.js'
+</script>

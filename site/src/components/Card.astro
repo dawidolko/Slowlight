@@ -1,30 +1,18 @@
 ---
-/* One wallpaper of the gallery: a picture that can move, its name and its palettes. */
+/* One wallpaper of the gallery. It moves under the pointer or the focus, and the whole card opens its page. */
 import { picture, scenePath, srcset } from '../data/site.js'
 import { ui } from '../data/ui.js'
-import Swatch from './Swatch.astro'
 
-const { lang, scene, sizes, level = 'h3', lazy = true } = Astro.props
+const { lang, scene, sizes = '(min-width: 60rem) 32vw, (min-width: 40rem) 50vw, 100vw', level = 'h3' } = Astro.props
 const Heading = level
 const [first] = scene.palettes
 ---
 
 <article class="card" data-scene-card={scene.id} data-hour={scene.hour}>
-  <a class="card-picture scene" href={scenePath(lang, scene.id)} tabindex="-1" aria-hidden="true" data-scene data-shape="wide">
-    <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading={lazy ? 'lazy' : 'eager'} />
-  </a>
-  <div class="card-line">
-    <Heading><a href={scenePath(lang, scene.id)}>{scene.name}</a></Heading>
-    <fieldset class="dots small">
-      <legend class="hidden">{scene.name}: {ui[lang].controls.palette}</legend>
-      {scene.palettes.map((palette, i) => (
-        <label title={palette.title}>
-          <input type="radio" name={`palette-${scene.id}`} value={i} checked={i === 0} data-srcset={srcset(scene.id, palette.id)} autocomplete="off" />
-          <Swatch palette={palette} />
-          <span class="hidden">{palette.title}</span>
-        </label>
-      ))}
-    </fieldset>
+  <div class="card-picture scene" data-scene data-shape="wide">
+    <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading="lazy" />
   </div>
+  <Heading><a href={scenePath(lang, scene.id)}>{scene.name}</a></Heading>
   <p>{scene[lang].summary}</p>
+  <p class="card-note">{ui[lang].card.palettes.replace('{count}', scene.palettes.length)}</p>
 </article>

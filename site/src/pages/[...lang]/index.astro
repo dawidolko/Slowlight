@@ -1,8 +1,8 @@
 ---
-import Commands from '../../components/Commands.astro'
+import Demo from '../../components/Demo.astro'
 import Gallery from '../../components/Gallery.astro'
-import Panel from '../../components/Panel.astro'
-import Stage from '../../components/Stage.astro'
+import Show from '../../components/Show.astro'
+import Use from '../../components/Use.astro'
 import Page from '../../layouts/Page.astro'
 import { everyLanguage } from '../../data/paths.js'
 import { scenes, site, version } from '../../data/site.js'
@@ -35,37 +35,26 @@ const data = [
 ---
 
 <Page lang={lang} title={t.home.title} description={t.home.description} data={data}>
-  <Stage lang={lang} scene={scenes[0]} desktop />
-  <Panel lang={lang} id={scenes[0].id} desktop />
+  <Show lang={lang} scene={scenes[0]} home>
+    <h1>{t.show.heading}</h1>
+    <p>{t.show.text}</p>
+    <p class="actions">
+      <a class="button" href={`${home}install/`} data-get={t.show.download}>{t.show.downloadPlain}</a>
+      <a class="button over" href={`${home}wallpapers/`}>{t.show.browse}</a>
+    </p>
+  </Show>
+  <Use lang={lang} scene={scenes[0]} />
 
   <section class="block" aria-labelledby="scenes">
     <div class="block-head">
       <h2 id="scenes">{t.homeGallery.heading}</h2>
       <p>{t.homeGallery.lead}</p>
     </div>
-    <Gallery lang={lang} />
-    <p class="after"><a href={`${home}wallpapers/`}>{t.homeGallery.all}</a></p>
+    <Gallery lang={lang} only={6} />
+    <p class="after"><a class="button quiet" href={`${home}wallpapers/`}>{t.homeGallery.all}</a></p>
   </section>
 
-  <section class="block split" aria-labelledby="light">
-    <div>
-      <h2 id="light">{t.light.heading}</h2>
-      <p>{t.light.text}</p>
-      <p><a href={`${home}how-it-stays-light/`}>{t.light.more}</a></p>
-    </div>
-    <dl class="reasons">
-      {t.light.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-
-  <section class="block split" aria-labelledby="install">
-    <div>
-      <h2 id="install">{t.install.heading}</h2>
-      <p>{t.install.text}</p>
-      <p><a href={`${home}install/`}>{t.install.more}</a></p>
-    </div>
-    <Commands lang={lang} />
-  </section>
+  <Demo lang={lang} />
 
   <section class="block split" aria-labelledby="truth">
     <div>

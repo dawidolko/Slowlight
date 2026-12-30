@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content'
+import Aside from '../../components/Aside.astro'
 import Crumbs from '../../components/Crumbs.astro'
 import Editor from '../../components/Editor.astro'
 import Measured from '../../components/Measured.astro'
@@ -16,7 +17,11 @@ const { lang, guide } = Astro.props
 const questions = guide === 'faq'
 const entry = questions ? null : (await getCollection('guides')).find(({ id }) => id === `${lang}/${guide}`)
 const about = questions ? faq[lang] : entry.data
-const Content = entry && (await render(entry)).Content
+const { Content, headings = [] } = entry ? await render(entry) : {}
+let from = 0
+const groups = questions ? about.groups.map(([label, count], i) => ({ label, slug: `group-${i + 1}`, list: about.list.slice(from, (from += count)) })) : []
+const places = questions ? groups : headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, label: text }))
+const t = ui[lang].aside
 const file = questions ? 'site/src/data/faq.js' : `site/src/content/${lang}/${guide}.md`
 const crumbs = [['Slowlight', root(lang)], [about.heading, `${root(lang)}${guide}/`]]
 const data = [breadcrumbs(crumbs)]
@@ -29,16 +34,38 @@ if (questions)
 ---
 
 <Page lang={lang} path={`${guide}/`} title={about.title} description={about.description} data={data}>
-  <div class="block first">
+  <div class="inner-head">
     <Crumbs lang={lang} items={crumbs} />
+    <h1>{about.heading}</h1>
+  </div>
+  {guide === 'write-your-own' && <div class="inner-wide"><Editor lang={lang} /></div>}
+  <div class:list={['inner', guide === 'compare' && 'two']}>
+    <nav class="places" aria-label={t.page}>
+      {questions && (
+        <search>
+          <label for="find">{t.search}</label>
+          <input id="find" type="search" autocomplete="off" data-find />
+          <p role="status" data-found={t.found} data-nothing={t.nothing}></p>
+        </search>
+      )}
+      <p class="places-name">{t.page}</p>
+      <ul>{places.map(({ slug, label }) => <li><a href={`#${slug}`}>{label}</a></li>)}</ul>
+    </nav>
     <article class="prose">
-      <h1>{about.heading}</h1>
-      {guide === 'write-your-own' && <Editor lang={lang} />}
-      {questions ? (
-        <div class="questions">{about.list.map(([question, answer]) => <section><h2>{question}</h2><p>{answer}</p></section>)}</div>
-      ) : <Content />}
+      {questions ? groups.map(({ label, slug, list }) => (
+        <section class="group" aria-labelledby={slug}>
+          <h2 id={slug}>{label}</h2>
+          {list.map(([question, answer]) => <div class="question" data-question><h3>{question}</h3><p>{answer}</p></div>)}
+        </section>
+      )) : <Content />}
       {guide === 'how-it-stays-light' && <Measured lang={lang} />}
+      <p class="note"><a href={`${repository}/edit/main/${file}`}>{ui[lang].edited}</a></p>
     </article>
-    <p class="note"><a href={`${repository}/edit/main/${file}`}>{ui[lang].edited}</a></p>
+    {guide !== 'compare' && <Aside lang={lang} guide={guide} />}
   </div>
 </Page>
+{questions && (
+  <script>
+    import '../../scripts/faq.js'
+  </script>
+)}

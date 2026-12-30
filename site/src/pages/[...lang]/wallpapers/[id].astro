@@ -1,9 +1,7 @@
 ---
-import Commands from '../../../components/Commands.astro'
-import Crumbs from '../../../components/Crumbs.astro'
 import DayStrip from '../../../components/DayStrip.astro'
-import Panel from '../../../components/Panel.astro'
-import Stage from '../../../components/Stage.astro'
+import Show from '../../../components/Show.astro'
+import Use from '../../../components/Use.astro'
 import Page from '../../../layouts/Page.astro'
 import { everyLanguage } from '../../../data/paths.js'
 import { breadcrumbs, downloads, picture, scenePath, scenes, site, srcset } from '../../../data/site.js'
@@ -11,9 +9,9 @@ import { repository, root, ui } from '../../../data/ui.js'
 
 export const getStaticPaths = () =>
   everyLanguage().flatMap(({ params, props }) =>
-    scenes.map((scene, i) => ({ params: { ...params, id: scene.id }, props: { ...props, scene, next: scenes[(i + 1) % scenes.length] } })),
+    scenes.map((scene, i) => ({ params: { ...params, id: scene.id }, props: { ...props, scene } })),
   )
-const { lang, scene, next } = Astro.props
+const { lang, scene } = Astro.props
 const t = ui[lang].page
 const text = scene[lang]
 const [first] = scene.palettes
@@ -38,15 +36,14 @@ const image = {
 ---
 
 <Page lang={lang} path={path} title={text.title} description={text.description} image={social} data={[breadcrumbs(crumbs), image]}>
-  <Stage lang={lang} scene={scene} />
-  <Panel lang={lang} id={scene.id} />
+  <Show lang={lang} scene={scene}>
+    <p class="back"><a href={`${root(lang)}wallpapers/`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{ui[lang].show.all}</a></p>
+    <h1>{scene.name}</h1>
+    <p>{text.summary}</p>
+  </Show>
+  <Use lang={lang} scene={scene} />
 
-  <div class="block first">
-    <Crumbs lang={lang} items={crumbs} />
-    <div class="block-head">
-      <h1>{scene.name}</h1>
-      <p>{text.summary}</p>
-    </div>
+  <div class="block">
     <div class="story">
       <section><h2>{t.motion}</h2><p>{text.motion}</p></section>
       <section><h2>{t.day}</h2><p>{text.day}</p></section>
@@ -79,11 +76,6 @@ const image = {
     <p class="note">{t.stillsLead}</p>
   </section>
 
-  <section class="block split" aria-labelledby="use">
-    <h2 id="use">{t.use}</h2>
-    <Commands lang={lang} command={`./slowlight set ${scene.id} --palette ${first.id}\n./slowlight start`} />
-  </section>
-
   <section class="block split" aria-labelledby="render">
     <div>
       <h2 id="render">{t.render}</h2>
@@ -99,7 +91,6 @@ const image = {
     </form>
   </section>
 
-  <p class="block next"><a href={scenePath(lang, next.id)}>{t.next}: {next.name}</a></p>
 </Page>
 <script>
   import '../../../scripts/render.js'

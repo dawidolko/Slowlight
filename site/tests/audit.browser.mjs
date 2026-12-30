@@ -20,6 +20,7 @@ const problems = []
 
 async function open(options, path) {
   const context = await browser.newContext(options)
+  await context.addInitScript(() => sessionStorage.setItem('slowlight-day', 'played'))
   const page = await context.newPage()
   page.on('pageerror', (error) => problems.push(`${path}: ${error.message}`))
   page.on('console', (message) => message.type() === 'error' && problems.push(`${path}: ${message.text().slice(0, 200)}`))
