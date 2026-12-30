@@ -21,6 +21,7 @@ lexopt = "0.3"
 png = "0.18"
 pollster = "1"
 serde.workspace = true
+serde_json.workspace = true
 toml.workspace = true
 wgpu = { version = "31", default-features = false, features = ["std", "wgsl", "metal", "dx12", "vulkan", "gles"] }
 winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11"] }
@@ -40,5 +41,4 @@ raw-window-handle = "0.6"
 smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop"] }
 wayland-backend = { version = "0.3", features = ["client_system", "dlopen"] }
 wayland-client = "0.31"
-wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 x11rb = { version = "0.13", features = ["screensaver", "dpms"] }

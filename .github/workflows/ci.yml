@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'site/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  check:
+    name: Check on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        if: runner.os == 'Linux'
+        run: |
+          cargo fmt --all --check || {
+            cargo fmt --all
+            git diff > format.patch
+            echo "wrong=1" >> "$GITHUB_ENV"
+          }
+      - uses: actions/upload-artifact@v4
+        if: env.wrong
+        with: { name: format-patch, path: format.patch }
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - name: Shaders for the web
+        if: runner.os == 'Linux'
+        run: cargo run -p slowlight-scenes -- web-data
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: web-data
+          path: |
+            web-data
+            Cargo.lock
+      - name: Refuse unformatted code
+        if: env.wrong
+        run: exit 1

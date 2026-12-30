@@ -1,0 +1,42 @@
+# Settings of Slowlight. The running wallpaper reads this file again within a second of a change.
+
+# A name from `slowlight list`, or a path to your own .wgsl file.
+wallpaper = "dunes"
+
+# A palette of that wallpaper. Empty means its first one.
+palette = ""
+
+# The most frames a second. A wallpaper may ask for fewer, never for more.
+fps = 24
+
+# Size of the drawn picture against the screen, 0.2 to 1. 0 adjusts it by itself to gpu_budget.
+scale = 0.0
+
+# Milliseconds of graphics time one frame may take before the picture is drawn smaller.
+gpu_budget = 4.0
+
+# Stop completely while windows cover a screen. Every screen is judged on its own.
+pause_when_covered = true
+
+# On battery: "still" (one frame a minute), "slow" (half the frames) or "run".
+on_battery = "still"
+
+# One frame a minute all the time: the light follows the hour, nothing else moves.
+still = false
+
+# Set by `slowlight pause` and `slowlight resume`.
+paused = false
+
+# Your daylight. No location is read or sent anywhere.
+sunrise = "06:30"
+sunset = "20:00"
+
+# Several wallpapers in turn, changed every so many hours. Empty means always the one above.
+playlist = []
+change_hours = 24
+
+# A different wallpaper on one screen. `slowlight screens` prints the names.
+# [[screen]]
+# name = "DP-1"
+# wallpaper = "rain"
+# palette = "harbour"
