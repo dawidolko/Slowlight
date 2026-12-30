@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/scenes", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+authors = ["Dawid Olko"]
+repository = "https://github.com/dawidolko/Slowlight"
+homepage = "https://slowlight.dawidolko.pl"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
