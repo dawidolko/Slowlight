@@ -79,18 +79,23 @@ Each one has at least three palettes, and each palette has a day, a dusk and a n
 <!-- measured:start -->
 | Wallpaper | Frames a second | Drawn size | Graphics card per frame | Processor per frame |
 | --- | ---: | ---: | ---: | ---: |
-| Dunes | 24 | 75% | 1.95 ms | 0.76 ms |
-| Tideline | 24 | 75% | 6.11 ms | 0.51 ms |
-| Papercut | 20 | 65% | 6.32 ms | 0.75 ms |
-| Aurora | 24 | 75% | 8.20 ms | 0.54 ms |
-| Contours | 15 | 75% | 3.83 ms | 0.25 ms |
-| Pines | 24 | 75% | 2.10 ms | 0.72 ms |
-| Ink | 24 | 75% | 5.23 ms | 0.99 ms |
-| Meadow | 24 | 75% | 7.81 ms | 0.75 ms |
-| Rain | 24 | 75% | 6.56 ms | 0.81 ms |
-| Polaris | 12 | 75% | 8.25 ms | 0.75 ms |
+| Dunes | 24 | 75% | 3.03 ms | 0.65 ms |
+| Riverside | 20 | 75% | 3.65 ms | 0.55 ms |
+| Tideline | 24 | 75% | 7.13 ms | 0.75 ms |
+| Windowlight | 24 | 75% | 1.98 ms | 0.87 ms |
+| Papercut | 20 | 65% | 9.62 ms | 0.61 ms |
+| Aurora | 24 | 75% | 8.36 ms | 0.84 ms |
+| Pond | 24 | 75% | 7.49 ms | 0.71 ms |
+| Pleat | 20 | 75% | 1.81 ms | 0.72 ms |
+| Beacon | 24 | 75% | 4.23 ms | 0.71 ms |
+| Contours | 15 | 75% | 5.19 ms | 0.92 ms |
+| Pines | 24 | 75% | 2.84 ms | 0.71 ms |
+| Ink | 24 | 75% | 6.44 ms | 0.73 ms |
+| Meadow | 24 | 75% | 9.05 ms | 0.57 ms |
+| Rain | 24 | 55% | 8.05 ms | 0.72 ms |
+| Polaris | 12 | 75% | 9.58 ms | 0.85 ms |
 
-Measured on 30 December 2026 with `slowlight measure --size 2560x1440 --hour 13 --for 10` on an Apple M3 Pro (macOS 26.6.2, on battery, other programs running). The first half of each run is left out. A card with so little to do runs at a low clock, which makes each frame longer, not more expensive. The whole run of 100 seconds used 3.7 seconds of processor time.
+Measured on 31 December 2026 with `slowlight measure --size 2560x1440 --hour 13 --for 10` on an Apple M3 Pro (macOS 26.6.2, on mains power, other programs running). The first half of each run is left out. A card with so little to do runs at a low clock, which makes each frame longer, not more expensive. The whole run of 150 seconds used 5.6 seconds of processor time.
 <!-- measured:end -->
 
 Measure your own computer with `slowlight measure`. The long version is in [How it stays light](https://slowlight.dawidolko.pl/how-it-stays-light/).
