@@ -7,6 +7,7 @@ export function GET() {
     languages.map((lang) => {
       const scene = scenes.find(({ id }) => path === `wallpapers/${id}/`)
       const other = languages.map((code) => `<xhtml:link rel="alternate" hreflang="${code}" href="${site}${root(code)}${path}"/>`)
+      other.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${site}/${path}"/>`)
       const images = (scene?.palettes ?? []).map(({ id }) => `<image:image><image:loc>${site}${picture(scene.id, id, '1280w')}</image:loc></image:image>`)
       return `<url><loc>${site}${root(lang)}${path}</loc>${other.join('')}${images.join('')}</url>`
     }),

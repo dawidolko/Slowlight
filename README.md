@@ -149,7 +149,7 @@ shaders/         functions that every wallpaper may call, and the last pass
 crates/scenes/   headers, palettes, clock, shader check, GLSL
 crates/app/      the program
 web/             the player for browsers and for Lively and Plash
-site/            the website, in English and Polish
+site/            the website: English by default, Polish at /pl/
 .docs/           architecture, roadmap, known weak points
 ```
 

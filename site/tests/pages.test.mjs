@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { homeFor } from '../src/scripts/language.js'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('.html') && !file.startsWith('google'))
@@ -31,6 +32,35 @@ test('one h1, a canonical address and three alternates', () => {
     assert.equal(html.match(/rel="canonical"/g)?.length, 1, `${file}: canonical`)
     assert.equal(html.match(/hreflang="(en|pl|x-default)" href="https/g)?.length, 3, `${file}: alternates`)
   }
+})
+
+test('English is the default and Polish is only a choice', () => {
+  const page = (file) => pages.find((one) => one.file === file).html
+  const home = page('index.html')
+  assert.match(home, /<html lang="en">/)
+  assert.match(home, /class="language" href="\/pl\/" hreflang="pl"/)
+  assert.match(page('pl/index.html'), /<html lang="pl">/)
+  assert.match(page('pl/index.html'), /class="language" href="\/" hreflang="en"/)
+  for (const { file, html } of open) {
+    const path = file.replace(/index\.html$/, '').replace(/^pl\//, '')
+    const [address, lang, locale] = file.startsWith('pl/') ? [`/pl/${path}`, 'pl', 'pl_PL'] : [`/${path}`, 'en', 'en_GB']
+    const site = 'https://slowlight.dawidolko.pl'
+    assert.ok(html.includes(`<html lang="${lang}">`), `${file}: lang`)
+    assert.ok(html.includes(`rel="canonical" href="${site}${address}"`), `${file}: canonical`)
+    assert.ok(html.includes(`hreflang="x-default" href="${site}/${path}"`), `${file}: x-default`)
+    assert.ok(html.includes(`og:url" content="${site}${address}"`), `${file}: og:url`)
+    assert.ok(html.includes(`og:locale" content="${locale}"`), `${file}: og:locale`)
+  }
+  const map = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
+  assert.equal(map.match(/hreflang="x-default"/g).length, map.match(/<loc>/g).length)
+  assert.ok(!/hreflang="x-default" href="[^"]*\/pl\//.test(map))
+  assert.equal(homeFor('/', null), null)
+  assert.equal(homeFor('/', 'en'), null)
+  assert.equal(homeFor('/', 'pl'), '/pl/')
+  assert.equal(homeFor('/faq/', 'pl'), null)
+  const scripts = readdirSync(join(dist, '_astro')).filter((file) => file.endsWith('.js'))
+  for (const file of scripts)
+    assert.ok(!/navigator\.languages?/.test(readFileSync(join(dist, '_astro', file), 'utf8')), `${file} asks for the language of the browser`)
 })
 
 test('every internal link and picture exists', () => {
