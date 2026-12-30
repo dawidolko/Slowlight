@@ -485,10 +485,168 @@ export const wallpapers = {
       ],
     },
   },
+  fluted: {
+    hour: 19.2,
+    night: 23,
+    moods: ['abstract', 'minimal'],
+    colours: { apricot: 'warm', 'sea-glass': 'green', mulberry: 'violet', smoke: 'neutral' },
+    en: {
+      title: 'Fluted: sunset behind ribbed glass wallpaper',
+      description:
+        'The sun of your hour behind a pane of ribbed glass, split into soft strips of light. A calm animated wallpaper for Windows, macOS and Linux.',
+      summary: 'The sun of this hour seen through a pane of ribbed glass.',
+      alt: 'A low sun over a dark horizon, broken into vertical strips by ribbed glass',
+      motion: 'The horizon and a second, softer light drift behind the glass. The strips change so slowly that you notice it only after a while.',
+      day: 'The sun stands at its real height and crosses the glass from left to right. After dark a smaller moon takes its place.',
+      how: [
+        'Behind the glass there are only a sky, a horizon and the sun. Every rib looks at them from a slightly different place, and that alone breaks the disc into strips.',
+        'The glass costs one division for a pixel and the view behind it is read three times, so this is one of the lightest scenes.',
+      ],
+    },
+    pl: {
+      title: 'Fluted: zachód słońca za ryflowanym szkłem',
+      description:
+        'Słońce z Twojej godziny za taflą ryflowanego szkła, rozbite na miękkie pasy światła. Spokojna animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Słońce o tej godzinie widziane przez ryflowane szkło.',
+      alt: 'Niskie słońce nad ciemnym horyzontem, rozbite przez ryflowane szkło na pionowe pasy',
+      motion: 'Za szkłem przesuwają się horyzont i drugie, łagodniejsze światło. Pasy zmieniają się tak wolno, że widać to dopiero po chwili.',
+      day: 'Słońce stoi na swojej prawdziwej wysokości i przechodzi przez szkło od lewej do prawej. Po zmroku zastępuje je mniejszy księżyc.',
+      how: [
+        'Za szkłem są tylko niebo, horyzont i słońce. Każdy prążek patrzy na nie z trochę innego miejsca i już samo to rozbija tarczę na pasy.',
+        'Szkło kosztuje jedno dzielenie na piksel, a widok za nim jest czytany trzy razy, więc to jedna z najlżejszych scen.',
+      ],
+    },
+  },
+  orrery: {
+    hour: 22.5,
+    moods: ['minimal', 'sky'],
+    colours: { brass: 'warm', 'midnight-ink': 'blue', clay: 'warm' },
+    en: {
+      title: 'Orrery: animated solar system wallpaper',
+      description:
+        'Eight planets on fine rings, where one second is one day. A quiet animated solar system for the desktop of Windows, macOS and Linux.',
+      summary: 'Eight planets on their rings, where one second is one day.',
+      alt: 'Planets on thin tilted rings around a glowing sun on a dark ground',
+      motion: 'The Earth needs about six minutes for a round, Mercury a minute and a half, and Neptune more than sixteen hours.',
+      day: 'By day the machine is drawn in ink on paper. In the evening the paper darkens, and at night the sun of the model lights the planets.',
+      how: [
+        'The years of the planets have their true proportions. Their sizes and distances do not: at a true scale you would see only the sun.',
+        'The rings are ellipses drawn from a formula, so they stay thin and sharp on every screen.',
+      ],
+    },
+    pl: {
+      title: 'Orrery: animowana tapeta z Układem Słonecznym',
+      description:
+        'Osiem planet na cienkich pierścieniach, gdzie jedna sekunda to jeden dzień. Spokojny animowany Układ Słoneczny na Windows, macOS i Linux.',
+      summary: 'Osiem planet na swoich orbitach, gdzie jedna sekunda to jeden dzień.',
+      alt: 'Planety na cienkich, pochylonych pierścieniach wokół świecącego słońca na ciemnym tle',
+      motion: 'Ziemia okrąża słońce w około sześć minut, Merkury w półtorej, a Neptun potrzebuje ponad szesnastu godzin.',
+      day: 'W dzień model jest narysowany tuszem na papierze. Wieczorem papier ciemnieje, a w nocy planety oświetla słońce modelu.',
+      how: [
+        'Lata planet mają prawdziwe proporcje. Rozmiary i odległości już nie: w prawdziwej skali byłoby widać tylko słońce.',
+        'Pierścienie to elipsy liczone ze wzoru, więc na każdym ekranie są cienkie i ostre.',
+      ],
+    },
+  },
+  kelp: {
+    hour: 13,
+    night: 22.5,
+    moods: ['water', 'nature'],
+    colours: { pacific: 'green', 'amber-forest': 'warm', 'violet-reef': 'violet' },
+    en: {
+      title: 'Kelp: animated underwater forest wallpaper',
+      description:
+        'A kelp forest with shafts of sun by day and glowing plankton at night. Free animated underwater wallpaper for Windows, macOS and Linux.',
+      summary: 'A forest under water, with shafts of sun by day and glowing plankton at night.',
+      alt: 'Tall kelp under water with rays of sunlight falling from the surface',
+      motion: 'All stalks bend with one slow current, a school of small fish passes, and the light from the surface wanders between them.',
+      day: 'The rays lean with the sun, long and golden in the evening. After dark the water goes nearly black and the plankton lights up.',
+      how: [
+        'The forest has three depths. The far one is pale and soft, the near one is dark and sharp, and the rays fall between them.',
+        'Each stalk knows the few blades close to a pixel and skips the rest, which keeps so many leaves cheap.',
+      ],
+    },
+    pl: {
+      title: 'Kelp: animowana tapeta z podwodnym lasem',
+      description:
+        'Las wodorostów ze smugami słońca w dzień i świecącym planktonem w nocy. Darmowa animowana tapeta podwodna na Windows, macOS i Linux.',
+      summary: 'Podwodny las ze smugami słońca w dzień i świecącym planktonem w nocy.',
+      alt: 'Wysokie wodorosty pod wodą i promienie słońca padające od powierzchni',
+      motion: 'Wszystkie łodygi gną się w jednym powolnym prądzie, przepływa ławica małych ryb, a światło z powierzchni wędruje między nimi.',
+      day: 'Promienie pochylają się razem ze słońcem, wieczorem są długie i złote. Po zmroku woda robi się prawie czarna i zapala się plankton.',
+      how: [
+        'Las ma trzy głębie. Daleka jest blada i miękka, bliska ciemna i ostra, a promienie padają pomiędzy nimi.',
+        'Każda łodyga sprawdza tylko kilka liści blisko piksela i pomija resztę, dlatego tak dużo liści kosztuje niewiele.',
+      ],
+    },
+  },
+  cloudsea: {
+    hour: 19,
+    night: 23,
+    moods: ['sky', 'nature'],
+    colours: { 'clear-morning': 'blue', 'rose-altitude': 'violet', slate: 'neutral' },
+    en: {
+      title: 'Cloudsea: animated wallpaper above the clouds',
+      description:
+        'Banks of cloud roll past two snowy peaks, seen from above the weather. Free animated sky wallpaper for Windows, macOS and Linux.',
+      summary: 'Banks of cloud rolling past two peaks, seen from above the weather.',
+      alt: 'Two snowy peaks standing out of a sea of clouds at sunset',
+      motion: 'Ten banks of cloud roll at their own speed, the near ones faster. The peaks are the only thing that stands still.',
+      day: 'The sun climbs over the peaks and changes the side that is lit. At sunset the clouds turn pink, and at night the moon and the stars stay.',
+      how: [
+        'The edge of every bank is made of rounded bumps with sharp creases between them, and it changes as it moves.',
+        'A pixel high above a bank skips it, and the peaks are drawn once a minute, because rock does not hurry.',
+      ],
+    },
+    pl: {
+      title: 'Cloudsea: animowana tapeta nad chmurami',
+      description:
+        'Ławice chmur płyną obok dwóch ośnieżonych szczytów, widziane znad pogody. Darmowa animowana tapeta z niebem na Windows, macOS i Linux.',
+      summary: 'Ławice chmur płynące obok dwóch szczytów, widziane znad pogody.',
+      alt: 'Dwa ośnieżone szczyty wystające z morza chmur o zachodzie słońca',
+      motion: 'Dziesięć ławic chmur płynie własnym tempem, bliższe szybciej. Tylko szczyty stoją w miejscu.',
+      day: 'Słońce wznosi się nad szczytami i zmienia oświetloną stronę. O zachodzie chmury różowieją, a w nocy zostają księżyc i gwiazdy.',
+      how: [
+        'Krawędź każdej ławicy składa się z okrągłych kłębów z ostrymi zagłębieniami i zmienia się w ruchu.',
+        'Piksel wysoko nad ławicą ją pomija, a szczyty rysują się raz na minutę, bo skała się nie spieszy.',
+      ],
+    },
+  },
+  hearth: {
+    hour: 20.6,
+    moods: ['nature', 'city'],
+    colours: { 'blue-hour': 'blue', alpenglow: 'violet', evergreen: 'green' },
+    en: {
+      title: 'Hearth: animated snowy village wallpaper',
+      description:
+        'A mountain village in falling snow, whose windows go out one after another. Free animated winter wallpaper for Windows, macOS and Linux.',
+      summary: 'A snowed-in village whose windows go out one after another.',
+      alt: 'Wooden houses and firs on a snowy hillside at dusk, with warm light in the windows',
+      motion: 'Snow falls in four depths, smoke leans in the wind above the chimneys, and the light in the windows flickers a little.',
+      day: 'The windows light up in the late afternoon and warm the snow under them. After ten they go out one by one, and a few wake before dawn.',
+      how: [
+        'Houses, firs and hills are drawn once a minute, with a number in every window that says when it goes dark.',
+        'A frame adds only the snow, the smoke and the light, so a whole village costs little.',
+      ],
+    },
+    pl: {
+      title: 'Hearth: animowana tapeta z zimową wioską',
+      description:
+        'Górska wioska w padającym śniegu, w której okna gasną jedno po drugim. Darmowa animowana tapeta zimowa na Windows, macOS i Linux.',
+      summary: 'Zasypana śniegiem wioska, w której okna gasną jedno po drugim.',
+      alt: 'Drewniane domy i jodły na ośnieżonym zboczu o zmierzchu, z ciepłym światłem w oknach',
+      motion: 'Śnieg pada na czterech głębokościach, dym nad kominami pochyla się na wietrze, a światło w oknach lekko drży.',
+      day: 'Okna zapalają się późnym popołudniem i ogrzewają śnieg pod sobą. Po dziesiątej gasną po kolei, a kilka budzi się przed świtem.',
+      how: [
+        'Domy, jodły i zbocza rysują się raz na minutę, a każde okno ma liczbę, która mówi, kiedy zgaśnie.',
+        'Klatka dodaje tylko śnieg, dym i światło, więc cała wioska kosztuje niewiele.',
+      ],
+    },
+  },
 }
 
 /* The first ones, for a varied start. Every other wallpaper follows in the order of this file. */
-const first = ['dunes', 'riverside', 'tideline', 'windowlight', 'papercut', 'aurora', 'pond', 'pleat', 'beacon']
+const first = ['dunes', 'riverside', 'kelp', 'windowlight', 'cloudsea', 'papercut', 'aurora', 'fluted', 'pond', 'hearth', 'tideline', 'orrery', 'pleat', 'beacon']
 
 export const order = [...first, ...Object.keys(wallpapers).filter((id) => !first.includes(id))]
 export const name = (id) => id[0].toUpperCase() + id.slice(1)
