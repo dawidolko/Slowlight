@@ -76,7 +76,7 @@ mod tests {
     #[test]
     fn a_sidereal_day_is_a_full_turn() {
         let begin = earth_rotation(1_800_000_000.0);
-        let end = earth_rotation(1_800_000_000.0 + 86_164.0905);
+        let end = earth_rotation(1_800_000_000.0 + 86_164.090_5);
         let apart = (end - begin + PI).rem_euclid(2.0 * PI) - PI;
         assert!(apart.abs() < 1e-4, "{apart}");
     }

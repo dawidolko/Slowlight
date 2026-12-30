@@ -62,7 +62,7 @@ impl Screen {
         config: &Config,
     ) -> Result<Self, String> {
         let able = surface.get_capabilities(&gpu.adapter);
-        let plain = able.formats.iter().copied().find(|format| !format.is_srgb());
+        let plain = able.formats.iter().copied().find(|format| !format.has_srgb_suffix());
         let format = plain.or(able.formats.first().copied()).ok_or("The screen offers no pixel format.")?;
         let shape = SurfaceConfiguration {
             usage: TextureUsages::RENDER_ATTACHMENT,

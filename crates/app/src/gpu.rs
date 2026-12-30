@@ -138,6 +138,7 @@ impl Gpu {
             format,
             usage: TextureUsages::RENDER_ATTACHMENT | TextureUsages::TEXTURE_BINDING | more,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         })
     }
 }

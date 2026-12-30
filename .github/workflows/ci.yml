@@ -87,7 +87,7 @@ jobs:
         if: runner.os == 'Linux'
         run: .tools/ci/start-x11.sh target/release/slowlight shots
       - name: Wayland
-        if: runner.os == 'Linux' && !cancelled()
+        if: runner.os == 'Linux'
         run: .tools/ci/start-wayland.sh target/release/slowlight shots
       - name: Desktop of macOS
         if: runner.os == 'macOS'
