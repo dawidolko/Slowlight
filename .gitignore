@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+site/src/generated/
+site/public/stills/
+.astro/
+.env
+.env.*
+.DS_Store
+*.log
+.tmp/
