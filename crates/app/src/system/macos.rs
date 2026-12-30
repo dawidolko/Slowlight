@@ -101,7 +101,7 @@ pub fn attach(window: &Window, _monitor: &MonitorHandle) -> Result<(), String> {
 pub fn leave() {}
 
 #[derive(Default)]
-pub struct Eyes;
+pub struct Eyes {}
 
 impl Eyes {
     /* The menu bar and the Dock stay visible over a maximised window, so only the area between them counts. */

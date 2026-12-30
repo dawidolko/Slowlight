@@ -52,9 +52,10 @@ impl Studio {
             sunrise: shot.daylight.0,
             sunset: shot.daylight.1,
             ratio: (f64::from(height.min(width)) / 900.0).max(0.5),
+            moment: shot.moment,
         };
         let view = picture.create_view(&Default::default());
-        self.painter.draw(&self.gpu, &view, shot.size, 1.0, &look, shot.moment, true);
+        self.painter.draw(&self.gpu, &view, shot.size, 1.0, &look, true);
         let row = (width * 4).next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT);
         let buffer = self.gpu.device.create_buffer(&BufferDescriptor {
             label: None,

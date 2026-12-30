@@ -26,6 +26,7 @@ pub struct Look<'a> {
     pub sunrise: f64,
     pub sunset: f64,
     pub ratio: f64,
+    pub moment: Moment,
 }
 
 struct Baked {
@@ -120,7 +121,8 @@ impl Painter {
         });
     }
 
-    fn numbers(size: (u32, u32), output: (u32, u32), look: &Look, moment: Moment, seconds: f64) -> [f32; 40] {
+    fn numbers(size: (u32, u32), output: (u32, u32), look: &Look, seconds: f64) -> [f32; 40] {
+        let moment = look.moment;
         let sun = clock::sun(moment.hour, look.sunrise, look.sunset);
         let (w, h) = (size.0 as f32, size.1 as f32);
         let mut data = [0.0; 40];
@@ -160,9 +162,9 @@ impl Painter {
         output: (u32, u32),
         scale: f64,
         look: &Look,
-        moment: Moment,
         whole_bake: bool,
     ) {
+        let moment = look.moment;
         let side = |length: u32| ((f64::from(length) * scale).round() as u32).max(8);
         let size = (side(output.0), side(output.1));
         self.fit(gpu, size);
@@ -172,7 +174,7 @@ impl Painter {
         let frames = if blend > 0.0 { 2 } else { 1 };
         for (i, buffer) in self.uniforms.iter().take(frames).enumerate() {
             let seconds = moment.seconds - clock::PERIOD * i as f64;
-            let numbers = Self::numbers(size, output, look, moment, seconds);
+            let numbers = Self::numbers(size, output, look, seconds);
             gpu.queue.write_buffer(buffer, 0, bytemuck::cast_slice(&numbers));
         }
         let (w, h) = (size.0 as f32, size.1 as f32);

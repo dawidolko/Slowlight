@@ -193,12 +193,12 @@ impl Screen {
             moment.seconds = *self.frozen.get_or_insert(moment.seconds);
         }
         let (sunrise, sunset) = config.daylight().unwrap_or((6.5, 20.0));
-        let look = Look { palette: &self.palette, sunrise, sunset, ratio: self.ratio };
+        let look = Look { palette: &self.palette, sunrise, sunset, ratio: self.ratio, moment };
         let output = (self.shape.width, self.shape.height);
         let scale = if self.mode == Mode::Still { 1.0 } else { self.quality.scale() };
         let view = picture.texture.create_view(&Default::default());
         let whole = self.mode == Mode::Still;
-        self.painter.draw(gpu, &view, output, scale, &look, moment, whole);
+        self.painter.draw(gpu, &view, output, scale, &look, whole);
         gpu.queue.present(picture);
         self.tally.frames += 1;
         self.tally.cpu_ms += begun.elapsed().as_secs_f64() * 1e3;

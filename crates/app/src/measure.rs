@@ -36,7 +36,6 @@ pub fn measure(
     let mut quality = Quality::new((config.scale > 0.0).then_some(config.scale), config.gpu_budget);
     let view = gpu.texture(size, format, TextureUsages::empty()).create_view(&Default::default());
     let (sunrise, sunset) = config.daylight()?;
-    let look = Look { palette: &wallpaper.palettes[0], sunrise, sunset, ratio: 1.0 };
     let fps = config.fps.min(wallpaper.fps).max(1);
     let frames = (seconds * f64::from(fps)).round().max(8.0) as u32;
     let begun = Instant::now();
@@ -53,7 +52,9 @@ pub fn measure(
                 measured += 1;
             }
         }
-        painter.draw(&gpu, &view, size, quality.scale(), &look, Moment { hour, ..Moment::now() }, false);
+        let moment = Moment { hour, ..Moment::now() };
+        let look = Look { palette: &wallpaper.palettes[0], sunrise, sunset, ratio: 1.0, moment };
+        painter.draw(&gpu, &view, size, quality.scale(), &look, false);
         if counts {
             cpu += start.elapsed().as_secs_f64() * 1e3;
             drawn += 1;

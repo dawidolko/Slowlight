@@ -9,7 +9,7 @@ pub fn write<'a>(options: &Options, gpu: &Gpu, screens: impl Iterator<Item = &'a
     let screens: Vec<_> = screens
         .map(|screen| {
             let tally = screen.tally;
-            let mean = |sum: f64, count: u64| (count > 0).then(|| sum / count as f64);
+            let mean = |sum: f64, count: u64| (count > 0).then_some(sum / count as f64);
             json!({
                 "name": screen.name,
                 "frames": tally.frames,

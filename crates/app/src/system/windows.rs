@@ -136,7 +136,7 @@ pub fn leave() {
 }
 
 #[derive(Default)]
-pub struct Eyes;
+pub struct Eyes {}
 
 impl Eyes {
     pub fn covered(&self, _window: &Window, monitor: &MonitorHandle) -> bool {
@@ -152,7 +152,7 @@ impl Eyes {
 }
 
 fn rect(r: &RECT) -> Rect {
-    Rect { left: r.left.into(), top: r.top.into(), right: r.right.into(), bottom: r.bottom.into() }
+    Rect::new(r.left.into(), r.top.into(), (r.right - r.left).into(), (r.bottom - r.top).into())
 }
 
 unsafe extern "system" fn collect(window: HWND, list: LPARAM) -> BOOL {

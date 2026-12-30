@@ -9,7 +9,7 @@ Only ideas were taken. No code, shader, picture or text of these projects is in 
 | --- | ---: | --- | --- | --- |
 | [Lively](https://github.com/lively-community/lively) | 20,654 | GPL-3.0 | Video, web and shader wallpapers for Windows | The best known one. Its [performance page](https://github.com/rocksdanister/lively/wiki/Performance) lists the pauses people need: full-screen apps, battery, and a check of how much of the desktop is covered |
 | [Wallpaper Engine for Linux](https://github.com/Almamu/linux-wallpaperengine) | 4,818 | GPL-3.0 | Plays Steam's Wallpaper Engine files | Needs the paid program and its files; layers and Wayland are the hard part |
-| [Plash](https://github.com/sindresorhus/Plash) | 4,049 | MIT | A website as the wallpaper of macOS | A web page is a fine way to share a wallpaper, but costs a whole browser engine |
+| [Plash](https://github.com/sindresorhus/Plash) | 4,049 | none stated | A website as the wallpaper of macOS | A web page is a fine way to share a wallpaper, but costs a whole browser engine |
 | [Wallpaper Engine KDE plugin](https://github.com/catsout/wallpaper-engine-kde-plugin) | 2,681 | GPL-2.0 | The same files inside Plasma | Archived |
 | [dynamic-wallpaper](https://github.com/adi1090x/dynamic-wallpaper) | 2,208 | GPL-3.0 | A script that changes a still every hour | Light through the day is loved, and 24 stills cost nothing to run. Last change in August 2023 |
 | [Hidamari](https://github.com/jeffshee/hidamari) | 2,176 | GPL-3.0 | Video wallpaper for Linux | Pause works on X11 only |

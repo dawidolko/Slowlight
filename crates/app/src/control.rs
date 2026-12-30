@@ -18,7 +18,7 @@ pub struct Running {
 fn lock_file() -> Result<File, String> {
     fs::create_dir_all(folder()).map_err(|e| e.to_string())?;
     let path = folder().join("running.lock");
-    File::options().create(true).append(true).open(path).map_err(|e| e.to_string())
+    File::options().create(true).read(true).append(true).open(path).map_err(|e| e.to_string())
 }
 
 pub fn is_running() -> bool {

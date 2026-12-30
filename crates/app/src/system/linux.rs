@@ -132,9 +132,10 @@ impl Eyes {
         let whole = Rect::new(place.x.into(), place.y.into(), size.width.into(), size.height.into());
         let desktop = numbers(connection, *root, "_NET_CURRENT_DESKTOP")?.first().copied().unwrap_or(0);
         let area = numbers(connection, *root, "_NET_WORKAREA")?
-            .chunks_exact(4)
-            .nth(desktop as usize)
-            .map(|v| Rect::new(v[0].into(), v[1].into(), v[2].into(), v[3].into()).overlap(&whole))
+            .as_chunks::<4>()
+            .0
+            .get(desktop as usize)
+            .map(|&[x, y, w, h]| Rect::new(x.into(), y.into(), w.into(), h.into()).overlap(&whole))
             .filter(|area| area.area() > whole.area() * 0.6)
             .unwrap_or(whole);
         let skipped = ["_NET_WM_WINDOW_TYPE_DESKTOP", "_NET_WM_WINDOW_TYPE_DOCK"]
@@ -156,7 +157,14 @@ impl Eyes {
             let shape = connection.get_geometry(window)?.reply();
             let at = connection.translate_coordinates(window, *root, 0, 0)?.reply();
             if let (Ok(shape), Ok(at)) = (shape, at) {
-                windows.push(Rect::new(at.dst_x.into(), at.dst_y.into(), shape.width.into(), shape.height.into()));
+                let frame = numbers(connection, window, "_NET_FRAME_EXTENTS")?;
+                let [left, right, top, bottom] = frame[..].try_into().unwrap_or([0u32; 4]).map(f64::from);
+                windows.push(Rect::new(
+                    f64::from(at.dst_x) - left,
+                    f64::from(at.dst_y) - top,
+                    f64::from(shape.width) + left + right,
+                    f64::from(shape.height) + top + bottom,
+                ));
             }
         }
         Ok(share(area, &windows) >= COVERED)
