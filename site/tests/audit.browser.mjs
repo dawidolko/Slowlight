@@ -87,6 +87,22 @@ if (!only)
       await context.close()
     }
 
+/* A browser without WebGPU gets the same picture from WebGL 2. */
+if (!only)
+  for (const scene of map.match(/(?<=\.pl\/wallpapers\/)[a-z]+(?=\/<)/g)) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined }))
+    const page = await context.newPage()
+    page.on('pageerror', (error) => problems.push(`WebGL ${scene}: ${error.message}`))
+    page.on('console', (message) => message.type() === 'error' && problems.push(`WebGL ${scene}: ${message.text().slice(0, 200)}`))
+    await page.goto(`${base}/wallpapers/${scene}/`)
+    const drawn = await page.waitForSelector('[data-stage] canvas.shown', { state: 'attached', timeout: 30000 }).then(() => true, () => false)
+    expect(drawn && !(await page.evaluate(() => navigator.gpu)), `WebGL ${scene}: no picture`)
+    await page.waitForTimeout(1000)
+    if (folder) await page.locator('[data-stage]').screenshot({ path: join(folder, `webgl-${scene}.png`) })
+    await context.close()
+  }
+
 /* What a visitor does: choose, open the window with the command, filter, keep, go to the neighbour. */
 if (!only) {
   if (folder) mkdirSync(folder, { recursive: true })

@@ -211,13 +211,15 @@ await change(wish.get('palette') ?? 0)
 /* The day plays once in a visit, so that the page explains its slider by itself. */
 if (home && !calm.matches && state.hour === null && !sessionStorage.getItem('slowlight-day')) {
   let touched = false
-  const touch = () => (touched = true)
-  panel.addEventListener('pointerdown', touch, { once: true })
-  panel.addEventListener('keydown', touch, { once: true })
+  const touch = ({ target }) => {
+    touched = true
+    if (target !== dayButton) day.stop()
+  }
+  document.addEventListener('pointerdown', touch)
+  document.addEventListener('keydown', touch)
   setTimeout(() => {
     if (touched || state.paused || !state.seen || document.hidden) return
     sessionStorage.setItem('slowlight-day', 'played')
     day.start()
   }, 2500)
-  panel.addEventListener('pointerdown', ({ target }) => target !== dayButton && target !== range && day.stop())
 }

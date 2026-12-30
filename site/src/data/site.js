@@ -1,10 +1,11 @@
 /* Addresses, still pictures and structured data that several pages share. */
 import index from '../generated/index.json'
 import { order, name, wallpapers } from './wallpapers.js'
+import { tieAll } from './text.js'
 import { root } from './ui.js'
 
 export const site = 'https://slowlight.dawidolko.pl'
-export const scenes = order.map((id) => ({ ...index.find((entry) => entry.id === id), name: name(id), ...wallpapers[id] }))
+export const scenes = order.map((id) => ({ ...index.find((entry) => entry.id === id), name: name(id), ...wallpapers[id], pl: tieAll(wallpapers[id].pl) }))
 export const downloads = ['2560x1440', '3840x2160', '1290x2796']
 export const version = '0.1.0'
 

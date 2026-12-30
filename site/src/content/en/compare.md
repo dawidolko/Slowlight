@@ -8,7 +8,7 @@ Several of these programs do more than Slowlight, and one of them may be the bet
 
 | Program | Systems | What it shows | Licence | Choose it when |
 | --- | --- | --- | --- | --- |
-| Slowlight | Windows, macOS, Linux | Ten scenes drawn by shaders, and your own | MIT, free | You want something calm that costs little, on more than one system |
+| Slowlight | Windows, macOS, Linux | Scenes drawn by shaders, and your own | MIT, free | You want something calm that costs little, on more than one system |
 | [Lively](https://github.com/lively-community/lively) | Windows | Videos, web pages, shaders, games | GPL-3.0, free | You use Windows and want your own videos or a large library |
 | [Wallpaper Engine](https://www.wallpaperengine.io) | Windows, Android | Scenes, videos, web pages from a huge Steam workshop | Paid | You want the largest choice and an editor |
 | [Plash](https://github.com/sindresorhus/Plash) | macOS | Any website | Free | You want a dashboard or a web page on the desktop |
@@ -18,7 +18,7 @@ Several of these programs do more than Slowlight, and one of them may be the bet
 
 ## Where Slowlight is weaker
 
-- There are ten wallpapers, not thousands.
+- The collection is small. Others have thousands of wallpapers.
 - It has a command line and a settings file, but no window with settings yet.
 - It is new. Problems that others solved years ago may still wait here.
 - The programs are not signed.

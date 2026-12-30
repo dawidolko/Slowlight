@@ -8,7 +8,9 @@ import { allowed } from '../data/early.js'
 import { site } from '../data/site.js'
 import { ui, repository, root } from '../data/ui.js'
 
-const { lang, path = '', title, description, image = '/og/slowlight-animated-wallpapers.jpg', data = [], hidden = false, bare = false } = Astro.props
+const { lang, path = '', image = '/og/slowlight-animated-wallpapers.jpg', data = [], hidden = false, bare = false } = Astro.props
+/* The hard spaces of the Polish texts are for the page, not for search engines. */
+const [title, description] = [Astro.props.title, Astro.props.description].map((text) => text.replaceAll('\u00a0', ' '))
 const t = ui[lang]
 const address = (code) => site + root(code) + path
 const policy =

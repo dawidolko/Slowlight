@@ -1,6 +1,7 @@
 ---
 /* What helps beside a guide: a scene that moves, what happens when, files, or examples to read. */
 import { scenes } from '../data/site.js'
+import { rich } from '../data/text.js'
 import { repository, root, ui } from '../data/ui.js'
 import Card from './Card.astro'
 
@@ -24,7 +25,7 @@ const scene = scenes.find(({ id }) => id === shown)
   {['faq', 'how-it-stays-light', 'settings'].includes(guide) && (
     <section>
       <h2 id="when">{t.whenHeading}</h2>
-      <dl class="when">{t.when.map(([moment, result]) => <div><dt>{moment}</dt><dd>{result}</dd></div>)}</dl>
+      <dl class="when">{t.when.map(([moment, result]) => <div><dt>{moment}</dt><dd set:html={rich(result)} /></div>)}</dl>
     </section>
   )}
   {guide === 'how-it-stays-light' && (

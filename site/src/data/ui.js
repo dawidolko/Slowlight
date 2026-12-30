@@ -1,4 +1,5 @@
 /* Every short text of the pages, in both languages. Longer ones are in content/. */
+import { tieAll } from './text.js'
 
 export const languages = ['en', 'pl']
 export const root = (lang) => (lang === 'pl' ? '/pl/' : '/')
@@ -11,13 +12,13 @@ export const ui = {
     home: {
       title: 'Slowlight: light animated wallpapers for every desktop',
       description:
-        'Ten animated wallpapers that follow the hour of the day and rest when you do not see them. Free and open source for Windows, macOS and Linux.',
+        'Animated wallpapers that follow the hour of the day and rest when you do not see them. Free and open source for Windows, macOS and Linux.',
     },
     gallery: {
       title: 'All Slowlight animated wallpapers and palettes',
       description:
-        'Ten free animated wallpapers with three or four palettes each: dunes, sea, aurora, rain, forest, ink and more. Try them live in your browser.',
-      heading: 'All ten wallpapers',
+        'Free animated wallpapers with at least three palettes each: dunes, sea, aurora, rain, forest, ink and more. Try them live in your browser.',
+      heading: 'All wallpapers',
       lead: 'Point at a picture to see it move. Open it to change its colours and hour, and to put it on your desktop.',
     },
     skip: 'Skip to content',
@@ -103,7 +104,7 @@ export const ui = {
         ['The laptop runs on battery', 'One frame a minute'],
         ['The computer is locked or the display sleeps', 'Stops everywhere'],
         ['The graphics card is busy', 'Draws a smaller picture'],
-        ['You ask for less motion', 'Add still = true to the settings'],
+        ['You ask for less motion', 'Add `still = true` to the settings'],
       ],
       scene: 'Running here: {name}',
       get: 'Download for your system',
@@ -123,7 +124,7 @@ export const ui = {
       pause: 'Pause',
       play: 'Play',
     },
-    homeGallery: { heading: 'Ten scenes, each with its own idea', lead: 'Point at one to see it move. Only one runs at a time, here and on your desktop.', all: 'See all wallpapers and palettes' },
+    homeGallery: { heading: 'Every scene has its own idea', lead: 'Point at one to see it move. Only one runs at a time, here and on your desktop.', all: 'See all wallpapers and palettes' },
     light: {
       heading: 'Most of the time it does nothing',
       text: 'A wallpaper is behind your work for hours, so the design starts from the frames that are never drawn.',
@@ -210,13 +211,13 @@ export const ui = {
     home: {
       title: 'Slowlight: lekkie animowane tapety na każdy pulpit',
       description:
-        'Dziesięć animowanych tapet, które idą za godziną dnia i odpoczywają, gdy ich nie widać. Darmowe i otwarte, na Windows, macOS i Linux.',
+        'Animowane tapety, które idą za godziną dnia i odpoczywają, gdy ich nie widać. Darmowe i otwarte, na Windows, macOS i Linux.',
     },
     gallery: {
       title: 'Wszystkie animowane tapety Slowlight i ich palety',
       description:
-        'Dziesięć darmowych animowanych tapet po trzy lub cztery palety: wydmy, morze, zorza, deszcz, las, atrament i inne. Obejrzyj je na żywo.',
-      heading: 'Wszystkie dziesięć tapet',
+        'Darmowe animowane tapety, każda w co najmniej trzech paletach: wydmy, morze, zorza, deszcz, las, atrament i inne. Obejrzyj je na żywo.',
+      heading: 'Wszystkie tapety',
       lead: 'Wskaż obraz albo przejdź do niego klawiszem, a zacznie się ruszać..',
     },
     skip: 'Przejdź do treści',
@@ -302,7 +303,7 @@ export const ui = {
         ['Laptop działa na baterii', 'Jedna klatka na minutę'],
         ['Komputer jest zablokowany albo ekran śpi', 'Staje wszędzie'],
         ['Karta graficzna ma dużo pracy', 'Rysuje mniejszy obraz'],
-        ['Wolisz mniej ruchu', 'Dopisz w ustawieniach still = true'],
+        ['Wolisz mniej ruchu', 'Dopisz w ustawieniach `still = true`'],
       ],
       scene: 'Tutaj działa: {name}',
       get: 'Pobierz na swój system',
@@ -322,7 +323,7 @@ export const ui = {
       pause: 'Zatrzymaj',
       play: 'Uruchom',
     },
-    homeGallery: { heading: 'Dziesięć scen, każda z innym pomysłem', lead: 'Wskaż jedną, a zacznie się ruszać. Zawsze działa tylko jedna, tu i na Twoim pulpicie.', all: 'Zobacz wszystkie tapety i palety' },
+    homeGallery: { heading: 'Każda scena ma własny pomysł', lead: 'Wskaż jedną, a zacznie się ruszać. Zawsze działa tylko jedna, tu i na Twoim pulpicie.', all: 'Zobacz wszystkie tapety i palety' },
     light: {
       heading: 'Przez większość czasu nic nie robi',
       text: 'Tapeta jest za Twoją pracą całymi godzinami, dlatego projekt zaczyna się od klatek, których nie trzeba rysować.',
@@ -407,15 +408,4 @@ export const ui = {
   },
 }
 
-export const commands = {
-  macos: `curl -L ${repository}/releases/latest/download/slowlight-macos-universal.tar.gz | tar xz
-./slowlight set dunes
-./slowlight start`,
-  windows: `curl.exe -LO ${repository}/releases/latest/download/slowlight-windows-x64.zip
-tar -xf slowlight-windows-x64.zip
-.\\slowlight.exe set dunes
-.\\slowlight.exe start`,
-  linux: `curl -L ${repository}/releases/latest/download/slowlight-linux-x64.tar.gz | tar xz
-./slowlight set dunes
-./slowlight start`,
-}
+ui.pl = tieAll(ui.pl)

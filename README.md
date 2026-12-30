@@ -4,7 +4,7 @@
 
 <h1 align="center">Slowlight</h1>
 
-> Ten animated wallpapers that follow the hour of the day and stop when you cannot see them. One small program for Windows, macOS and Linux.
+> Animated wallpapers that follow the hour of the day and stop when you cannot see them. One small program for Windows, macOS and Linux.
 
 Each wallpaper is a shader of one to two hundred lines, not a video. It draws at most 24 frames a second, sleeps between them, stops completely behind windows and on the lock screen, and draws one frame a minute on battery. No network access, no account, no statistics.
 
@@ -60,7 +60,7 @@ curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowligh
 | [![Ink](docs/readme/ink.webp)](https://slowlight.dawidolko.pl/wallpapers/ink/) **Ink** Two inks folding into still water | [![Meadow](docs/readme/meadow.webp)](https://slowlight.dawidolko.pl/wallpapers/meadow/) **Meadow** Wind by day, fireflies after dark | [![Rain](docs/readme/rain.webp)](https://slowlight.dawidolko.pl/wallpapers/rain/) **Rain** Each drop holds the street upside down |
 | [![Polaris](docs/readme/polaris.webp)](https://slowlight.dawidolko.pl/wallpapers/polaris/) **Polaris** The sky at its real speed | | |
 
-Each one has three or four palettes, 34 in all, and each palette has a day, a dusk and a night. Free stills in 4K and in a phone size are on the pages of the wallpapers.
+Each one has at least three palettes, and each palette has a day, a dusk and a night. Free stills in 4K and in a phone size are on the pages of the wallpapers.
 
 ## How it stays light
 
@@ -112,7 +112,7 @@ CI starts the real program on every push, takes a picture of the desktop and fai
 | --- | --- | --- | --- | --- | --- |
 | Systems | Windows, macOS, Linux | Windows | Windows, Android | macOS | Linux |
 | Shows | shaders | videos, web, shaders | scenes, videos, web | web pages | videos, web |
-| Choice | ten, and your own | large | huge | any website | your videos |
+| Choice | a small set, and your own | large | huge | any website | your videos |
 | Settings window | no | yes | yes | yes | yes |
 | Price | free, MIT | free, GPL-3.0 | paid | free | free, GPL-3.0 |
 

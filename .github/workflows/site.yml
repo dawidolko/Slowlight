@@ -85,6 +85,10 @@ jobs:
       - name: No flicker and no shift
         run: node tests/flicker.browser.mjs film
         working-directory: site
+      - name: The day of the first visit
+        if: always()
+        run: node tests/day.browser.mjs day
+        working-directory: site
       - name: Accessible, narrow enough, no errors
         if: always()
         run: node tests/audit.browser.mjs look
@@ -95,6 +99,9 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: film, path: 'site/film', retention-days: 7 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: day, path: 'site/day', retention-days: 7 }
 
   deploy:
     needs: look

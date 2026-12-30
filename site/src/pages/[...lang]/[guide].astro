@@ -8,6 +8,7 @@ import Page from '../../layouts/Page.astro'
 import { faq } from '../../data/faq.js'
 import { everyLanguage } from '../../data/paths.js'
 import { breadcrumbs } from '../../data/site.js'
+import { bare, rich } from '../../data/text.js'
 import { guides, repository, root, ui } from '../../data/ui.js'
 
 export const getStaticPaths = () =>
@@ -29,7 +30,7 @@ if (questions)
   data.push({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: about.list.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+    mainEntity: about.list.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: bare(text) } })),
   })
 ---
 
@@ -55,7 +56,7 @@ if (questions)
       {questions ? groups.map(({ label, slug, list }) => (
         <section class="group" aria-labelledby={slug}>
           <h2 id={slug}>{label}</h2>
-          {list.map(([question, answer]) => <div class="question" data-question><h3>{question}</h3><p>{answer}</p></div>)}
+          {list.map(([question, answer]) => <div class="question" data-question><h3>{question}</h3><p set:html={rich(answer)} /></div>)}
         </section>
       )) : <Content />}
       {guide === 'how-it-stays-light' && <Measured lang={lang} />}
