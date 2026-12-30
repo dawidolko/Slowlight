@@ -66,7 +66,7 @@ Dalej zależy od Twojego pulpitu:
 ./slowlight export gnome dunes --size 2560x1440
 ```
 
-Polecenie zapisuje 24 obrazy i plik XML w folderze z obrazami i wypisuje komendę, która je włącza. GNOME przez cały dzień płynnie zmienia jeden obraz w następny, a żaden program nie działa.
+Polecenie zapisuje 24 obrazy i plik XML w `~/.local/share/backgrounds/slowlight` i wypisuje komendę, która je włącza. GNOME przez cały dzień płynnie zmienia jeden obraz w następny, a żaden program nie działa.
 
 ## Uruchamianie razem z sesją
 

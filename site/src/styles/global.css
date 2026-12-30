@@ -391,11 +391,11 @@ fieldset {
   border-radius: 50%;
 }
 
-.first {
+.lamp.first {
   background: #ec6a5e;
 }
 
-.second {
+.lamp.second {
   background: #f4bf4f;
 }
 
@@ -980,9 +980,15 @@ figcaption {
   margin-bottom: 1.25rem;
 }
 
-.prose > :is(p, ul, ol, pre, h2, h3),
+.prose > :is(p, ul, ol, h2, h3),
 .questions {
   max-width: 44rem;
+}
+
+.prose > pre {
+  width: fit-content;
+  min-width: min(44rem, 100%);
+  max-width: 100%;
 }
 
 .prose h2 {
@@ -1159,7 +1165,7 @@ td {
 
   .split {
     display: grid;
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 2rem clamp(2rem, 5vw, 6rem);
   }
 

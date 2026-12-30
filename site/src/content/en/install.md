@@ -66,7 +66,7 @@ What happens next depends on your desktop:
 ./slowlight export gnome dunes --size 2560x1440
 ```
 
-This saves 24 pictures and an XML file in your Pictures folder, and prints the command that turns them on. GNOME blends one picture into the next through the day, and no program runs.
+This saves 24 pictures and an XML file in `~/.local/share/backgrounds/slowlight`, and prints the command that turns them on. GNOME blends one picture into the next through the day, and no program runs.
 
 ## Start with your session
 
