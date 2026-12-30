@@ -42,11 +42,14 @@ jobs:
         with: { name: format-patch, path: format.patch }
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
+      - uses: actions/setup-node@v5
+        if: runner.os == 'Linux'
+        with: { node-version: 24 }
       - name: Shaders for the web
         if: runner.os == 'Linux'
         run: |
           cargo run -p slowlight-scenes -- web-data
-          WEB_DATA=web-data node --test tests/
+          WEB_DATA=web-data node --test tests/*.test.mjs
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:
