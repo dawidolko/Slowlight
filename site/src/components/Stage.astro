@@ -1,11 +1,13 @@
 ---
 /* The live wallpaper, on the home page with a drawn desktop and the introduction inside a window. */
-import { picture, srcset } from '../data/site.js'
+import { script } from '../data/early.js'
+import { hourPicture, hours } from '../data/hours.js'
+import skies from '../generated/skies.json'
 import { ui, repository, root } from '../data/ui.js'
 
 const { lang, scene, desktop = false } = Astro.props
 const t = ui[lang].hero
-const palette = scene.palettes[0].id
+const first = JSON.stringify({ id: scene.id, hours, sky: skies[scene.id] })
 const glyphs = [
   'M3 8a2 2 0 0 1 2-2h9l4 4h17a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
   'M5 5h30v30H5zM9 29l8-11 6 7 4-4 5 8zM27 12a3 3 0 1 0 .1 0z',
@@ -14,17 +16,11 @@ const glyphs = [
 ---
 
 <div class:list={['stage', desktop && 'with-desktop']} data-stage data-wallpaper={scene.id} data-system={desktop ? 'macos' : undefined}>
-  <div class="scene" data-scene>
-    <img
-      src={picture(scene.id, palette, '1280w')}
-      srcset={`${srcset(scene.id, palette)}, ${picture(scene.id, palette, '2560w')} 2560w`}
-      sizes="100vw"
-      width="2560"
-      height="1440"
-      alt={desktop ? '' : scene[lang].alt}
-      fetchpriority="high"
-    />
+  <div class="scene" data-scene data-hours={first}>
+    <img data-first alt={desktop ? '' : scene[lang].alt} fetchpriority="high" />
+    <noscript><img src={hourPicture(scene.id, 18.5, 'wide')} alt={scene[lang].alt} width="1600" height="900" /></noscript>
   </div>
+  <script is:inline set:html={script} />
   {desktop && (
     <Fragment>
       <div class="system-bar" aria-hidden="true">

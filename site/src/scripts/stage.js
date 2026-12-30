@@ -132,6 +132,5 @@ setInterval(() => {
   if (state.hour === null) showHour()
 }, 1000)
 
-panel.hidden = false
 showHour()
 change()

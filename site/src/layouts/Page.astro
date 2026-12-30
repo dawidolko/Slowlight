@@ -1,8 +1,10 @@
 ---
 /* Head, header and footer of every page. The policy allows no inline script or style. */
-import '@fontsource-variable/familjen-grotesk/index.css'
-import '@fontsource-variable/atkinson-hyperlegible-next/index.css'
+import head from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url'
+import text from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url'
+import '../styles/fonts.css'
 import '../styles/global.css'
+import { allowed } from '../data/early.js'
 import { site } from '../data/site.js'
 import { ui, repository, root } from '../data/ui.js'
 
@@ -10,7 +12,7 @@ const { lang, path = '', title, description, image = '/og/slowlight-animated-wal
 const t = ui[lang]
 const address = (code) => site + root(code) + path
 const policy =
-  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+  `default-src 'none'; script-src 'self' ${allowed}; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'`
 ---
 
 <!doctype html>
@@ -19,6 +21,8 @@ const policy =
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content={policy} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {[head, text].map((file) => <link rel="preload" href={file} as="font" type="font/woff2" crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={description} />
     {hidden ? <meta name="robots" content="noindex" /> : (
