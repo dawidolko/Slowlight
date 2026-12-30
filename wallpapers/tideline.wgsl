@@ -70,7 +70,7 @@ fn paint(p: vec2f, uv: vec2f) -> vec3f {
   let tracks = noised(vec2f(along * 7.0, shore * 22.0) + noise(p * 3.0));
   var sand = tone(2) * (1.0 + grain * 0.10 + dot(mound.yz, light) * 0.035 + dot(tracks.yz, light) * 0.016 * smoothstep(0.2, 0.5, shore));
   let damp = 1.0 - smoothstep(0.12, 0.27 + noise(vec2f(along * 2.0, 2.0)) * 0.05, shore);
-  let fresh = saturate1(1.0 - turn_) * (1.0 - smoothstep(0.0, 0.05, edge - 0.02));
+  let fresh = saturate1(1.0 - turn_) * smoothstep(0.0, 0.3, turn_) * (1.0 - smoothstep(0.0, 0.05, edge - 0.02));
   sand = mix(sand, tone(3) * (1.0 + grain * 0.05), damp * 0.86);
   sand = mix(sand, mix(tone(3), tone(1), 0.25), fresh * 0.35);
 
@@ -107,6 +107,6 @@ fn paint(p: vec2f, uv: vec2f) -> vec3f {
   foam = max(foam * step(edge, 0.0), lip * (0.62 + 0.38 * fine_net));
   let lip_shade = exp(-max(edge, 0.0) * 60.0) * step(0.0, edge) * 0.22 * smoothstep(0.02, 0.2, run);
   colour *= 1.0 - lip_shade;
-  let glow = tone(5) * night() * (front * broken + lip * 0.8) * 0.55;
+  let glow = tone(5) * night() * (front * broken * step(edge, 0.0) + lip * 0.8) * 0.55;
   return mix(colour, tone(4), saturate1(foam)) + glow;
 }
