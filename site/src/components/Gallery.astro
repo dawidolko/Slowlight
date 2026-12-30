@@ -1,0 +1,16 @@
+---
+import { scenes } from '../data/site.js'
+import Card from './Card.astro'
+
+const { lang, level } = Astro.props
+const wide = [0, 6]
+---
+
+<div class="gallery">
+  {scenes.map((scene, i) => (
+    <Card lang={lang} scene={scene} level={level} sizes={wide.includes(i) ? '(min-width: 60rem) 56vw, 100vw' : '(min-width: 60rem) 40vw, (min-width: 40rem) 50vw, 100vw'} />
+  ))}
+</div>
+<script>
+  import '../scripts/gallery.js'
+</script>

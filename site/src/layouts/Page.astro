@@ -1,0 +1,81 @@
+---
+/* Head, header and footer of every page. The policy allows no inline script or style. */
+import '@fontsource-variable/familjen-grotesk/index.css'
+import '@fontsource-variable/atkinson-hyperlegible-next/index.css'
+import '../styles/global.css'
+import { site } from '../data/site.js'
+import { ui, repository, root } from '../data/ui.js'
+
+const { lang, path = '', title, description, image = '/og/slowlight-animated-wallpapers.jpg', data = [], hidden = false, bare = false } = Astro.props
+const t = ui[lang]
+const address = (code) => site + root(code) + path
+const policy =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={policy} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={address(lang)} />
+        <link rel="alternate" hreflang="en" href={address('en')} />
+        <link rel="alternate" hreflang="pl" href={address('pl')} />
+        <link rel="alternate" hreflang="x-default" href={address('en')} />
+      </Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Slowlight" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address(lang)} />
+    <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <meta property="og:image" content={site + image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151316" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {data.map((entry) => <script type="application/ld+json" is:inline set:html={JSON.stringify(entry)} />)}
+  </head>
+  <body class:list={[bare && 'bare']}>
+    {bare ? <slot /> : (
+      <Fragment>
+        <a class="skip" href="#content">{t.skip}</a>
+        <header class="top">
+          <a class="brand" href={root(lang)}>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="8" /><path d="M2 21c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0zM2 27c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0z" /></svg>
+            Slowlight
+          </a>
+          <nav aria-label={t.nav}>
+            {Object.entries(t.menu).map(([slug, label]) => (
+              <a href={`${root(lang)}${slug}/`} aria-current={path === `${slug}/` ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+          <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
+        </header>
+        <main id="content"><slot /></main>
+        <footer class="bottom">
+          <div>
+            <p>{t.footer.text}</p>
+            <p>{t.footer.support} <a href="https://github.com/sponsors/dawidolko">GitHub Sponsors</a>, <a href="https://buycoffee.to/dawidolko">buycoffee.to</a></p>
+          </div>
+          <nav aria-label={t.footer.more}>
+            <a href={`${root(lang)}settings/`}>{t.footer.settings}</a>
+            <a href={`${root(lang)}compare/`}>{t.footer.compare}</a>
+            <a href={repository}>GitHub</a>
+            <a href={`${repository}/blob/main/CHANGELOG.md`}>{t.footer.changes}</a>
+            <a href={`${repository}/blob/main/LICENSE`}>{t.footer.licence}</a>
+            <a href="https://dawidolko.pl">{t.footer.author}</a>
+          </nav>
+        </footer>
+      </Fragment>
+    )}
+  </body>
+</html>

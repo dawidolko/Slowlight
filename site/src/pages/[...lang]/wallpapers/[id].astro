@@ -1,0 +1,106 @@
+---
+import Commands from '../../../components/Commands.astro'
+import Crumbs from '../../../components/Crumbs.astro'
+import DayStrip from '../../../components/DayStrip.astro'
+import Panel from '../../../components/Panel.astro'
+import Stage from '../../../components/Stage.astro'
+import Page from '../../../layouts/Page.astro'
+import { everyLanguage } from '../../../data/paths.js'
+import { breadcrumbs, downloads, picture, scenePath, scenes, site, srcset } from '../../../data/site.js'
+import { repository, root, ui } from '../../../data/ui.js'
+
+export const getStaticPaths = () =>
+  everyLanguage().flatMap(({ params, props }) =>
+    scenes.map((scene, i) => ({ params: { ...params, id: scene.id }, props: { ...props, scene, next: scenes[(i + 1) % scenes.length] } })),
+  )
+const { lang, scene, next } = Astro.props
+const t = ui[lang].page
+const text = scene[lang]
+const [first] = scene.palettes
+const path = `wallpapers/${scene.id}/`
+const social = picture(scene.id, first.id, '1200x630')
+const crumbs = [['Slowlight', root(lang)], [ui[lang].menu.wallpapers, `${root(lang)}wallpapers/`], [scene.name, scenePath(lang, scene.id)]]
+const image = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  name: `${scene.name}, ${first.title}`,
+  description: text.alt,
+  contentUrl: site + picture(scene.id, first.id, '3840x2160'),
+  thumbnailUrl: site + picture(scene.id, first.id, '640w'),
+  width: 3840,
+  height: 2160,
+  license: `${repository}/blob/main/LICENSE`,
+  acquireLicensePage: site + scenePath(lang, scene.id),
+  creditText: 'Slowlight',
+  copyrightNotice: 'Dawid Olko',
+  creator: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
+}
+---
+
+<Page lang={lang} path={path} title={text.title} description={text.description} image={social} data={[breadcrumbs(crumbs), image]}>
+  <Stage lang={lang} scene={scene} />
+  <Panel lang={lang} id={scene.id} />
+
+  <div class="block first">
+    <Crumbs lang={lang} items={crumbs} />
+    <div class="block-head">
+      <h1>{scene.name}</h1>
+      <p>{text.summary}</p>
+    </div>
+    <div class="story">
+      <section><h2>{t.motion}</h2><p>{text.motion}</p></section>
+      <section><h2>{t.day}</h2><p>{text.day}</p></section>
+      <section class="wide">
+        <h2>{t.how}</h2>
+        {text.how.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a href={`${repository}/blob/main/wallpapers/${scene.id}.wgsl`}>{t.source}</a></p>
+      </section>
+      <figure>
+        <img src={picture(scene.id, first.id, '1280w', true)} srcset={srcset(scene.id, first.id, true)} sizes="(min-width: 60rem) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" />
+        <figcaption>{scene.night > 20 ? t.after : '12:00'}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="palettes">
+    <h2 id="palettes">{t.palettes}</h2>
+    <ul class="palettes">
+      {scene.palettes.map((palette) => (
+        <li>
+          <img src={picture(scene.id, palette.id, '640w')} srcset={srcset(scene.id, palette.id)} sizes="(min-width: 60rem) 28vw, 100vw" width="640" height="360" alt={`${text.alt}, ${palette.title}`} loading="lazy" />
+          <DayStrip palette={palette} />
+          <h3>{palette.title}</h3>
+          <p class="files">
+            {downloads.map((size) => <a href={picture(scene.id, palette.id, size)} download>{ui[lang].page.sizes[size]}</a>)}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{t.stillsLead}</p>
+  </section>
+
+  <section class="block split" aria-labelledby="use">
+    <h2 id="use">{t.use}</h2>
+    <Commands lang={lang} command={`./slowlight set ${scene.id} --palette ${first.id}\n./slowlight start`} />
+  </section>
+
+  <section class="block split" aria-labelledby="render">
+    <div>
+      <h2 id="render">{t.render}</h2>
+      <p>{t.renderLead}</p>
+    </div>
+    <form class="render" data-render={scene.id} data-rendering={t.rendering} data-rendered={t.rendered} data-failed={t.failed} hidden>
+      <label>{t.width}<input name="width" type="number" min="64" max="8192" value="3440" required /></label>
+      <label>{t.height}<input name="height" type="number" min="64" max="8192" value="1440" required /></label>
+      <label>{ui[lang].controls.palette}<select name="palette">{scene.palettes.map((palette, i) => <option value={i}>{palette.title}</option>)}</select></label>
+      <label>{ui[lang].controls.hour}<input name="hour" type="number" min="0" max="23.99" step="any" value={scene.hour} required /></label>
+      <button class="button">{t.renderButton}</button>
+      <p role="status"></p>
+    </form>
+  </section>
+
+  <p class="block next"><a href={scenePath(lang, next.id)}>{t.next}: {next.name}</a></p>
+</Page>
+<script>
+  import '../../../scripts/render.js'
+</script>

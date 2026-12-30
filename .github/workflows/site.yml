@@ -1,0 +1,81 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'web/**', 'wallpapers/**', 'shaders/**', 'crates/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pictures:
+    name: Render the pictures
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        id: stills
+        with:
+          path: |
+            site/public/stills
+            site/src/generated
+          key: stills-${{ hashFiles('wallpapers/**', 'shaders/**', 'crates/**', 'site/scripts/stills.mjs', 'site/src/data/wallpapers.js') }}
+      - if: steps.stills.outputs.cache-hit != 'true'
+        run: rustup toolchain install stable --profile minimal
+      - if: steps.stills.outputs.cache-hit != 'true'
+        uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - if: steps.stills.outputs.cache-hit != 'true'
+        run: |
+          cargo build --release
+          target/release/slowlight-scenes site/src/generated
+          cd site
+          npm ci --no-audit --no-fund
+          node scripts/stills.mjs ../target/release/slowlight
+          du -sh public/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: |
+            site/public/stills
+            site/src/generated
+          compression-level: 0
+          retention-days: 3
+
+  build:
+    needs: pictures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { name: pictures, path: site }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - run: node --test tests/*.test.mjs
+        working-directory: site
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: site/dist }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+---
+import { ui } from '../data/ui.js'
+import example from '../data/example.wgsl?raw'
+
+const { lang } = Astro.props
+const t = ui[lang]
+---
+
+<section class="editor" aria-labelledby="try" data-editor data-ok={t.editor.ok} data-plain={t.editor.okPlain} data-needs={t.editor.needs}>
+  <h2 id="try">{t.editor.heading}</h2>
+  <div class="editor-code">
+    <label class="hidden" for="code">{t.editor.label}</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" set:text={example} aria-describedby="keys"></textarea>
+  </div>
+  <div class="editor-view">
+    <div class="scene" data-scene></div>
+    <label>{t.controls.hour}<input type="range" name="hour" min="0" max="23.9" step="0.1" value="21" autocomplete="off" /></label>
+    <p>
+      <button type="button" class="button" data-run>{t.editor.run}</button>
+      <button type="button" class="button quiet" data-motion data-pause={t.controls.pause} data-play={t.controls.play}>{t.controls.pause}</button>
+      <button type="button" class="button quiet" data-reset>{t.editor.reset}</button>
+    </p>
+    <p class="says" role="status"></p>
+    <p class="note" id="keys">{t.editor.keys}</p>
+  </div>
+</section>
+<script>
+  import '../scripts/editor.js'
+</script>

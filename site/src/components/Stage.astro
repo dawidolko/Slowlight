@@ -1,0 +1,66 @@
+---
+/* The live wallpaper, on the home page with a drawn desktop and the introduction inside a window. */
+import { picture, srcset } from '../data/site.js'
+import { ui, repository, root } from '../data/ui.js'
+
+const { lang, scene, desktop = false } = Astro.props
+const t = ui[lang].hero
+const palette = scene.palettes[0].id
+const glyphs = [
+  'M3 8a2 2 0 0 1 2-2h9l4 4h17a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  'M5 5h30v30H5zM9 29l8-11 6 7 4-4 5 8zM27 12a3 3 0 1 0 .1 0z',
+  'M8 3h18l7 7v27H8zM13 16h15v2H13zM13 22h15v2H13zM13 28h9v2h-9z',
+]
+---
+
+<div class:list={['stage', desktop && 'with-desktop']} data-stage data-wallpaper={scene.id} data-system={desktop ? 'macos' : undefined}>
+  <div class="scene" data-scene>
+    <img
+      src={picture(scene.id, palette, '1280w')}
+      srcset={`${srcset(scene.id, palette)}, ${picture(scene.id, palette, '2560w')} 2560w`}
+      sizes="100vw"
+      width="2560"
+      height="1440"
+      alt={desktop ? '' : scene[lang].alt}
+      fetchpriority="high"
+    />
+  </div>
+  {desktop && (
+    <Fragment>
+      <div class="system-bar" aria-hidden="true">
+        <span class="mac-only mark"></span>
+        <b class="mac-only">Slowlight</b>
+        {t.menuBar.map((word) => <span class="mac-only">{word}</span>)}
+        <span class="linux-only">{t.activities}</span>
+        <time data-time>12:00</time>
+      </div>
+      <ul class="desk-icons" aria-hidden="true">
+        {t.icons.map((label, i) => (
+          <li><svg viewBox="0 0 40 40"><path d={glyphs[i]} fill-rule="evenodd" /></svg>{label}</li>
+        ))}
+      </ul>
+      <div class="window">
+        <div class="title-bar">
+          <span class="lamp first" aria-hidden="true"></span>
+          <span class="lamp second" aria-hidden="true"></span>
+          <button type="button" data-maximise aria-pressed="false" aria-label={t.maximise} title={t.maximise}><i></i></button>
+          <span class="window-name" aria-hidden="true">{t.windowTitle}</span>
+          <span class="cross" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <h1>{t.heading}</h1>
+          <p>{t.text}</p>
+          <p class="actions">
+            <a class="button" href={`${root(lang)}install/`}>{t.download}</a>
+            <a class="button quiet" href={repository}>{t.source}</a>
+          </p>
+          <p class="note">{t.try}</p>
+        </div>
+      </div>
+      <div class="task-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><time data-time>12:00</time></div>
+    </Fragment>
+  )}
+</div>
+<script>
+  import '../scripts/stage.js'
+</script>

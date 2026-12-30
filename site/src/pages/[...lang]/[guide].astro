@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content'
+import Crumbs from '../../components/Crumbs.astro'
+import Editor from '../../components/Editor.astro'
+import Measured from '../../components/Measured.astro'
+import Page from '../../layouts/Page.astro'
+import { faq } from '../../data/faq.js'
+import { everyLanguage } from '../../data/paths.js'
+import { breadcrumbs } from '../../data/site.js'
+import { guides, repository, root, ui } from '../../data/ui.js'
+
+export const getStaticPaths = () =>
+  everyLanguage().flatMap(({ params, props }) => guides.map((guide) => ({ params: { ...params, guide }, props: { ...props, guide } })))
+
+const { lang, guide } = Astro.props
+const questions = guide === 'faq'
+const entry = questions ? null : (await getCollection('guides')).find(({ id }) => id === `${lang}/${guide}`)
+const about = questions ? faq[lang] : entry.data
+const Content = entry && (await render(entry)).Content
+const file = questions ? 'site/src/data/faq.js' : `site/src/content/${lang}/${guide}.md`
+const crumbs = [['Slowlight', root(lang)], [about.heading, `${root(lang)}${guide}/`]]
+const data = [breadcrumbs(crumbs)]
+if (questions)
+  data.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: about.list.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  })
+---
+
+<Page lang={lang} path={`${guide}/`} title={about.title} description={about.description} data={data}>
+  <div class="block first">
+    <Crumbs lang={lang} items={crumbs} />
+    <article class="prose">
+      <h1>{about.heading}</h1>
+      {guide === 'write-your-own' && <Editor lang={lang} />}
+      {questions ? (
+        <div class="questions">{about.list.map(([question, answer]) => <section><h2>{question}</h2><p>{answer}</p></section>)}</div>
+      ) : <Content />}
+      {guide === 'how-it-stays-light' && <Measured lang={lang} />}
+    </article>
+    <p class="note"><a href={`${repository}/edit/main/${file}`}>{ui[lang].edited}</a></p>
+  </div>
+</Page>

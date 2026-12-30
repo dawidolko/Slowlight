@@ -1,0 +1,30 @@
+---
+/* One wallpaper of the gallery: a picture that can move, its name and its palettes. */
+import { picture, scenePath, srcset } from '../data/site.js'
+import { ui } from '../data/ui.js'
+import Swatch from './Swatch.astro'
+
+const { lang, scene, sizes, level = 'h3', lazy = true } = Astro.props
+const Heading = level
+const [first] = scene.palettes
+---
+
+<article class="card" data-scene-card={scene.id} data-hour={scene.hour}>
+  <a class="card-picture" href={scenePath(lang, scene.id)} tabindex="-1" aria-hidden="true" data-scene>
+    <img src={picture(scene.id, first.id, '1280w')} srcset={srcset(scene.id, first.id)} sizes={sizes} width="1280" height="720" alt="" loading={lazy ? 'lazy' : 'eager'} />
+  </a>
+  <div class="card-line">
+    <Heading><a href={scenePath(lang, scene.id)}>{scene.name}</a></Heading>
+    <fieldset class="dots small">
+      <legend class="hidden">{scene.name}: {ui[lang].controls.palette}</legend>
+      {scene.palettes.map((palette, i) => (
+        <label title={palette.title}>
+          <input type="radio" name={`palette-${scene.id}`} value={i} checked={i === 0} data-srcset={srcset(scene.id, palette.id)} autocomplete="off" />
+          <Swatch palette={palette} />
+          <span class="hidden">{palette.title}</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+  <p>{scene[lang].summary}</p>
+</article>

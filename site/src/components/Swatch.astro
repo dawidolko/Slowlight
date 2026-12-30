@@ -1,0 +1,11 @@
+---
+/* A round sample of a palette, drawn as SVG because the page allows no inline styles. */
+const { palette, hour = 'dusk' } = Astro.props
+const colours = palette[hour]
+---
+
+<svg class="swatch" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 12V1a11 11 0 0 1 9.5 16.5z" fill={colours[2]} />
+  <path d="M12 12l9.5 5.5a11 11 0 0 1-19 0z" fill={colours[3]} />
+  <path d="M12 12L2.5 17.5A11 11 0 0 1 12 1z" fill={colours[0]} />
+</svg>

@@ -1,0 +1,13 @@
+---
+import { ui } from '../data/ui.js'
+
+const { lang, items } = Astro.props
+---
+
+<nav class="crumbs" aria-label={ui[lang].crumbs}>
+  <ol>
+    {items.map(([label, path], i) => (
+      <li>{i < items.length - 1 ? <a href={path}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+    ))}
+  </ol>
+</nav>

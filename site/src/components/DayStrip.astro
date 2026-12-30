@@ -1,0 +1,18 @@
+---
+/* The colours of a palette through 24 hours: sky, horizon and ground of every half hour. */
+import { sun, tones } from '../../../web/clock.js'
+
+const { palette, label } = Astro.props
+const steps = 48
+const code = (c) => Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.min(c, 1) ** (1 / 2.4) - 0.055))
+const columns = Array.from({ length: steps }, (_, i) =>
+  tones(palette, sun(((i + 0.5) * 24) / steps)).slice(0, 4).map((tone) => `rgb(${tone.map(code).join()})`),
+)
+const aria = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }
+---
+
+<svg class="day-strip" viewBox="0 0 480 40" preserveAspectRatio="none" shape-rendering="crispEdges" data-day {...aria}>
+  {columns.map((colours, i) => (
+    <g>{colours.map((fill, k) => <rect x={i * 10} y={k * 10} width="10" height="10" fill={fill} />)}</g>
+  ))}
+</svg>

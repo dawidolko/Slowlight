@@ -1,0 +1,29 @@
+---
+import Crumbs from '../../../components/Crumbs.astro'
+import Gallery from '../../../components/Gallery.astro'
+import Page from '../../../layouts/Page.astro'
+import { everyLanguage } from '../../../data/paths.js'
+import { breadcrumbs, scenePath, scenes, site } from '../../../data/site.js'
+import { root, ui } from '../../../data/ui.js'
+
+export const getStaticPaths = everyLanguage
+const { lang } = Astro.props
+const t = ui[lang]
+const crumbs = [['Slowlight', root(lang)], [t.menu.wallpapers, `${root(lang)}wallpapers/`]]
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: scenes.map((scene, i) => ({ '@type': 'ListItem', position: i + 1, name: scene.name, url: site + scenePath(lang, scene.id) })),
+}
+---
+
+<Page lang={lang} path="wallpapers/" title={t.gallery.title} description={t.gallery.description} data={[breadcrumbs(crumbs), list]}>
+  <div class="block first">
+    <Crumbs lang={lang} items={crumbs} />
+    <div class="block-head">
+      <h1>{t.gallery.heading}</h1>
+      <p>{t.gallery.lead}</p>
+    </div>
+    <Gallery lang={lang} level="h2" />
+  </div>
+</Page>

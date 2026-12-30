@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro'
+import { ui } from '../data/ui.js'
+---
+
+<Page lang="en" title={ui.en.missing.title} description={ui.en.missing.text} hidden>
+  {['en', 'pl'].map((lang, i) => (
+    <section class="block first" lang={lang}>
+      {i ? <h2>{ui[lang].missing.title}</h2> : <h1>{ui[lang].missing.title}</h1>}
+      <p>{ui[lang].missing.text}</p>
+      <p><a href={lang === 'pl' ? '/pl/wallpapers/' : '/wallpapers/'}>{ui[lang].missing.link}</a></p>
+    </section>
+  ))}
+</Page>
