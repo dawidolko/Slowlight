@@ -20,6 +20,7 @@ A day in four seconds, for Dunes, Papercut, Aurora and Tideline. On your desktop
 
 ## Features
 
+- **A window to choose from**: a gallery with colours, screens and settings, and an icon in the menu bar or beside the clock. It is a separate program, so closing it gives its memory back
 - **The light of your hour**: every palette has a day, a dusk and a night, and the picture moves through them with your clock
 - **It stops**: behind windows, on the lock screen, while the display sleeps; on battery it draws one frame a minute
 - **It keeps its budget**: the time of each frame is measured, and a slow graphics card gets a smaller picture
@@ -30,6 +31,14 @@ A day in four seconds, for Dunes, Papercut, Aurora and Tideline. On your desktop
 - **Nothing in the background but the picture**: no network code in the program, your own desktop picture is never changed
 
 ## Screenshots
+
+| The window, light | The window, dark |
+| --- | --- |
+| ![The gallery with Balloons chosen](docs/readme/window-gallery-light.webp) | ![The gallery with Leadlight chosen](docs/readme/window-gallery-dark.webp) |
+
+| Its settings | On Windows, taken in CI |
+| --- | --- |
+| ![Light, battery, start with the system and language](docs/readme/window-settings.webp) | ![The window on the desktop of Windows Server 2025](docs/readme/window-windows.webp) |
 
 | Website, light | Website, dark |
 | --- | --- |
@@ -126,6 +135,18 @@ CI starts the real program on every push, takes a picture of the desktop and fai
 
 **GNOME on Wayland** gives programs no place behind the icons, so nothing can move there. `slowlight export gnome dunes` saves 24 pictures and the timed XML that GNOME blends through the day by itself.
 
+The window and its icon:
+
+| System | Started by | Result |
+| --- | --- | --- |
+| Windows Server 2025, build 26100 | CI, software renderer | The window opens and closes, the icon stays |
+| macOS 26, Apple silicon | CI, virtual graphics card | The window opens and closes, the icon is in the menu bar |
+| Ubuntu 26.04, X11 with Openbox | CI, software renderer | The window opens and closes, the icon registers with D-Bus; Openbox has no panel to show it |
+| Ubuntu 26.04, Wayland with Sway, two outputs | CI, software renderer | The window opens over the running wallpaper |
+| GNOME, KDE Plasma, Xfce, Windows 10 and 11 at home, a screen reader | nobody yet | [Tell us how it went](https://github.com/dawidolko/Slowlight/issues/new?template=works_or_not.md) |
+
+GNOME shows such icons only with the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/), which Ubuntu brings along. Without it, open the window from a terminal or a launcher.
+
 ## Compared with others
 
 | | Slowlight | [Lively](https://github.com/lively-community/lively) | [Wallpaper Engine](https://www.wallpaperengine.io) | [Plash](https://github.com/sindresorhus/Plash) | [Hidamari](https://github.com/jeffshee/hidamari) |
@@ -133,7 +154,7 @@ CI starts the real program on every push, takes a picture of the desktop and fai
 | Systems | Windows, macOS, Linux | Windows | Windows, Android | macOS | Linux |
 | Shows | shaders | videos, web, shaders | scenes, videos, web | web pages | videos, web |
 | Choice | a small set, and your own | large | huge | any website | your videos |
-| Settings window | no | yes | yes | yes | yes |
+| Settings window | yes | yes | yes | yes | yes |
 | Price | free, MIT | free, GPL-3.0 | paid | free | free, GPL-3.0 |
 
 Read on 30 December 2026. If you want videos or a big library, Lively and Wallpaper Engine are the better choice. More in the [comparison](https://slowlight.dawidolko.pl/compare/) and in [research.md](docs/research.md).
@@ -174,6 +195,7 @@ It changes each time you save. There is a [live editor](https://slowlight.dawido
 | Area | Choice |
 | --- | --- |
 | Engine | Rust, [wgpu](https://wgpu.rs) on Metal, Direct3D 12, Vulkan or OpenGL |
+| Window | [egui](https://github.com/emilk/egui) and [tray-icon](https://github.com/tauri-apps/tray-icon), in a program of its own |
 | Desktop | [winit](https://github.com/rust-windowing/winit) on macOS, Windows and X11, the [layer shell](https://github.com/Smithay/client-toolkit) on Wayland |
 | Wallpapers | WGSL, one file each, with its palettes in the header |
 | Website | [Astro](https://astro.build), the same shaders through WebGPU, or WebGL 2 with GLSL written by [naga](https://github.com/gfx-rs/wgpu/tree/trunk/naga) |
@@ -186,7 +208,7 @@ It changes each time you save. There is a [live editor](https://slowlight.dawido
 
 ```bash
 curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-macos-universal.tar.gz | tar xz
-./slowlight set dunes && ./slowlight start
+open Slowlight.app
 ```
 
 ### Windows (PowerShell)
@@ -194,24 +216,24 @@ curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowligh
 ```powershell
 curl.exe -LO https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-windows-x64.zip
 tar -xf slowlight-windows-x64.zip
-.\slowlight.exe set dunes; .\slowlight.exe start
+.\slowlight-window.exe
 ```
 
 ### Linux
 
 ```bash
 curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-linux-x64.tar.gz | tar xz
-./slowlight set dunes && ./slowlight start
+./slowlight-window
 ```
 
-`slowlight stop` ends it, `slowlight autostart on` starts it with your session. Your own desktop picture is never changed.
+That opens the window. Everything works without it too: `slowlight set dunes` and `slowlight start` in a terminal, `slowlight stop` ends it, `slowlight autostart on` starts it with your session. Your own desktop picture is never changed.
 
 > [!IMPORTANT]
 > **The programs are not signed**, because a certificate costs money every year.
 >
-> - macOS: a file fetched with `curl` opens normally. After a download with a browser, run `xattr -d com.apple.quarantine slowlight`, or choose Open Anyway in System Settings, Privacy & Security.
+> - macOS: a file fetched with `curl` opens normally. After a download with a browser, run `xattr -dr com.apple.quarantine Slowlight.app`, or choose Open Anyway in System Settings, Privacy & Security.
 > - Windows: if SmartScreen appears, choose More info, then Run anyway.
-> - Every release has `SHA256SUMS.txt`, and `cargo install --git https://github.com/dawidolko/Slowlight slowlight` builds it from source.
+> - Every release has `SHA256SUMS.txt`, and `cargo install --git https://github.com/dawidolko/Slowlight slowlight slowlight-window` builds it from source.
 
 ### Build it yourself
 
@@ -236,6 +258,8 @@ Slowlight/
 ├── shaders/             Functions that every wallpaper may call, and the last pass
 ├── crates/scenes/       Headers, palettes, clock, shader check, GLSL
 ├── crates/app/          The program
+├── crates/window/       The window and the icon
+├── crates/settings/     The settings file, shared by both
 ├── web/                 The player for browsers and for Lively and Plash
 ├── site/                The website: English by default, Polish at /pl/
 ├── docs/                Example settings, research, pictures of this page
@@ -254,7 +278,7 @@ Slowlight is free, without ads and without tracking. You can support it through 
 
 ## Credits
 
-The typefaces of the website are [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) and [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), both under the SIL Open Font License. All wallpapers are our own work; [research.md](docs/research.md) names the projects whose ideas we learned from.
+The typefaces of the website and of the window are [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) and [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), both under the SIL Open Font License. All wallpapers are our own work; [research.md](docs/research.md) names the projects whose ideas we learned from.
 
 ## License
 

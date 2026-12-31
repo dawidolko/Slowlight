@@ -4,7 +4,7 @@ description: "Every command and every line of config.toml: frame rate, render sc
 heading: Settings and commands
 ---
 
-A running wallpaper reads its settings again within a second after you save them.
+The window has the settings that most people need. All of them are in one text file, and a running wallpaper reads it again within a second after a change.
 
 ## Commands
 
@@ -23,6 +23,8 @@ A running wallpaper reads its settings again within a second after you save them
 | `slowlight measure` | What a frame of each wallpaper costs on your computer |
 | `slowlight check my.wgsl` | Tests a wallpaper of your own |
 | `slowlight config` | Path of the settings file |
+| `slowlight-window` | Opens the window, and puts the icon beside the clock |
+| `slowlight-window tray` | Only the icon |
 
 ## The file
 
@@ -39,8 +41,10 @@ A running wallpaper reads its settings again within a second after you save them
 | `on_battery = "still"` | `still`: one frame a minute. `slow`: half the speed. `run`: no change |
 | `still = false` | `true` draws one frame a minute, always |
 | `sunrise = "06:30"`, `sunset = "20:00"` | Your day. The program does not know where you are, and does not ask |
+| `hour = ""` | Empty follows your clock. `"18:30"` keeps the light at that hour |
 | `playlist = []` | For example `["ink", "rain", "pines"]` |
 | `change_hours = 24` | How long each one of the playlist stays |
+| `language = "en"` | The language of the window: `en` or `pl` |
 
 ## A different wallpaper on each screen
 

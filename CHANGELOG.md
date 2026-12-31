@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+A window, so nobody needs a terminal.
+
+- `slowlight-window` opens a gallery of all wallpapers: choose one, its colours and the screen, and it is on the desktop.
+- Its settings: follow the hour or stay at one, sunrise and sunset, what happens on battery and behind windows, start with the system. English and Polish.
+- An icon in the menu bar or beside the clock pauses, goes to the next wallpaper and opens the window.
+- The window is a separate program. Closing it gives its memory back, and the wallpaper goes on without it.
+- New lines in the settings file: `hour` keeps the light at one hour, `language` chooses the language of the window.
+- On macOS the download now holds `Slowlight.app` too. `slowlight` works in the terminal as before.
+
 ## 0.5.0 (2026-12-31)
 
 Five more wallpapers.

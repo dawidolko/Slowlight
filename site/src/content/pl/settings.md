@@ -4,7 +4,7 @@ description: "Wszystkie polecenia i wszystkie linie config.toml: liczba klatek, 
 heading: Ustawienia i polecenia
 ---
 
-Działająca tapeta czyta ustawienia ponownie w ciągu sekundy od zapisania pliku.
+Okno ma ustawienia, których potrzebuje większość osób. Wszystkie są w jednym pliku tekstowym, a działająca tapeta czyta go ponownie w ciągu sekundy od zmiany.
 
 ## Polecenia
 
@@ -23,6 +23,8 @@ Działająca tapeta czyta ustawienia ponownie w ciągu sekundy od zapisania plik
 | `slowlight measure` | Ile kosztuje klatka każdej tapety na Twoim komputerze |
 | `slowlight check moja.wgsl` | Sprawdza Twoją własną tapetę |
 | `slowlight config` | Ścieżka pliku ustawień |
+| `slowlight-window` | Otwiera okno i dodaje ikonę obok zegara |
+| `slowlight-window tray` | Sama ikona |
 
 ## Plik
 
@@ -39,8 +41,10 @@ Działająca tapeta czyta ustawienia ponownie w ciągu sekundy od zapisania plik
 | `on_battery = "still"` | `still`: jedna klatka na minutę. `slow`: połowa prędkości. `run`: bez zmian |
 | `still = false` | `true` zawsze rysuje jedną klatkę na minutę |
 | `sunrise = "06:30"`, `sunset = "20:00"` | Twój dzień. Program nie wie, gdzie jesteś, i nie pyta |
+| `hour = ""` | Puste oznacza Twój zegar. `"18:30"` zatrzymuje światło na tej godzinie |
 | `playlist = []` | Na przykład `["ink", "rain", "pines"]` |
 | `change_hours = 24` | Jak długo zostaje każda tapeta z listy |
+| `language = "en"` | Język okna: `en` albo `pl` |
 
 ## Inna tapeta na każdym ekranie
 

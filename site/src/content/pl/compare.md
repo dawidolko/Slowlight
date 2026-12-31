@@ -19,7 +19,7 @@ Kilka z tych programów potrafi więcej niż Slowlight i któryś może być dla
 ## W czym Slowlight jest słabszy
 
 - Kolekcja jest mała. Inni mają tysiące tapet.
-- Ma wiersz poleceń i plik ustawień, ale jeszcze nie ma okna z ustawieniami.
+- Jego okno ma najczęstsze ustawienia. Lista zmieniających się tapet nadal wymaga pliku ustawień.
 - Jest nowy. Mogą tu czekać problemy, które inni rozwiązali lata temu.
 - Programy nie są podpisane.
 - W GNOME na Waylandzie nie może się ruszać. To ograniczenie GNOME, które Hanabi omija, bo jest rozszerzeniem.

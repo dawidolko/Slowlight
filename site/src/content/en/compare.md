@@ -19,7 +19,7 @@ Several of these programs do more than Slowlight, and one of them may be the bet
 ## Where Slowlight is weaker
 
 - The collection is small. Others have thousands of wallpapers.
-- It has a command line and a settings file, but no window with settings yet.
+- Its window has the common settings. A playlist still needs the settings file.
 - It is new. Problems that others solved years ago may still wait here.
 - The programs are not signed.
 - On GNOME with Wayland it cannot move. That is a limit of GNOME, and Hanabi avoids it by being an extension.

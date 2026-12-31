@@ -6,6 +6,8 @@ Light animated wallpapers for Windows, macOS and Linux. Rust, wgpu and one WGSL 
 
 - `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`
 - `cargo run -p slowlight -- run --window`: one wallpaper in a window, the desktop stays as it is
+- `cargo run -p slowlight-window -- window`: the gallery and the settings; it needs `slowlight` in the same folder
+- `SLOWLIGHT_PICTURES=<folder> cargo test -p slowlight-window pictures_of_the_window`: pictures of the window without opening it
 - `cargo run -p slowlight -- check wallpapers/dunes.wgsl`: header and shader of one file
 - `cargo run -p slowlight-scenes -- site/src/generated`: JSON and GLSL that the website needs
 - `node --test tests/*.test.mjs`: the clock of the website against the engine
@@ -17,6 +19,8 @@ Light animated wallpapers for Windows, macOS and Linux. Rust, wgpu and one WGSL 
 - `shaders/`: functions that every wallpaper may call, and the last pass.
 - `crates/scenes/`: reads headers, checks shaders, clock, palettes, GLSL for WebGL.
 - `crates/app/`: the program. `policy.rs` decides whether to draw, `system/` and `wayland.rs` talk to the desktop.
+- `crates/settings/`: the settings file, start with the session, and how the programs ask each other for something.
+- `crates/window/`: the window and the icon, a program of its own. Texts in `words/en.toml` and `words/pl.toml`; `scenes.json` comes from `node .tools/window/data.mjs`.
 - `web/`: the player for browsers, shared by the website and by `slowlight export web`.
 - `site/`: Astro. Texts in `src/data/` and `src/content/`, always in English and Polish.
 

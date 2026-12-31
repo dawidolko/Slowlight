@@ -1,5 +1,6 @@
 #!/bin/bash
 # Starts the real program in a headless Sway with two outputs, takes a picture, then covers one output with a window.
+# At the end the window of Slowlight is opened over a wallpaper that runs.
 set -euo pipefail
 program=$(realpath "$1")
 out=$2
@@ -14,6 +15,7 @@ output HEADLESS-2 resolution 1600x900 position 1920 0 scale 1.25
 default_border none
 for_window [app_id="cover"] fullscreen enable
 for_window [app_id="small"] floating enable
+for_window [app_id="pl.dawidolko.slowlight"] floating enable
 bar {
   position top
   status_command while date +%H:%M; do sleep 60; done
@@ -38,3 +40,15 @@ sleep 6
 grim "$out/wayland-covered.png"
 wait $slowlight
 cat "$out/wayland.log" "$out/wayland.json"
+
+"$program" set balloons
+"$program" start
+sleep 3
+swaymsg focus output HEADLESS-1 >/dev/null
+"$(dirname "$program")/slowlight-window" window 2> "$out/wayland-window.log" &
+window=$!
+sleep 14
+grim "$out/wayland-window.png"
+kill -0 $window || { cat "$out/wayland-window.log"; exit 1; }
+kill $window
+"$program" stop
