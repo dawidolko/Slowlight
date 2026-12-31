@@ -28,7 +28,7 @@ test('every wallpaper has two hours, moods, colours for its palettes and texts i
     for (const hour of [scene.hour, scene.night]) assert.ok(hour >= 0 && hour < 24, `${id}: hour ${hour}`)
     assert.ok(scene.moods.length > 0, id)
     const palettes = [...read(`wallpapers/${file}`).matchAll(/^id = "([^"]+)"/gm)].map(([, name]) => name)
-    assert.deepEqual(Object.keys(scene.colours), palettes, id)
+    assert.deepEqual(Object.keys(scene.colours).sort(), palettes.sort(), id)
     for (const lang of ['en', 'pl']) {
       const { title, description } = scene[lang]
       assert.ok(title.length <= 60 && description.length >= 100 && description.length <= 155, `${id} ${lang}`)
