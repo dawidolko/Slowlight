@@ -45,8 +45,12 @@ for (const width of [1440, 390]) {
     if (folder && i % 4 === 0) await page.screenshot({ path: join(folder, `${width}-${String(Date.now() - began).padStart(5, '0')}.jpg`), type: 'jpeg' })
     await page.waitForTimeout(250)
   }
-  const { fps } = await page.evaluate(() => ({ fps: document.querySelector('[data-day-play]').textContent }))
-  expect(seen.size >= 22, `${width}: it showed ${seen.size} different hours in ${(over / 1000).toFixed(1)} s, then the button says "${fps}"`)
+  const { words, slow } = await page.evaluate(() => {
+    const button = document.querySelector('[data-day-play]')
+    return { words: button.textContent, slow: 'slow' in button.dataset }
+  })
+  const end = slow ? 'ended early because this computer draws fewer than 12 frames a second' : `then the button says "${words}"`
+  expect(seen.size >= (slow ? 4 : 22), `${width}: it showed ${seen.size} different hours in ${(over / 1000).toFixed(1)} s, ${end}`)
   expect(near(minutes(await clockOf(page)), now()), `${width}: it ends at the real hour`)
   await page.reload()
   await page.waitForTimeout(5000)

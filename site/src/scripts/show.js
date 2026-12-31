@@ -111,9 +111,10 @@ async function change(palette = 0) {
   })
 }
 
-/* A day in 24 seconds. It ends early when the graphics card cannot keep up. */
+/* A day in 24 seconds. It ends early when the graphics card cannot keep up for two seconds. */
 const day = {
   timer: 0,
+  slow: 0,
   start() {
     if (state.broken) return
     this.stop()
@@ -124,10 +125,15 @@ const day = {
       follow()
     }
     dayButton.textContent = words.stop
+    delete dayButton.dataset.slow
+    this.slow = 0
     this.timer = setInterval(() => {
       const gone = performance.now() - begun
       const { fps = 24 } = live.player?.stats ?? {}
-      if (gone >= DAY || !state.seen || document.hidden || state.paused || (gone > 3000 && fps < 12)) return this.stop()
+      this.slow = gone > 3000 && fps < 12 ? this.slow || gone : 0
+      const behind = this.slow > 0 && gone - this.slow > 2000
+      if (behind) dayButton.dataset.slow = ''
+      if (gone >= DAY || !state.seen || document.hidden || state.paused || behind) return this.stop()
       const hour = (from + (gone / DAY) * 24) % 24
       showHour(hour)
       live.set({ hour })
