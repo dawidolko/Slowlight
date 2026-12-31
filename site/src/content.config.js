@@ -1,3 +1,4 @@
+/* Where the guides are and what their headers hold. */
 import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'

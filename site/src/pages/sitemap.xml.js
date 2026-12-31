@@ -1,3 +1,4 @@
+/* sitemap.xml with both languages of every page. */
 import { picture, scenes, site } from '../data/site.js'
 import { guides, languages, root } from '../data/ui.js'
 

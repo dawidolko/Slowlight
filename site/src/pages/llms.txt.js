@@ -1,3 +1,4 @@
+/* llms.txt: the site in plain text for language models. */
 import { getCollection } from 'astro:content'
 import { scenes, site } from '../data/site.js'
 import { repository, ui } from '../data/ui.js'
