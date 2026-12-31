@@ -54,7 +54,7 @@ const image = {
       </section>
       <figure>
         <img src={picture(scene.id, first.id, '1280w', true)} srcset={srcset(scene.id, first.id, true)} sizes="(min-width: 60rem) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" />
-        <figcaption>{scene.night > 20 ? t.after : '12:00'}</figcaption>
+        <figcaption>{scene.night > 20 ? t.after : `${Math.floor(scene.night)}:${String(Math.round((scene.night % 1) * 60)).padStart(2, '0')}`}</figcaption>
       </figure>
     </div>
   </div>

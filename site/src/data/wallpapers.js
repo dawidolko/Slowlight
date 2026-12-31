@@ -519,6 +519,7 @@ export const wallpapers = {
   },
   orrery: {
     hour: 22.5,
+    night: 13,
     moods: ['minimal', 'sky'],
     colours: { brass: 'warm', 'midnight-ink': 'blue', clay: 'warm' },
     en: {
@@ -614,6 +615,7 @@ export const wallpapers = {
   },
   hearth: {
     hour: 20.6,
+    night: 13,
     moods: ['nature', 'city'],
     colours: { 'blue-hour': 'blue', alpenglow: 'violet', evergreen: 'green' },
     en: {

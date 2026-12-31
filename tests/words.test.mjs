@@ -18,3 +18,20 @@ test('the README shows every wallpaper', () => {
   const text = read('README.md')
   for (const file of readdirSync(new URL('wallpapers/', root))) assert.ok(text.includes(`/wallpapers/${file.replace('.wgsl', '')}/`), file)
 })
+
+test('every wallpaper has two hours, moods, colours for its palettes and texts in both languages', async () => {
+  const { wallpapers } = await import('../site/src/data/wallpapers.js')
+  for (const file of readdirSync(new URL('wallpapers/', root))) {
+    const id = file.replace('.wgsl', '')
+    const scene = wallpapers[id]
+    assert.ok(scene, id)
+    for (const hour of [scene.hour, scene.night]) assert.ok(hour >= 0 && hour < 24, `${id}: hour ${hour}`)
+    assert.ok(scene.moods.length > 0, id)
+    const palettes = [...read(`wallpapers/${file}`).matchAll(/^id = "([^"]+)"/gm)].map(([, name]) => name)
+    assert.deepEqual(Object.keys(scene.colours), palettes, id)
+    for (const lang of ['en', 'pl']) {
+      const { title, description } = scene[lang]
+      assert.ok(title.length <= 60 && description.length >= 100 && description.length <= 155, `${id} ${lang}`)
+    }
+  }
+})
