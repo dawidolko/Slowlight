@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 (unreleased)
+
+Five more wallpapers.
+
+- Balloons: hot-air balloons drifting over hills, lit from inside after dark.
+- Terraces: flooded rice fields on a hillside, each one a mirror for the sky.
+- Leadlight: a stained glass window that is lit by the sun of the hour.
+- Gearwork: the wheels of a watch, turning at the speed of a real one.
+- Blossom: a cherry branch in the wind, letting go of a petal now and then.
+
 ## 0.4.0 (2026-12-31)
 
 Five more wallpapers.

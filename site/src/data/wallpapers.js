@@ -805,10 +805,170 @@ export const wallpapers = {
       ],
     },
   },
+  balloons: {
+    hour: 7.6,
+    night: 20.6,
+    moods: ['sky', 'nature'],
+    colours: { festival: 'red', linen: 'warm', lagoon: 'green' },
+    en: {
+      title: 'Balloons: animated hot-air balloon wallpaper',
+      description:
+        'Hot-air balloons drift over soft hills and glow from inside after dark. Free animated live wallpaper for Windows, macOS and Linux.',
+      summary: 'Hot-air balloons drifting over hills, lit from inside after dark.',
+      alt: 'Red and yellow hot-air balloons over misty green hills under a morning sky',
+      motion: 'The balloons drift with one wind, rise and sink a little, and turn slowly. Mist moves between the hills.',
+      day: 'In the morning the hills are pale with mist. At sunset the cloth takes the colour of the sky, and after dark each burner lights its balloon from inside, one after another.',
+      how: [
+        'Each balloon is one round shape. Its sewn panels are only lines of longitude, so they come round the side as it turns.',
+        'The hills, fields and trees are drawn once a minute. A frame adds the balloons, the clouds and the mist.',
+      ],
+    },
+    pl: {
+      title: 'Balloons: animowana tapeta z balonami',
+      description:
+        'Balony na ogrzane powietrze płyną nad łagodnymi wzgórzami, a po zmroku świecą od środka. Darmowa animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Balony płynące nad wzgórzami, po zmroku oświetlone od środka.',
+      alt: 'Czerwono-żółte balony nad zamglonymi zielonymi wzgórzami pod porannym niebem',
+      motion: 'Balony płyną z jednym wiatrem, lekko się wznoszą i opadają, i powoli się obracają. Między wzgórzami przesuwa się mgła.',
+      day: 'Rano wzgórza bledną we mgle. O zachodzie tkanina nabiera koloru nieba, a po zmroku palniki po kolei oświetlają balony od środka.',
+      how: [
+        'Każdy balon to jeden okrągły kształt. Jego zszyte pasy to po prostu południki, więc przy obrocie wychodzą zza krawędzi.',
+        'Wzgórza, pola i drzewa rysują się raz na minutę. Klatka dodaje balony, chmury i mgłę.',
+      ],
+    },
+  },
+  terraces: {
+    hour: 17.6,
+    night: 22,
+    moods: ['nature', 'water'],
+    colours: { 'first-water': 'green', copper: 'warm', jade: 'green' },
+    en: {
+      title: 'Terraces: rice field wallpaper that moves',
+      description:
+        'Flooded rice terraces from above, each field a mirror for the clouds and the low sun. Free animated wallpaper for Windows, macOS and Linux.',
+      summary: 'Flooded rice fields on a hillside, each one a mirror for the sky.',
+      alt: 'Curved rice terraces seen from above, with the sky in the water and groups of trees',
+      motion: 'Clouds cross the water from field to field, a wind makes it rough here and there, and thin mist passes over the hill.',
+      day: 'The water shows the sky of the hour: pale at noon, orange and violet at sunset, dark blue with a trace of the moon at night.',
+      how: [
+        'The fields are the height of one hill cut into steps, so every bank follows the slope as it does in real terraces.',
+        'Each field shows a slightly different part of the sky. That small jump at the banks is what makes it look like water.',
+      ],
+    },
+    pl: {
+      title: 'Terraces: animowana tapeta z polami ryżowymi',
+      description:
+        'Zalane tarasy ryżowe z góry, każde pole to lustro dla chmur i niskiego słońca. Darmowa animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Zalane pola ryżowe na zboczu, każde jest lustrem nieba.',
+      alt: 'Kręte tarasy ryżowe widziane z góry, z niebem w wodzie i kępami drzew',
+      motion: 'Chmury przechodzą po wodzie z pola na pole, wiatr miejscami ją marszczy, a nad zboczem płynie cienka mgła.',
+      day: 'Woda pokazuje niebo o danej godzinie: blade w południe, pomarańczowe i fioletowe o zachodzie, granatowe ze śladem księżyca w nocy.',
+      how: [
+        'Pola to wysokość jednego wzgórza pocięta na stopnie, więc każda grobla idzie za zboczem, jak na prawdziwych tarasach.',
+        'Każde pole pokazuje trochę inny kawałek nieba. To ten mały przeskok na groblach sprawia, że wygląda to jak woda.',
+      ],
+    },
+  },
+  leadlight: {
+    hour: 16.5,
+    night: 22.5,
+    moods: ['abstract'],
+    colours: { chapel: 'blue', rosewood: 'red', orchard: 'green' },
+    en: {
+      title: 'Leadlight: stained glass window live wallpaper',
+      description:
+        'A stained glass sunrise lit from behind by the sun of the hour, with clouds passing outside. Free live wallpaper for Windows, macOS and Linux.',
+      summary: 'A stained glass window that is lit by the sun of the hour.',
+      alt: 'A stained glass window with a rising sun, blue and cream rays and green water',
+      motion: 'Clouds and the shade of a branch pass outside, so pieces of glass brighten and fade one after another.',
+      day: 'The bright place behind the glass moves from one side to the other with the sun. At night only the moon is left, and the colours turn deep and dark.',
+      how: [
+        'Rings, rays and waves cut the pane into pieces. Every piece gets its own thickness and its own grain.',
+        'The glass and the lead are drawn once a minute. A frame only changes the light behind them.',
+      ],
+    },
+    pl: {
+      title: 'Leadlight: animowana tapeta z witrażem',
+      description:
+        'Witraż ze wschodem słońca, podświetlony słońcem o danej godzinie, za którym płyną chmury. Darmowa tapeta na Windows, macOS i Linux.',
+      summary: 'Witraż podświetlony słońcem o danej godzinie.',
+      alt: 'Witraż ze wschodzącym słońcem, niebieskimi i kremowymi promieniami oraz zieloną wodą',
+      motion: 'Za oknem przechodzą chmury i cień gałęzi, więc szkiełka po kolei jaśnieją i gasną.',
+      day: 'Jasne miejsce za szkłem wędruje ze słońcem z jednej strony na drugą. W nocy zostaje tylko księżyc, a kolory robią się głębokie i ciemne.',
+      how: [
+        'Kręgi, promienie i fale tną szybę na kawałki. Każdy ma swoją grubość i swój rysunek szkła.',
+        'Szkło i ołów rysują się raz na minutę. Klatka zmienia tylko światło za nimi.',
+      ],
+    },
+  },
+  gearwork: {
+    hour: 11,
+    night: 21.5,
+    moods: ['abstract'],
+    colours: { brass: 'warm', 'rose-gold': 'warm', blued: 'blue' },
+    en: {
+      title: 'Gearwork: watch movement live wallpaper',
+      description:
+        'Brass wheels of a watch that mesh and turn at the speed of a real movement. Free animated wallpaper for Windows, macOS and Linux.',
+      summary: 'The wheels of a watch, turning at the speed of a real one.',
+      alt: 'Large brass gear wheels with ruby bearings over a striped steel plate',
+      motion: 'The fourth wheel turns once in a minute and the centre wheel once in an hour. The small steel wheel is the only one that is quick.',
+      day: 'The light runs over the brushed metal with the sun. In the evening the brass turns to copper, and at night only the edges shine.',
+      how: [
+        'The wheels have 80, 75 and 80 teeth and drive pinions of 10, 10 and 8, so the times are true and all teeth meet.',
+        'Only the plate is drawn once a minute. The wheels are computed for each frame, because every tooth moves.',
+      ],
+    },
+    pl: {
+      title: 'Gearwork: tapeta z mechanizmem zegarka',
+      description:
+        'Mosiężne koła zegarka, które zazębiają się i obracają w tempie prawdziwego mechanizmu. Darmowa tapeta na Windows, macOS i Linux.',
+      summary: 'Koła zegarka obracające się w tempie prawdziwego mechanizmu.',
+      alt: 'Duże mosiężne koła zębate z rubinowymi łożyskami nad stalową płytą w pasy',
+      motion: 'Koło sekundowe obraca się raz na minutę, a koło środkowe raz na godzinę. Szybkie jest tylko małe stalowe kółko.',
+      day: 'Światło przesuwa się po szczotkowanym metalu razem ze słońcem. Wieczorem mosiądz robi się miedziany, a w nocy lśnią tylko krawędzie.',
+      how: [
+        'Koła mają 80, 75 i 80 zębów i napędzają zębniki po 10, 10 i 8, więc czasy się zgadzają, a wszystkie zęby trafiają na siebie.',
+        'Raz na minutę rysuje się tylko płyta. Koła liczone są w każdej klatce, bo rusza się każdy ząb.',
+      ],
+    },
+  },
+  blossom: {
+    hour: 18.4,
+    night: 22.5,
+    moods: ['nature', 'minimal'],
+    colours: { yoshino: 'red', apricot: 'warm', 'white-plum': 'green' },
+    en: {
+      title: 'Blossom: cherry blossom wallpaper that moves',
+      description:
+        'A cherry branch sways in a light wind and lets a petal go now and then. Free animated spring wallpaper for Windows, macOS and Linux.',
+      summary: 'A cherry branch in the wind, letting go of a petal now and then.',
+      alt: 'A branch full of pale pink cherry flowers before a soft blue and pink sky',
+      motion: 'The branch bends a little, most at its thin end. Petals come loose one at a time and turn as they fall.',
+      day: 'White and pink at noon, warm at sunset. At night the flowers are pale blue and the moon stands behind the branch.',
+      how: [
+        'The wood is thirteen short pieces, and flowers grow only where a piece is near. Each flower has five notched petals.',
+        'The branch is drawn once a minute. A frame moves the finished picture by a few pixels, as the wind would, and adds the petals.',
+      ],
+    },
+    pl: {
+      title: 'Blossom: animowana tapeta z kwiatem wiśni',
+      description:
+        'Gałąź wiśni kołysze się na lekkim wietrze i co jakiś czas gubi płatek. Darmowa animowana tapeta na wiosnę na Windows, macOS i Linux.',
+      summary: 'Gałąź wiśni na wietrze, która co jakiś czas gubi płatek.',
+      alt: 'Gałąź pełna bladoróżowych kwiatów wiśni na tle miękkiego, niebiesko-różowego nieba',
+      motion: 'Gałąź lekko się ugina, najmocniej na cienkim końcu. Płatki odrywają się pojedynczo i obracają się, gdy spadają.',
+      day: 'W południe biel i róż, o zachodzie ciepłe światło. W nocy kwiaty są bladoniebieskie, a za gałęzią stoi księżyc.',
+      how: [
+        'Drewno to trzynaście krótkich odcinków, a kwiaty rosną tylko tam, gdzie któryś jest blisko. Każdy ma pięć wciętych płatków.',
+        'Gałąź rysuje się raz na minutę. Klatka przesuwa gotowy obraz o kilka pikseli, jak zrobiłby to wiatr, i dodaje płatki.',
+      ],
+    },
+  },
 }
 
 /* The first ones, for a varied start. Every other wallpaper follows in the order of this file. */
-const first = ['dunes', 'riverside', 'kelp', 'windowlight', 'cloudsea', 'papercut', 'viaduct', 'aurora', 'mobile', 'lanterns', 'fluted', 'pond', 'hearth', 'downtown', 'tideline', 'raked', 'orrery', 'pleat', 'beacon']
+const first = ['dunes', 'riverside', 'balloons', 'kelp', 'leadlight', 'windowlight', 'cloudsea', 'papercut', 'blossom', 'viaduct', 'terraces', 'aurora', 'gearwork', 'mobile', 'lanterns', 'fluted', 'pond', 'hearth', 'downtown', 'tideline', 'raked', 'orrery', 'pleat', 'beacon']
 
 export const order = [...first, ...Object.keys(wallpapers).filter((id) => !first.includes(id))]
 export const name = (id) => id[0].toUpperCase() + id.slice(1)
