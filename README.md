@@ -76,30 +76,38 @@ Each one has at least three palettes, and each palette has a day, a dusk and a n
 <!-- measured:start -->
 | Wallpaper | Frames a second | Drawn size | Graphics card per frame | Processor per frame |
 | --- | ---: | ---: | ---: | ---: |
-| Dunes | 24 | 75% | 2.28 ms | 0.83 ms |
-| Riverside | 20 | 75% | 3.54 ms | 0.57 ms |
-| Kelp | 24 | 75% | 5.99 ms | 0.70 ms |
-| Windowlight | 24 | 75% | 1.74 ms | 0.60 ms |
-| Cloudsea | 20 | 75% | 4.72 ms | 0.70 ms |
-| Papercut | 20 | 75% | 7.19 ms | 0.81 ms |
-| Aurora | 24 | 75% | 6.38 ms | 0.80 ms |
-| Fluted | 20 | 75% | 2.24 ms | 0.61 ms |
-| Pond | 24 | 75% | 7.63 ms | 0.42 ms |
-| Hearth | 20 | 75% | 4.69 ms | 0.82 ms |
-| Tideline | 24 | 75% | 6.93 ms | 0.74 ms |
-| Orrery | 20 | 75% | 4.04 ms | 0.64 ms |
-| Pleat | 20 | 75% | 1.58 ms | 0.80 ms |
-| Beacon | 24 | 75% | 3.66 ms | 0.84 ms |
-| Contours | 15 | 75% | 4.42 ms | 0.62 ms |
-| Pines | 24 | 75% | 2.47 ms | 0.96 ms |
-| Ink | 24 | 75% | 5.81 ms | 0.58 ms |
-| Meadow | 24 | 75% | 6.84 ms | 0.62 ms |
-| Rain | 24 | 65% | 8.44 ms | 0.45 ms |
-| Polaris | 12 | 75% | 10.70 ms | 0.65 ms |
+| Dunes | 24 | 75% | 1.93 ms | 0.83 ms |
+| Riverside | 20 | 75% | 2.63 ms | 0.79 ms |
+| Balloons | 24 | 75% | 3.07 ms | 0.57 ms |
+| Kelp | 24 | 75% | 5.78 ms | 0.66 ms |
+| Leadlight | 15 | 75% | 2.54 ms | 0.81 ms |
+| Windowlight | 24 | 75% | 1.12 ms | 0.54 ms |
+| Cloudsea | 20 | 75% | 3.41 ms | 0.68 ms |
+| Papercut | 20 | 75% | 7.19 ms | 0.55 ms |
+| Blossom | 24 | 75% | 5.94 ms | 0.69 ms |
+| Viaduct | 24 | 75% | 2.47 ms | 0.75 ms |
+| Terraces | 20 | 75% | 2.64 ms | 0.74 ms |
+| Aurora | 24 | 75% | 6.60 ms | 0.86 ms |
+| Gearwork | 24 | 75% | 2.32 ms | 0.76 ms |
+| Mobile | 24 | 75% | 5.85 ms | 0.80 ms |
+| Lanterns | 24 | 55% | 7.51 ms | 0.61 ms |
+| Fluted | 20 | 75% | 2.01 ms | 0.64 ms |
+| Pond | 24 | 75% | 6.84 ms | 0.56 ms |
+| Hearth | 20 | 75% | 4.50 ms | 0.60 ms |
+| Downtown | 20 | 75% | 1.25 ms | 0.64 ms |
+| Tideline | 24 | 75% | 5.52 ms | 0.67 ms |
+| Raked | 20 | 75% | 2.27 ms | 0.71 ms |
+| Orrery | 20 | 75% | 2.93 ms | 0.54 ms |
+| Pleat | 20 | 75% | 1.54 ms | 0.60 ms |
+| Beacon | 24 | 75% | 2.65 ms | 0.75 ms |
+| Contours | 15 | 75% | 3.81 ms | 0.87 ms |
+| Pines | 24 | 75% | 3.27 ms | 0.52 ms |
+| Ink | 24 | 75% | 5.45 ms | 0.39 ms |
+| Meadow | 24 | 75% | 7.13 ms | 0.66 ms |
+| Rain | 24 | 65% | 7.19 ms | 0.61 ms |
+| Polaris | 12 | 75% | 11.59 ms | 0.62 ms |
 
-Measured on 31 December 2026 with `slowlight measure --size 2560x1440 --hour 13 --for 10` on an Apple M3 Pro (macOS 26.6.2, on mains power, other programs running). The first half of each run is left out. A card with so little to do runs at a low clock, which makes each frame longer, not more expensive. The whole run of 200 seconds used 7.1 seconds of processor time.
-
-Viaduct, Mobile, Lanterns, Downtown, Raked, Balloons, Terraces, Leadlight, Gearwork and Blossom came after this run and are not measured yet.
+Measured on 31 December 2026 with `slowlight measure --size 2560x1440 --hour 13 --for 10` on an Apple M3 Pro (macOS 26.6.2, on mains power, other programs running). The first half of each run is left out. A card with so little to do runs at a low clock, which makes each frame longer, not more expensive. The whole run of 300 seconds used 11.2 seconds of processor time.
 <!-- measured:end -->
 
 Measure your own computer with `slowlight measure`. The long version is in [How it stays light](https://slowlight.dawidolko.pl/how-it-stays-light/).
