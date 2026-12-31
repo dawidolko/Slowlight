@@ -35,3 +35,17 @@ Silnik pyta kartę graficzną, ile trwała każda klatka. Jeśli karta pracuje d
 ## 5. Wybrać właściwą kartę graficzną
 
 Laptop z dwiema kartami używa tej, która bierze mniej prądu. Program trzyma kilka tekstur wielkości ekranu i żadnych filmów, przeglądarki ani plików z obrazami.
+
+## 6. Trzymaj okno z daleka
+
+Galeria i ikona to osobne programy. Tapeta nic o nich nie wie i kosztuje tyle samo z nimi i bez nich. Okno raz na sekundę sprawdza, czy coś się zmieniło, i tylko wtedy rysuje się od nowa. Gdy je zamkniesz, cała jego pamięć wraca do systemu.
+
+Tyle zużywały na maszynach testowych CI, które rysują programowo albo na wirtualnej karcie graficznej:
+
+| System | Pamięć otwartego okna | Pamięć ikony | Czas procesora nietkniętego okna w 30 sekund |
+| --- | ---: | ---: | ---: |
+| macOS 26, Apple silicon | 98 MB | 68 MB | 0,01 s |
+| Windows Server 2025 | 71 MB | 13 MB | 0,03 s |
+| Ubuntu 26.04, X11 | 164 MB | 9 MB | poniżej 1 s |
+
+Zmierzone 31 grudnia 2026 przez `.tools/ci/window.sh` i `.tools/ci/window-windows.ps1` w [tym przebiegu](https://github.com/dawidolko/Slowlight/actions/runs/52901937928). Pamięć to wartość, którą system podaje dla procesu, razem z bibliotekami wspólnymi z innymi programami. Linux liczy tu tylko pełne sekundy.

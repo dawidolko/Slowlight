@@ -35,3 +35,17 @@ The engine asks the graphics card how long each frame took. If the card works mo
 ## 5. Use the right graphics card
 
 A laptop with two graphics cards uses the one that draws less power. The program holds a few textures the size of the screen, and no video, browser or picture files.
+
+## 6. Keep the window out of it
+
+The gallery and the icon are programs of their own. The wallpaper does not know them and costs the same with or without them. The window looks once a second whether something has changed, and draws itself again only then. When you close it, all its memory goes back to the system.
+
+What they used on the test machines of CI, which draw in software or on a virtual graphics card:
+
+| System | Memory of the open window | Memory of the icon | Processor time of the untouched window in 30 seconds |
+| --- | ---: | ---: | ---: |
+| macOS 26, Apple silicon | 98 MB | 68 MB | 0.01 s |
+| Windows Server 2025 | 71 MB | 13 MB | 0.03 s |
+| Ubuntu 26.04, X11 | 164 MB | 9 MB | under 1 s |
+
+Measured on 31 December 2026 by `.tools/ci/window.sh` and `.tools/ci/window-windows.ps1` in [this run](https://github.com/dawidolko/Slowlight/actions/runs/52901937928). The memory is what the system lists for the process, with the libraries that it shares with others. On Linux the system counts whole seconds only.
