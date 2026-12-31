@@ -63,6 +63,9 @@ impl Desk for Pretend {
     }
 }
 
+/* The test tool leaves an empty edge of eight points around the window. */
+const EDGE: u32 = 12;
+
 type Window = Harness<'static, Gallery>;
 
 /* The settings folder is one for the whole process, so the tests that write to it take turns. */
@@ -191,6 +194,9 @@ fn pictures_of_the_window() {
         let mut window = open(&desk, size, theme, true);
         window.state_mut().page = page;
         settle(&mut window);
-        window.render().unwrap().save(folder.join(format!("{name}.png"))).unwrap();
+        let picture = window.render().unwrap();
+        let (width, height) = (picture.width() - 2 * EDGE, picture.height() - 2 * EDGE);
+        let picture = image::imageops::crop_imm(&picture, EDGE, EDGE, width, height).to_image();
+        picture.save(folder.join(format!("{name}.png"))).unwrap();
     }
 }

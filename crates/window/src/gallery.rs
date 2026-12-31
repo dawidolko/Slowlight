@@ -276,7 +276,8 @@ impl Gallery {
             Page::Wallpapers => {
                 self.preview(&context);
                 let side = Frame::new().fill(c.wash).inner_margin(Margin::same(20));
-                Panel::right("chosen").frame(side).resizable(false).exact_size(348.0).show(ui, |ui| {
+                let width = (ui.available_width() * 0.4).clamp(270.0, 348.0);
+                Panel::right("chosen").frame(side).resizable(false).exact_size(width).show(ui, |ui| {
                     ScrollArea::vertical().auto_shrink(false).show(ui, |ui| self.chosen(ui, t));
                 });
                 CentralPanel::default().frame(page).show(ui, |ui| self.pictures(ui, t));
@@ -341,7 +342,7 @@ impl Gallery {
                 let shown: Vec<usize> = (0..self.scenes.len())
                     .filter(|i| self.mood == "all" || self.scenes[*i].moods.contains(&self.mood))
                     .collect();
-                let columns = (((ui.available_width() + GAP) / (CARD + GAP)) as usize).max(1);
+                let columns = (((ui.available_width() + GAP) / (CARD + GAP)) as usize).max(2);
                 let width = (ui.available_width() - GAP * (columns - 1) as f32) / columns as f32;
                 let current = self.current().map(|(at, _)| at);
                 for row in shown.chunks(columns) {
@@ -360,7 +361,7 @@ impl Gallery {
     fn card(&mut self, ui: &mut Ui, t: &Words, i: usize, width: f32, in_use: bool) {
         let c = colours(ui.visuals());
         let chosen = self.chosen == i;
-        let (rect, response) = ui.allocate_exact_size(vec2(width, width * 0.5625 + 46.0), Sense::click());
+        let (rect, response) = ui.allocate_exact_size(vec2(width, width * 0.5625 + 32.0), Sense::click());
         if response.clicked() {
             self.chosen = i;
             self.colours = self.current().filter(|(at, _)| *at == i).map_or(0, |(_, colours)| colours);
@@ -393,7 +394,9 @@ impl Gallery {
         }
         let below = pos2(rect.left(), picture.bottom() + 9.0);
         painter.text(below, Align2::LEFT_TOP, name, head(16.5), c.ink);
-        if in_use {
+        if in_use && width < CARD {
+            painter.circle_filled(pos2(rect.right() - 6.0, below.y + 11.0), 5.0, c.violet);
+        } else if in_use {
             painter.text(pos2(rect.right(), below.y + 2.0), Align2::RIGHT_TOP, &t.in_use, strong(13.0), c.violet);
         }
     }
@@ -531,8 +534,11 @@ impl Gallery {
             self.problem = self.desk.set_autostart(!self.autostart).err();
             self.autostart = self.desk.autostart();
         }
-        if self.running && plain_button(ui, &t.stop).clicked() {
-            self.work(context, |desk| Answer::Done(desk.stop()));
+        if self.running {
+            ui.add_space(4.0);
+            if ui.horizontal(|ui| plain_button(ui, &t.stop).clicked()).inner {
+                self.work(context, |desk| Answer::Done(desk.stop()));
+            }
         }
         ui.add_space(20.0);
         title(ui, &t.language);
@@ -552,13 +558,19 @@ impl Gallery {
 /* Answers with the hour as text once the hand lets go or a key has moved it. */
 fn hour_slider(ui: &mut Ui, text: &str, hour: &mut f64, from: f64, to: f64) -> Option<String> {
     ui.label(text);
-    ui.spacing_mut().slider_width = (ui.available_width() - 90.0).clamp(120.0, 300.0);
+    ui.spacing_mut().slider_width = (ui.available_width() - 80.0).clamp(120.0, 300.0);
     let slider =
         Slider::new(hour, from..=to).step_by(0.25).custom_formatter(|hour, _| clock(hour)).custom_parser(|text| {
             let (hours, minutes) = text.split_once(':').unwrap_or((text, "0"));
             Some(hours.trim().parse::<f64>().ok()? + minutes.trim().parse::<f64>().ok()? / 60.0)
         });
-    let response = ui.name_inputs(text, |ui| ui.add(slider));
+    let response = ui
+        .scope(|ui| {
+            let rail = colours(ui.visuals()).line;
+            ui.visuals_mut().widgets.inactive.bg_fill = rail;
+            ui.name_inputs(text, |ui| ui.add(slider))
+        })
+        .inner;
     (response.drag_stopped() || (response.changed() && !response.dragged())).then(|| clock(*hour))
 }
 

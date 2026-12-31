@@ -65,8 +65,7 @@ impl Tray {
         let lines = [PredefinedMenuItem::separator(), PredefinedMenuItem::separator()];
         menu.append_items(&[&items.open, &lines[0], &items.next, &items.pause, &lines[1], &items.quit])
             .map_err(|e| e.to_string())?;
-        let builder =
-            TrayIconBuilder::new().with_id("slowlight").with_menu(Box::new(menu)).with_tooltip("Slowlight");
+        let builder = TrayIconBuilder::new().with_id("slowlight").with_menu(Box::new(menu)).with_tooltip("Slowlight");
         #[cfg(target_os = "macos")]
         let builder = builder.with_icon_templated(icon()?);
         #[cfg(not(target_os = "macos"))]

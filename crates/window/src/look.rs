@@ -2,7 +2,8 @@
 
 use eframe::egui::{
     Color32, Context, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Margin, Stroke, Style, TextStyle,
-    Theme, Vec2, Visuals, style::WidgetVisuals,
+    Theme, Vec2, Visuals,
+    style::{ScrollStyle, WidgetVisuals},
 };
 use std::sync::Arc;
 
@@ -86,7 +87,18 @@ fn style(style: &mut Style, c: Colours) {
     style.spacing.icon_width = 20.0;
     style.spacing.icon_width_inner = 11.0;
     style.spacing.menu_margin = Margin::same(6);
-    style.spacing.scroll.floating = false;
+    style.spacing.icon_spacing = 10.0;
+    style.spacing.scroll = ScrollStyle {
+        bar_width: 10.0,
+        floating_width: 7.0,
+        floating_allocated_width: 10.0,
+        foreground_color: true,
+        dormant_background_opacity: 0.0,
+        dormant_handle_opacity: 0.5,
+        active_handle_opacity: 0.5,
+        interact_handle_opacity: 0.8,
+        ..ScrollStyle::floating()
+    };
     style.animation_time = 0.0;
     style.interaction.selectable_labels = false;
 

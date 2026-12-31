@@ -2,7 +2,7 @@
 
 use crate::look::{Colours, ROUND, colours, head, strong};
 use eframe::egui::{
-    Align2, Button, Color32, FontId, Rect, Response, RichText, Role, Sense, Stroke, StrokeKind, TextWrapMode, Ui, Vec2,
+    Align2, Button, Color32, FontId, Frame, Margin, Rect, Response, RichText, Role, Sense, Stroke, StrokeKind, TextWrapMode, Ui, Vec2,
     WidgetInfo, pos2, vec2,
 };
 use slowlight_scenes::Palette;
@@ -103,10 +103,8 @@ pub fn choice(ui: &mut Ui, round: bool, mut on: bool, text: &str, more: Option<&
     let response = if round { ui.radio(on, words) } else { ui.checkbox(&mut on, words) };
     focus(ui, &response, c);
     if let Some(more) = more {
-        ui.horizontal(|ui| {
-            ui.add_space(28.0);
-            note(ui, more);
-        });
+        ui.add_space(-6.0);
+        Frame::new().inner_margin(Margin { left: 30, ..Margin::ZERO }).show(ui, |ui| note(ui, more));
     }
     response
 }
