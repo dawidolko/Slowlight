@@ -122,6 +122,7 @@ test('the site can be installed, with a manifest for each language', () => {
     assert.ok(existsSync(join(dist, start_url, 'index.html')))
   }
   const worker = readFileSync(join(dist, 'sw.js'), 'utf8')
-  assert.ok(!worker.includes('__PWA_VERSION__'), 'the version is not stamped')
+  assert.ok(!worker.includes('__PWA_'), 'the version is not stamped')
+  for (const path of worker.match(/\/_astro\/[^' ]+/g)) assert.ok(existsSync(join(dist, path)), `sw.js: ${path}`)
   for (const [, path] of worker.matchAll(/^ {2}'(\/[^']+)',$/gm)) assert.ok(existsSync(join(dist, path)), `sw.js: ${path}`)
 })

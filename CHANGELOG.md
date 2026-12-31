@@ -9,7 +9,7 @@ Five more wallpapers, and a website that can be installed.
 - Kelp: a forest under water, with shafts of sun by day and glowing plankton at night.
 - Cloudsea: banks of cloud rolling past two snowy peaks.
 - Hearth: a village in the snow whose windows go out one after another.
-- The website can be installed as an app and opens without a network after the first visit.
+- The website can be installed as an app. Without a network it opens the pages and pictures you have already seen.
 - An accessibility panel for the size of the text, contrast and motion, and a page that says what works and what does not yet.
 - Support in the header, the footer and beside the panel: GitHub Sponsors or Buy Coffee.
 - A larger footer with all pages and the links of the project.

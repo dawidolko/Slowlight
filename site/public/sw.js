@@ -3,13 +3,14 @@
  *
  * Pages and data are fetched network-first, so a reader always gets the
  * latest deploy; the cached copy is used only when the network fails. The
- * large pictures for the desktop are never kept, because they are downloads. Only content-hashed build assets are served
- * cache-first, because a new deploy gives them new names. Cross-origin
- * requests (APIs, third-party scripts) are never touched. The cache name
- * carries the build version stamped in after the build, and an activated
- * worker deletes the caches of older versions. The start pages, the
- * helpers and the two floating buttons are cached at install. A new worker waits until the
- * page asks it to take over, after the reader accepts the update notice.
+ * large pictures for the desktop are never kept, because they are downloads.
+ * Only content-hashed build assets are served cache-first, because a new
+ * deploy gives them new names. Cross-origin requests are never touched. The
+ * cache name carries the build version stamped in after the build, and an
+ * activated worker deletes the caches of older versions. The start pages, the
+ * helpers, the styles, the scripts and the typefaces are cached at install.
+ * A new worker waits until the page asks it to take over, after the reader
+ * accepts the update notice.
  */
 const VERSION = '__PWA_VERSION__';
 const PREFIX = 'slowlight-';
@@ -23,6 +24,7 @@ const PRECACHE = [
   '/support/support-button.js',
   '/support/support-button.css',
 ];
+const PARTS = '__PWA_PARTS__'.split(' ');
 const IMMUTABLE = /^\/_astro\//;
 const DOWNLOAD = /-\d{3,4}x\d{3,4}\.jpg$/;
 
@@ -31,7 +33,10 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })))),
+        Promise.allSettled([
+          ...PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
+          ...PARTS.map((url) => cache.add(url)),
+        ]),
       ),
   );
 });
