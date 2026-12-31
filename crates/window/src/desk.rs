@@ -4,6 +4,7 @@
  * wallpaper itself. Tests put another desk in its place.
  */
 
+use crate::words::words;
 use eframe::egui::ColorImage;
 use slowlight_settings::{autostart, config, control};
 use std::{
@@ -40,8 +41,17 @@ impl Computer {
         &self.here
     }
 
+    /* Said in words, because "No such file" would not tell anyone which file. */
+    fn ready(&self) -> Result<PathBuf, String> {
+        let renderer = self.renderer();
+        if renderer.is_file() {
+            return Ok(renderer);
+        }
+        Err(words(config::Config::load(&config::file()).unwrap_or_default().language).missing.clone())
+    }
+
     fn answer(&self, words: &[&str]) -> Result<String, String> {
-        let mut command = Command::new(self.renderer());
+        let mut command = Command::new(self.ready()?);
         command.args(words).stdin(Stdio::null());
         control::detach(&mut command);
         let output = command.output().map_err(|e| e.to_string())?;
@@ -65,7 +75,7 @@ impl Desk for Computer {
     }
 
     fn start(&self) -> Result<(), String> {
-        control::start(&self.renderer())
+        control::start(&self.ready()?)
     }
 
     fn stop(&self) -> Result<(), String> {

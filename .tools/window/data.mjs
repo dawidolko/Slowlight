@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 import { order, wallpapers } from '../../site/src/data/wallpapers.js'
 
 const file = new URL('../../crates/window/scenes.json', import.meta.url)
-const scenes = order.map((id) => ({ id, moods: wallpapers[id].moods, hour: wallpapers[id].hour, pl: wallpapers[id].pl.summary }))
+const scenes = order.map((id) => ({ id, moods: wallpapers[id].moods, pl: wallpapers[id].pl.summary }))
 const text = `[\n${scenes.map((scene) => ` ${JSON.stringify(scene)}`).join(',\n')}\n]\n`
 
 if (process.argv.includes('--check')) {

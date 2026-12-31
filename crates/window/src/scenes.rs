@@ -12,14 +12,12 @@ include!(concat!(env!("OUT_DIR"), "/pictures.rs"));
 struct About {
     id: String,
     moods: Vec<String>,
-    hour: f64,
     pl: String,
 }
 
 pub struct Scene {
     pub wallpaper: Wallpaper,
     pub moods: Vec<String>,
-    pub best_hour: f64,
     pl: Option<String>,
     picture: Option<&'static [u8]>,
     texture: Option<TextureHandle>,
@@ -52,12 +50,11 @@ pub fn all() -> Vec<Scene> {
     let listed = about.into_iter().filter_map(|about| {
         let wallpaper = built_in().iter().find(|wallpaper| wallpaper.id == about.id)?.clone();
         let picture = PICTURES.iter().find(|(id, _)| *id == about.id).map(|(_, bytes)| *bytes);
-        Some(Scene { wallpaper, moods: about.moods, best_hour: about.hour, pl: Some(about.pl), picture, texture: None })
+        Some(Scene { wallpaper, moods: about.moods, pl: Some(about.pl), picture, texture: None })
     });
     let own = own_wallpapers().into_iter().flatten().map(|wallpaper| Scene {
         wallpaper,
         moods: vec!["own".into()],
-        best_hour: 12.0,
         pl: None,
         picture: None,
         texture: None,
@@ -77,7 +74,7 @@ mod tests {
             let scene = scene.unwrap_or_else(|| panic!("{} is not in scenes.json", wallpaper.id));
             assert!(decode(scene.picture.unwrap()).is_ok(), "{}", wallpaper.id);
             assert_ne!(scene.summary(Language::Pl), scene.summary(Language::En));
-            assert!(!scene.moods.is_empty() && (0.0..24.0).contains(&scene.best_hour));
+            assert!(!scene.moods.is_empty());
         }
     }
 }

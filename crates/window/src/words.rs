@@ -14,7 +14,7 @@ macro_rules! words {
 
 words! {
     wallpapers settings running resting not_running pause resume start stop use_it in_use colours screen every_screen
-    drawing moods all own nature sky water city r#abstract minimal light follow follow_note fixed sunrise sunset
+    drawing all own nature sky water city r#abstract minimal light follow follow_note fixed sunrise sunset
     battery battery_still battery_still_note battery_slow battery_run rest covered covered_note system autostart
     language file missing open next quit
 }

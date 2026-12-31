@@ -429,8 +429,8 @@ impl Gallery {
         ui.add_space(8.0);
 
         title(ui, &t.colours);
-        for i in 0..scene.wallpaper.palettes.len() {
-            if palette(ui, self.colours == i, &scene.wallpaper.palettes[i]).clicked() {
+        for (i, colours) in scene.wallpaper.palettes.iter().enumerate() {
+            if palette(ui, self.colours == i, colours).clicked() {
                 self.colours = i;
             }
         }
