@@ -40,12 +40,10 @@ A laptop with two graphics cards uses the one that draws less power. The program
 
 The gallery and the icon are programs of their own. The wallpaper does not know them and costs the same with or without them. The window looks once a second whether something has changed, and draws itself again only then. When you close it, all its memory goes back to the system.
 
-The table shows the memory of the open window, the memory of the icon, and the processor time that the untouched window used in 30 seconds. The test machines of CI draw in software or on a virtual graphics card.
+What they used on the test machines of CI, which draw in software or on a virtual graphics card. The processor time is that of the untouched window in 30 seconds.
 
-| System | Window | Icon | Processor |
-| --- | --- | --- | --- |
-| macOS 26, Apple silicon | 98 MB | 68 MB | 0.01 s |
-| Windows Server 2025 | 71 MB | 13 MB | 0.03 s |
-| Ubuntu 26.04, X11 | 164 MB | 9 MB | under 1 s |
+- macOS 26, Apple silicon: window 98 MB, icon 68 MB, processor 0.01 s
+- Windows Server 2025: window 71 MB, icon 13 MB, processor 0.03 s
+- Ubuntu 26.04, X11: window 164 MB, icon 9 MB, processor under 1 s
 
 Measured on 31 December 2026 by `.tools/ci/window.sh` and `.tools/ci/window-windows.ps1` in [this run](https://github.com/dawidolko/Slowlight/actions/runs/52901937928). The memory is what the system lists for the process, with the libraries that it shares with others. On Linux the system counts whole seconds only.
