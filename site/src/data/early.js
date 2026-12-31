@@ -1,10 +1,44 @@
 /*
- * The one inline script of the site. It runs while the page is still being read,
- * chooses the still that is nearest to the hour of the visitor and puts the same
- * hour into the controls, so that the first paint already shows the right light.
- * The policy of the page allows exactly this text by its SHA-256.
+ * The two inline scripts of the site, which run while the page is still being
+ * read. "colours" sets the light or the dark theme before the first paint and
+ * drives the switch in the header: the system decides until the visitor does.
+ * "early" chooses the still that is nearest to the hour of the visitor and puts
+ * the same hour into the controls, so that the first paint already shows the
+ * right light. The policy of the page allows exactly these texts by SHA-256.
  */
 import { createHash } from 'node:crypto'
+
+function colours() {
+  const key = 'slowlight-theme'
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  let chosen = null
+  const show = () => {
+    const theme = ['light', 'dark'].includes(chosen) ? chosen : system.matches ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name=color-scheme]').content = theme
+    document.querySelectorAll('meta[name=theme-color]').forEach((meta) => (meta.content = theme === 'dark' ? '#151316' : '#ffffff'))
+    document.querySelector('[data-theme-switch]')?.setAttribute('aria-pressed', theme === 'dark')
+  }
+  const read = () => {
+    try {
+      chosen = localStorage.getItem(key) ?? chosen
+    } catch {}
+    show()
+  }
+  read()
+  system.addEventListener('change', show)
+  addEventListener('DOMContentLoaded', show)
+  addEventListener('pageshow', ({ persisted }) => persisted && read())
+  addEventListener('storage', (event) => event.key === key && read())
+  addEventListener('click', ({ target }) => {
+    if (!target.closest?.('[data-theme-switch]')) return
+    chosen = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    try {
+      localStorage.setItem(key, chosen)
+    } catch {}
+    show()
+  })
+}
 
 function early() {
   const wish = new URLSearchParams(location.search)
@@ -45,5 +79,6 @@ function early() {
   })
 }
 
+export const theme = `(${colours})()`
 export const script = `(${early})()`
-export const allowed = `'sha256-${createHash('sha256').update(script).digest('base64')}'`
+export const allowed = [theme, script].map((text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`).join(' ')

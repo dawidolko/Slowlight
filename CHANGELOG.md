@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 (2026-12-31)
+
+A light and a dark theme to choose from on the website. The programs work as before.
+
+- A switch in the header, on every page and in both languages. The first visit follows the system; your choice stays on this device.
+- The page opens in the chosen theme at once, without showing the other one first.
+- The header fits one row on screens from 320 px.
+- The small text on the Buy Coffee button of the round support button has enough contrast.
+
 ## 0.6.0 (2026-12-31)
 
 A window, so nobody needs a terminal.

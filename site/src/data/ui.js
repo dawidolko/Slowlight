@@ -24,6 +24,7 @@ export const ui = {
     skip: 'Skip to content',
     nav: 'Main',
     menuButton: 'Menu',
+    darkTheme: 'Dark theme',
     menu: { wallpapers: 'Wallpapers', install: 'Install', 'how-it-stays-light': 'How it stays light', 'write-your-own': 'Write your own', faq: 'FAQ' },
     other: { code: 'pl', label: 'Polski' },
     show: {
@@ -247,6 +248,7 @@ export const ui = {
     skip: 'Przejdź do treści',
     nav: 'Główna',
     menuButton: 'Menu',
+    darkTheme: 'Ciemny motyw',
     menu: { wallpapers: 'Tapety', install: 'Instalacja', 'how-it-stays-light': 'Dlaczego jest lekki', 'write-your-own': 'Napisz własną', faq: 'Pytania' },
     other: { code: 'en', label: 'English' },
     show: {

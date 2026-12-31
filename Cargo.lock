@@ -3102,7 +3102,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -3131,7 +3131,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight-scenes"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "naga 31.0.1",
  "serde",
@@ -3141,7 +3141,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight-settings"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "serde",
  "slowlight-scenes",
@@ -3152,7 +3152,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight-window"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "chrono",
  "eframe",

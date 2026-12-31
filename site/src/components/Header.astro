@@ -1,5 +1,5 @@
 ---
-/* The header of every page: name, places, support with a heart, and the other language. On a phone the places and the support are in the menu. */
+/* The header of every page: name, places, support with a heart, the theme, and the other language. On a phone the places and the support are in the menu, on the narrowest ones the language too. */
 import { repository, root, ui } from '../data/ui.js'
 import Icon from './Icon.astro'
 import Support from './Support.astro'
@@ -19,15 +19,19 @@ const t = ui[lang]
       <a href={`${root(lang)}${slug}/`} aria-current={path === `${slug}/` ? 'page' : undefined}>{label}</a>
     ))}
     <a href={repository}>GitHub</a>
+    <a class="menu-language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code} data-language>{t.other.label}</a>
     <div class="menu-support" role="group" aria-labelledby="menu-support">
       <p id="menu-support"><Icon name="heart" size={16} /> {t.support.label}</p>
       <Support lang={lang} />
     </div>
   </nav>
-  <button type="button" class="support-button" popovertarget="support"><Icon name="heart" size={16} /> {t.support.label}</button>
-  <div id="support" class="support-panel" popover role="group" aria-label={t.support.label}>
-    <p>{t.support.text}</p>
-    <Support lang={lang} notes />
+  <div class="tools">
+    <button type="button" class="support-button" popovertarget="support"><Icon name="heart" size={16} /> {t.support.label}</button>
+    <div id="support" class="support-panel" popover role="group" aria-label={t.support.label}>
+      <p>{t.support.text}</p>
+      <Support lang={lang} notes />
+    </div>
+    <button type="button" class="theme-button" data-theme-switch aria-label={t.darkTheme} aria-pressed="false"><Icon name="moon" /><Icon name="sun" /></button>
+    <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
   </div>
-  <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
 </header>
