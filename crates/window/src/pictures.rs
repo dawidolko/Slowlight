@@ -51,7 +51,11 @@ impl Desk for Pretend {
         Ok(())
     }
     fn screens(&self) -> Result<Vec<String>, String> {
-        Ok(["Built-in display", "DELL U2723QE"].into_iter().take(2 - usize::from(self.one_screen)).map(Into::into).collect())
+        Ok(["Built-in display", "DELL U2723QE"]
+            .into_iter()
+            .take(2 - usize::from(self.one_screen))
+            .map(Into::into)
+            .collect())
     }
     fn picture(&self, wallpaper: &str, _palette: &str, _hour: f64) -> Result<ColorImage, String> {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../docs/readme/{wallpaper}.webp"));
@@ -78,7 +82,8 @@ fn open(desk: &Arc<Pretend>, size: Vec2, theme: Theme, draws: bool) -> Window {
         builder = builder.wgpu();
     }
     let context = eframe::egui::Context::default();
-    let mut window = builder.build_ui_state(|ui, gallery: &mut Gallery| gallery.draw(ui), Gallery::new(&context, desk.clone()));
+    let mut window =
+        builder.build_ui_state(|ui, gallery: &mut Gallery| gallery.draw(ui), Gallery::new(&context, desk.clone()));
     settle(&mut window);
     window
 }
@@ -178,7 +183,11 @@ fn pictures_of_the_window() {
         let _turn = empty_folder(name);
         let word = if language == Language::Pl { "\"pl\"" } else { "\"en\"" };
         config::save(&[("wallpaper", format!("\"{wallpaper}\"")), ("language", word.into())]).unwrap();
-        let desk = Arc::new(Pretend { running: AtomicBool::new(true), one_screen: name == "gallery-dark", ..Default::default() });
+        let desk = Arc::new(Pretend {
+            running: AtomicBool::new(true),
+            one_screen: name == "gallery-dark",
+            ..Default::default()
+        });
         let mut window = open(&desk, size, theme, true);
         window.state_mut().page = page;
         settle(&mut window);

@@ -14,6 +14,7 @@ use slowlight_settings::{
 };
 use std::{
     process::{Child, Command, Stdio},
+    sync::Arc,
     time::Duration,
 };
 use tray_icon::{
@@ -64,14 +65,13 @@ impl Tray {
         let lines = [PredefinedMenuItem::separator(), PredefinedMenuItem::separator()];
         menu.append_items(&[&items.open, &lines[0], &items.next, &items.pause, &lines[1], &items.quit])
             .map_err(|e| e.to_string())?;
-        let icon = TrayIconBuilder::new()
-            .with_id("slowlight")
-            .with_menu(Box::new(menu))
-            .with_tooltip("Slowlight")
-            .with_icon(icon()?)
-            .with_icon_as_template(true)
-            .build()
-            .map_err(|e| e.to_string())?;
+        let builder =
+            TrayIconBuilder::new().with_id("slowlight").with_menu(Box::new(menu)).with_tooltip("Slowlight");
+        #[cfg(target_os = "macos")]
+        let builder = builder.with_icon_templated(icon()?);
+        #[cfg(not(target_os = "macos"))]
+        let builder = builder.with_icon(icon()?);
+        let icon = builder.build().map_err(|e| e.to_string())?;
         Ok(Self { computer, items, language: config.language, window: None, _icon: icon })
     }
 
@@ -150,7 +150,7 @@ fn answer(tray: &mut Tray, event: &MenuEvent) -> bool {
 pub fn run(computer: Computer) -> Result<(), String> {
     use std::sync::mpsc::{RecvTimeoutError, channel};
     let (sender, events) = channel();
-    MenuEvent::set_event_handler(Some(move |event| _ = sender.send(event)));
+    MenuEvent::set_event_handler(Some(Arc::new(move |event| _ = sender.send(event))));
     let mut tray = Tray::new(computer)?;
     loop {
         match events.recv_timeout(LOOK_AROUND) {
@@ -217,7 +217,7 @@ pub fn run(computer: Computer) -> Result<(), String> {
     }
     let events = builder.build().map_err(|e| e.to_string())?;
     let proxy = events.create_proxy();
-    MenuEvent::set_event_handler(Some(move |event| _ = proxy.send_event(event)));
+    MenuEvent::set_event_handler(Some(Arc::new(move |event| _ = proxy.send_event(event))));
     let mut state = Loop { computer: Some(computer), tray: None, problem: None };
     events.run_app(&mut state).map_err(|e| e.to_string())?;
     state.problem.map_or(Ok(()), Err)

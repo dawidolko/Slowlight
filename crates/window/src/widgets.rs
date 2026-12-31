@@ -47,7 +47,8 @@ pub fn tab(ui: &mut Ui, open: bool, text: &str) -> Response {
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(16.0, 16.0), Sense::click());
     ui.painter().galley(rect.min + vec2(8.0, 8.0), galley, c.ink);
     if open || response.hovered() {
-        let line = Rect::from_min_max(pos2(rect.left() + 8.0, rect.bottom() - 5.0), rect.right_bottom() - vec2(8.0, 2.0));
+        let line =
+            Rect::from_min_max(pos2(rect.left() + 8.0, rect.bottom() - 5.0), rect.right_bottom() - vec2(8.0, 2.0));
         ui.painter().rect_filled(line, 0, if open { c.violet } else { c.line });
     }
     response.widget_info(|| WidgetInfo::selected(Role::Tab, true, open, text));
@@ -85,7 +86,8 @@ pub fn palette(ui: &mut Ui, chosen: bool, palette: &Palette) -> Response {
         let [_, r, g, b] = colour.0.to_be_bytes();
         painter.rect_filled(Rect::from_min_size(at, part), 0, Color32::from_rgb(r, g, b));
     }
-    let strip = Rect::from_min_size(pos2(rect.left() + 9.0, rect.center().y - part.y / 2.0), vec2(part.x * 6.0, part.y));
+    let strip =
+        Rect::from_min_size(pos2(rect.left() + 9.0, rect.center().y - part.y / 2.0), vec2(part.x * 6.0, part.y));
     painter.rect_stroke(strip, 0, Stroke::new(1.0, c.line), StrokeKind::Outside);
     let font = if chosen { strong(14.5) } else { FontId::proportional(14.5) };
     painter.text(pos2(strip.right() + 12.0, rect.center().y), Align2::LEFT_CENTER, &palette.title, font, c.ink);

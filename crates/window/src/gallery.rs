@@ -13,9 +13,9 @@ use crate::{
 };
 use chrono::Timelike;
 use eframe::egui::{
-    self, Align2, CentralPanel, Color32, ColorImage, ComboBox, Context, FontId, Frame, Image, Layout, Margin, Panel, Rect,
-    RichText, Role, ScrollArea, Sense, Slider, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, ViewportCommand,
-    WidgetInfo, pos2, vec2,
+    self, Align2, CentralPanel, Color32, ColorImage, ComboBox, Context, FontId, Frame, Image, Layout, Margin, Panel,
+    Rect, RichText, Role, ScrollArea, Sense, Slider, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui,
+    ViewportCommand, WidgetInfo, pos2, vec2,
 };
 use slowlight_settings::{
     config::{self, Config, Language, OnBattery},
@@ -242,9 +242,15 @@ impl Gallery {
         let (id, colours) = (wallpaper.id.clone(), wallpaper.palettes[self.colours].id.clone());
         let result = match &self.screen {
             Some(screen) => config::save_screen(screen, Some((&id, &colours))),
-            None => self.config.screens.iter().try_for_each(|own| config::save_screen(&own.name, None)).and_then(|()| {
-                config::save(&[("wallpaper", quoted(&id)), ("palette", quoted(&colours)), ("playlist", "[]".into())])
-            }),
+            None => {
+                self.config.screens.iter().try_for_each(|own| config::save_screen(&own.name, None)).and_then(|()| {
+                    config::save(&[
+                        ("wallpaper", quoted(&id)),
+                        ("palette", quoted(&colours)),
+                        ("playlist", "[]".into()),
+                    ])
+                })
+            }
         };
         self.after(result);
         if !self.running && self.problem.is_none() {
@@ -367,7 +373,7 @@ impl Gallery {
             return;
         }
         let picture = Rect::from_min_size(rect.min, vec2(width, width * 0.5625));
-        let texture = scene.texture(ui.ctx()).map(|texture| (texture.id(), texture.size_vec2()));
+        let texture = scene.texture(ui.ctx()).map(|texture| (texture.id(), texture.resolution_vec2()));
         match texture {
             Some(texture) => Image::from_texture(texture).corner_radius(ROUND).paint_at(ui, picture),
             None => _ = ui.painter().rect_filled(picture, ROUND, c.wash),
@@ -397,12 +403,12 @@ impl Gallery {
         let context = ui.ctx().clone();
         let scene = &mut self.scenes[self.chosen];
         let id = scene.wallpaper.id.clone();
-        let small = scene.texture(&context).map(|texture| (texture.id(), texture.size_vec2()));
+        let small = scene.texture(&context).map(|texture| (texture.id(), texture.resolution_vec2()));
         let size = vec2(ui.available_width(), ui.available_width() * 0.5625);
         let (rect, response) = ui.allocate_exact_size(size, Sense::hover());
         let wanted = scene.wallpaper.palettes[self.colours].id.clone();
         let fresh = self.drawn.as_ref().filter(|((drawn, colours, _), _)| *drawn == id && *colours == wanted);
-        let shown = fresh.map(|(_, texture)| (texture.id(), texture.size_vec2()));
+        let shown = fresh.map(|(_, texture)| (texture.id(), texture.resolution_vec2()));
         match shown.or(small) {
             Some(texture) => Image::from_texture(texture).corner_radius(ROUND).paint_at(ui, rect),
             None => _ = ui.painter().rect_filled(rect, ROUND, c.page),
@@ -547,10 +553,11 @@ impl Gallery {
 fn hour_slider(ui: &mut Ui, text: &str, hour: &mut f64, from: f64, to: f64) -> Option<String> {
     ui.label(text);
     ui.spacing_mut().slider_width = (ui.available_width() - 90.0).clamp(120.0, 300.0);
-    let slider = Slider::new(hour, from..=to).step_by(0.25).custom_formatter(|hour, _| clock(hour)).custom_parser(|text| {
-        let (hours, minutes) = text.split_once(':').unwrap_or((text, "0"));
-        Some(hours.trim().parse::<f64>().ok()? + minutes.trim().parse::<f64>().ok()? / 60.0)
-    });
+    let slider =
+        Slider::new(hour, from..=to).step_by(0.25).custom_formatter(|hour, _| clock(hour)).custom_parser(|text| {
+            let (hours, minutes) = text.split_once(':').unwrap_or((text, "0"));
+            Some(hours.trim().parse::<f64>().ok()? + minutes.trim().parse::<f64>().ok()? / 60.0)
+        });
     let response = ui.name_inputs(text, |ui| ui.add(slider));
     (response.drag_stopped() || (response.changed() && !response.dragged())).then(|| clock(*hour))
 }
