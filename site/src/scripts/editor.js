@@ -55,6 +55,10 @@ if (navigator.gpu && (await navigator.gpu.requestAdapter())) {
     moving = !moving
     follow()
   })
+  document.addEventListener('live:calm', () => {
+    moving = false
+    follow()
+  })
   hour.addEventListener('input', () => player?.set({ hour: Number(hour.value) }))
   code.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) run()

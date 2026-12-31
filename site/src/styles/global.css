@@ -221,31 +221,258 @@ fieldset {
   fill: var(--violet);
 }
 
-.language {
-  margin-left: auto;
+/* Support: the button in the header, its panel, and the two ways to do it */
+
+.heart {
+  flex: none;
+  fill: light-dark(#d6336c, #ff8fb3);
 }
 
-.bottom {
-  display: grid;
-  gap: 1rem 4rem;
-  margin-top: 4rem;
-  padding: 2rem var(--edge) 2.5rem;
+.icon.github {
+  fill: currentcolor;
+}
+
+:is(.cup, .download) {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.support-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  margin-left: auto;
+  padding: 0 0.9rem;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.support-button:hover {
+  border-color: var(--ink);
   background: var(--wash);
 }
 
-.bottom p {
-  margin: 0 0 0.35rem;
+.support-panel {
+  position: absolute;
+  inset: 3.6rem var(--edge) auto auto;
+  width: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--ink);
 }
 
-.bottom nav {
+.ways {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.5rem;
-  align-content: start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways a,
+.top .ways a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ways a:hover,
+.top .ways a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.ways svg {
+  flex: none;
+}
+
+.ways strong {
+  font-weight: 600;
+}
+
+.ways small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.support-panel .ways {
+  display: grid;
+}
+
+.support-panel .ways a {
+  display: flex;
+  padding-block: 0.6rem;
+}
+
+.menu-support {
+  display: none;
+}
+
+.menu-support p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+}
+
+/* The footer. The two round buttons float over its lower left corner, so the last row leaves them room. */
+
+.bottom {
+  margin-top: 4rem;
+  padding: 2.75rem var(--edge) 2rem;
+  background: var(--wash);
+}
+
+.bottom-grid {
+  display: grid;
+  gap: 2.25rem 4rem;
+}
+
+.bottom p {
+  margin: 0 0 0.9rem;
+  max-width: 34rem;
+}
+
+.bottom .bottom-name {
+  margin-bottom: 0.4rem;
+  font: 700 1.5rem/1.1 var(--head);
+  letter-spacing: -0.02em;
+}
+
+.bottom h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.bottom-about h2 {
+  margin-top: 1.5rem;
+}
+
+.bottom nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .bottom nav a {
-  padding-block: 0.15rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  color: var(--ink);
+}
+
+.bottom nav a:hover {
+  color: var(--violet);
+}
+
+.bottom-last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+  min-height: 7rem;
+  margin-top: 2rem;
+  padding: 1rem 0 0 calc(5.25rem - min(var(--edge), 5.25rem));
+  border-top: 1px solid var(--line);
+}
+
+.bottom-last p {
+  margin: 0;
+}
+
+.bottom .bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  max-width: none;
+}
+
+.bottom-last a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.bottom-actions button {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: var(--page);
+  cursor: pointer;
+}
+
+.bottom-actions button:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+[data-pwa] .bottom-actions button {
+  display: inline-flex;
+}
+
+.pwa-toast {
+  position: fixed;
+  z-index: 20;
+  inset: auto 1rem 1rem 5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  background: var(--page);
+}
+
+.pwa-toast p {
+  flex: 1;
+  margin: 0;
+}
+
+.pwa-toast button {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-toast .pwa-toast-action {
+  padding: 0 1rem;
+  border-color: var(--violet);
+  background: var(--violet);
+  color: var(--on-violet);
 }
 
 /* Pictures that can move */
@@ -1432,8 +1659,29 @@ td {
     background: #0008;
   }
 
-  .language {
-    margin-left: 0;
+  .support-button {
+    display: none;
+  }
+
+  .menu-support {
+    display: block;
+    margin: 0.5rem 0 0.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .bottom-last {
+    align-content: start;
+    min-height: 9rem;
+    padding-left: calc(5rem - var(--edge));
+  }
+
+  .bottom .bottom-last p {
+    flex: none;
+  }
+
+  body:has(.show-scene) :is(.a11yp, .supb) {
+    translate: 0 -4.6rem;
   }
 
   .sides {
@@ -1470,7 +1718,7 @@ td {
   }
 
   body:has(.show-scene) .bottom {
-    padding-bottom: 7rem;
+    padding-bottom: 6.6rem;
   }
 }
 
@@ -1495,9 +1743,12 @@ td {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bottom {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
+  .bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottom-about {
+    grid-column: 1 / -1;
   }
 
   .help {
@@ -1506,6 +1757,14 @@ td {
 }
 
 @media (min-width: 60rem) {
+  .bottom-grid {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .bottom-about {
+    grid-column: auto;
+  }
+
   .filters {
     grid-template-columns: auto auto;
     justify-content: start;

@@ -4,7 +4,21 @@ import { shapes } from '../data/hours.js'
 
 const files = import.meta.glob('../generated/*.json', { query: '?url', import: 'default', eager: true })
 const loaded = new Map()
-export const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+/* No motion by itself when the system asks for it, or the accessibility panel does ("Stop animations"). */
+const system = matchMedia('(prefers-reduced-motion: reduce)')
+const panel = () => document.documentElement.classList.contains('a11yp-motion')
+export const calm = {
+  get matches() {
+    return system.matches || panel()
+  },
+}
+let still = panel()
+new MutationObserver(() => {
+  if (panel() === still) return
+  still = !still
+  if (still) document.dispatchEvent(new Event('live:calm'))
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
 /* The second of the animation that every still of the site shows. */
 const STILL = 900

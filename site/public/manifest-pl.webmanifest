@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Slowlight",
+  "short_name": "Slowlight",
+  "description": "Lekkie animowane tapety zgodne z porą dnia: zobacz je w ruchu, wybierz kolory i weź je na swój pulpit.",
+  "start_url": "/pl/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#151316",
+  "theme_color": "#151316",
+  "lang": "pl-PL",
+  "dir": "ltr",
+  "categories": [
+    "personalization",
+    "graphics"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

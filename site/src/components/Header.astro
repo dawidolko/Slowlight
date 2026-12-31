@@ -1,0 +1,33 @@
+---
+/* The header of every page: name, places, support with a heart, and the other language. On a phone the places and the support are in the menu. */
+import { repository, root, ui } from '../data/ui.js'
+import Icon from './Icon.astro'
+import Support from './Support.astro'
+
+const { lang, path } = Astro.props
+const t = ui[lang]
+---
+
+<header class="top">
+  <a class="brand" href={root(lang)}>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="8" /><path d="M2 21c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0zM2 27c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0z" /></svg>
+    Slowlight
+  </a>
+  <button type="button" class="menu-button" popovertarget="menu">{t.menuButton}</button>
+  <nav id="menu" popover aria-label={t.nav}>
+    {Object.entries(t.menu).map(([slug, label]) => (
+      <a href={`${root(lang)}${slug}/`} aria-current={path === `${slug}/` ? 'page' : undefined}>{label}</a>
+    ))}
+    <a href={repository}>GitHub</a>
+    <div class="menu-support" role="group" aria-labelledby="menu-support">
+      <p id="menu-support"><Icon name="heart" size={16} /> {t.support.label}</p>
+      <Support lang={lang} />
+    </div>
+  </nav>
+  <button type="button" class="support-button" popovertarget="support"><Icon name="heart" size={16} /> {t.support.label}</button>
+  <div id="support" class="support-panel" popover role="group" aria-label={t.support.label}>
+    <p>{t.support.text}</p>
+    <Support lang={lang} notes />
+  </div>
+  <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
+</header>

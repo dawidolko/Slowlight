@@ -1,0 +1,24 @@
+---
+/* The two ways to support the work, side by side: GitHub Sponsors and Buy Coffee. */
+import { ui } from '../data/ui.js'
+import Icon from './Icon.astro'
+
+const { lang, notes = false } = Astro.props
+const t = ui[lang].support
+const ways = [
+  ['github', 'https://github.com/sponsors/dawidolko', 'GitHub Sponsors', t.sponsorsNote],
+  ['cup', 'https://buycoffee.to/dawidolko', 'Buy Coffee', t.coffeeNote],
+]
+---
+
+<ul class="ways">
+  {ways.map(([icon, href, name, note]) => (
+    <li>
+      <a href={href} target="_blank" rel="noopener">
+        <Icon name={icon} />
+        <span><strong>{name}</strong>{notes && <small>{note}</small>}</span>
+        <span class="hidden">{t.newTab}</span>
+      </a>
+    </li>
+  ))}
+</ul>

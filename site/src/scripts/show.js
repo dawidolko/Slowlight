@@ -197,6 +197,11 @@ if (!home)
     if (side) stage.querySelector(`[data-side=${side}]`).click()
   })
 
+document.addEventListener('live:calm', () => {
+  day.stop()
+  state.paused = true
+  follow()
+})
 document.addEventListener('live:free', follow)
 new IntersectionObserver(
   ([entry]) => {

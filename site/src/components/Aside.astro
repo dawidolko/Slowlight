@@ -8,7 +8,7 @@ import Card from './Card.astro'
 const { lang, guide } = Astro.props
 const t = ui[lang].aside
 const files = { macos: 'macos-universal.tar.gz', windows: 'windows-x64.zip', linux: 'linux-x64.tar.gz' }
-const shown = { faq: 'rain', install: 'pines', settings: 'contours', 'how-it-stays-light': 'dunes', 'write-your-own': 'ink' }[guide]
+const shown = { faq: 'rain', install: 'pines', settings: 'contours', 'how-it-stays-light': 'dunes', 'write-your-own': 'ink', accessibility: 'pond' }[guide]
 const scene = scenes.find(({ id }) => id === shown)
 ---
 

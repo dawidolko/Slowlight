@@ -1,12 +1,18 @@
 ---
-/* Head, header and footer of every page. The policy allows no inline script or style. */
+/*
+ * Head, header and footer of every page. The policy allows no inline script or
+ * style. The accessibility panel, the support button and the installable app are
+ * the shared parts of the family; their files are copies and stay in public/.
+ */
 import head from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url'
 import text from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url'
 import '../styles/fonts.css'
 import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
 import { allowed } from '../data/early.js'
 import { site } from '../data/site.js'
-import { ui, repository, root } from '../data/ui.js'
+import { root, ui } from '../data/ui.js'
 
 const { lang, path = '', image = '/og/slowlight-animated-wallpapers.jpg', data = [], hidden = false, bare = false } = Astro.props
 /* The hard spaces of the Polish texts are for the page, not for search engines. */
@@ -50,42 +56,25 @@ const policy =
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151316" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href={lang === 'pl' ? '/manifest-pl.webmanifest' : '/manifest.webmanifest'} />
+    {!bare && (
+      <Fragment>
+        <script is:inline src="/a11y/a11y-panel.js" data-accent="#a800d1" defer></script>
+        <script is:inline src="/support/support-button.js" defer></script>
+        <script is:inline src="/pwa.js" defer></script>
+      </Fragment>
+    )}
     {data.map((entry) => <script type="application/ld+json" is:inline set:html={JSON.stringify(entry)} />)}
   </head>
   <body class:list={[bare && 'bare']}>
     {bare ? <slot /> : (
       <Fragment>
         <a class="skip" href="#content">{t.skip}</a>
-        <header class="top">
-          <a class="brand" href={root(lang)}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="8" /><path d="M2 21c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0zM2 27c5-3 9-3 14 0s9 3 14 0v3c-5 3-9 3-14 0s-9-3-14 0z" /></svg>
-            Slowlight
-          </a>
-          <button type="button" class="menu-button" popovertarget="menu">{t.menuButton}</button>
-          <nav id="menu" popover aria-label={t.nav}>
-            {Object.entries(t.menu).map(([slug, label]) => (
-              <a href={`${root(lang)}${slug}/`} aria-current={path === `${slug}/` ? 'page' : undefined}>{label}</a>
-            ))}
-            <a href={repository}>GitHub</a>
-          </nav>
-          <a class="language" href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code}>{t.other.label}</a>
-        </header>
-        <main id="content"><slot /></main>
+        <Header lang={lang} path={path} />
+        <main id="content" tabindex="-1"><slot /></main>
         <span id="ready"></span>
-        <footer class="bottom">
-          <div>
-            <p>{t.footer.text}</p>
-            <p>{t.footer.support} <a href="https://github.com/sponsors/dawidolko">GitHub Sponsors</a>, <a href="https://buycoffee.to/dawidolko">buycoffee.to</a></p>
-          </div>
-          <nav aria-label={t.footer.more}>
-            <a href={`${root(lang)}settings/`}>{t.footer.settings}</a>
-            <a href={`${root(lang)}compare/`}>{t.footer.compare}</a>
-            <a href={repository}>GitHub</a>
-            <a href={`${repository}/blob/main/CHANGELOG.md`}>{t.footer.changes}</a>
-            <a href={`${repository}/blob/main/LICENSE`}>{t.footer.licence}</a>
-            <a href="https://dawidolko.pl">{t.footer.author}</a>
-          </nav>
-        </footer>
+        <Footer lang={lang} path={path} />
         <script>
           import '../scripts/language.js'
         </script>

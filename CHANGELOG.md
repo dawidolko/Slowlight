@@ -2,13 +2,17 @@
 
 ## 0.3.0 (2026-12-31)
 
-Five more wallpapers.
+Five more wallpapers, and a website that can be installed.
 
 - Fluted: the sun of this hour behind a pane of ribbed glass.
 - Orrery: eight planets on their rings, where one second is one day.
 - Kelp: a forest under water, with shafts of sun by day and glowing plankton at night.
 - Cloudsea: banks of cloud rolling past two snowy peaks.
 - Hearth: a village in the snow whose windows go out one after another.
+- The website can be installed as an app and opens without a network after the first visit.
+- An accessibility panel for the size of the text, contrast and motion, and a page that says what works and what does not yet.
+- Support in the header, the footer and beside the panel: GitHub Sponsors or Buy Coffee.
+- A larger footer with all pages and the links of the project.
 
 ## 0.2.0 (2026-12-31)
 

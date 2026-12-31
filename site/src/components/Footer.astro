@@ -1,0 +1,46 @@
+---
+/* The footer of every page in the shape of the family: what it is and how to support it, the pages, the project, and a last row with the author, the language and the install button. */
+import { repository, root, ui } from '../data/ui.js'
+import Icon from './Icon.astro'
+import Support from './Support.astro'
+
+const { lang, path } = Astro.props
+const t = ui[lang]
+const pages = { ...t.menu, settings: t.footer.settings, compare: t.footer.compare }
+const project = [
+  [repository, t.footer.code],
+  [`${repository}/releases`, t.footer.releases],
+  [`${repository}/blob/main/CHANGELOG.md`, t.footer.changes],
+  [`${repository}/issues`, t.footer.issues],
+  [`${root(lang)}accessibility/`, t.footer.accessibility],
+]
+---
+
+<footer class="bottom" data-nosnippet>
+  <div class="bottom-grid">
+    <div class="bottom-about">
+      <p class="bottom-name">Slowlight</p>
+      <p>{t.footer.text}</p>
+      <h2><Icon name="heart" size={16} /> {t.support.title}</h2>
+      <p>{t.support.text}</p>
+      <Support lang={lang} />
+    </div>
+    <nav aria-labelledby="footer-pages">
+      <h2 id="footer-pages">{t.footer.pages}</h2>
+      <ul>{Object.entries(pages).map(([slug, label]) => <li><a href={`${root(lang)}${slug}/`} aria-current={path === `${slug}/` ? 'page' : undefined}>{label}</a></li>)}</ul>
+    </nav>
+    <nav aria-labelledby="footer-project">
+      <h2 id="footer-project">{t.footer.project}</h2>
+      <ul>{project.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="bottom-last">
+    <p><a href="https://dawidolko.pl">Dawid Olko</a></p>
+    <p><a href={`${repository}/blob/main/LICENSE`}>{t.footer.licence}</a></p>
+    <p class="bottom-actions">
+      <a href={root(t.other.code) + path} hreflang={t.other.code} lang={t.other.code} data-language>{t.other.label}</a>
+      <button type="button" data-pwa-install><Icon name="download" size={16} /> {t.footer.install}</button>
+      <a href="#content">{t.footer.top}</a>
+    </p>
+  </div>
+</footer>

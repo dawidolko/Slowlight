@@ -5,7 +5,7 @@ export const languages = ['en', 'pl']
 export const root = (lang) => (lang === 'pl' ? '/pl/' : '/')
 export const repository = 'https://github.com/dawidolko/Slowlight'
 
-export const guides = ['install', 'settings', 'how-it-stays-light', 'write-your-own', 'compare', 'faq']
+export const guides = ['install', 'settings', 'how-it-stays-light', 'write-your-own', 'compare', 'faq', 'accessibility']
 
 export const ui = {
   en: {
@@ -193,15 +193,28 @@ export const ui = {
       gpu: 'Graphics card per frame',
       cpu: 'Processor per frame',
     },
+    support: {
+      label: 'Support',
+      title: 'Support the work',
+      text: 'Slowlight is free, without ads and statistics. If you use it, a tip once or every month keeps it going.',
+      sponsorsNote: 'monthly or one-time, in any currency',
+      coffeeNote: 'a one-time tip in PLN, BLIK or card',
+      newTab: '(opens in a new tab)',
+    },
     footer: {
-      text: 'Slowlight is made by Dawid Olko and free under the MIT licence.',
-      support: 'If you use it, you can support the work:',
-      author: 'dawidolko.pl',
-      licence: 'MIT licence',
+      text: 'Light animated wallpapers that follow the hour of your day, for Windows, macOS and Linux.',
+      pages: 'Pages',
+      project: 'Project',
+      code: 'Source code',
+      releases: 'Releases',
       changes: 'Changes',
-      more: 'More',
+      issues: 'Report a problem',
+      accessibility: 'Accessibility',
+      licence: 'MIT licence',
       compare: 'Comparison',
       settings: 'Settings and commands',
+      install: 'Keep this website as an app',
+      top: 'Back to top',
     },
     crumbs: 'You are here',
     edited: 'Edit this page on GitHub',
@@ -392,15 +405,28 @@ export const ui = {
       gpu: 'Karta graficzna na klatkę',
       cpu: 'Procesor na klatkę',
     },
+    support: {
+      label: 'Wesprzyj',
+      title: 'Wesprzyj pracę',
+      text: 'Slowlight jest darmowy, bez reklam i statystyk. Jeśli z niego korzystasz, napiwek raz albo co miesiąc pomaga go rozwijać.',
+      sponsorsNote: 'co miesiąc lub jednorazowo, w dowolnej walucie',
+      coffeeNote: 'jednorazowo w złotówkach, BLIK lub kartą',
+      newTab: '(otwiera się w nowej karcie)',
+    },
     footer: {
-      text: 'Slowlight robi Dawid Olko. Program jest darmowy, na licencji MIT.',
-      support: 'Jeśli z niego korzystasz, możesz wesprzeć pracę:',
-      author: 'dawidolko.pl',
-      licence: 'Licencja MIT',
+      text: 'Lekkie animowane tapety zgodne z porą Twojego dnia, na Windows, macOS i Linux.',
+      pages: 'Strony',
+      project: 'Projekt',
+      code: 'Kod źródłowy',
+      releases: 'Wydania',
       changes: 'Zmiany',
-      more: 'Więcej',
+      issues: 'Zgłoś problem',
+      accessibility: 'Dostępność',
+      licence: 'Licencja MIT',
       compare: 'Porównanie',
       settings: 'Ustawienia i polecenia',
+      install: 'Zachowaj tę stronę jako aplikację',
+      top: 'Na górę strony',
     },
     crumbs: 'Jesteś tutaj',
     edited: 'Popraw tę stronę na GitHubie',

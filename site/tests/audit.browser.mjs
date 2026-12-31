@@ -117,6 +117,19 @@ if (!only) {
       await picture(page, 'menu-390')
       await page.keyboard.press('Escape')
     }
+    if (width === 1440) {
+      await page.click('.support-button')
+      expect(await page.isVisible('#support .ways'), 'the support does not open')
+      await audit(page, 'support')
+      await picture(page, 'support-1440')
+      await page.keyboard.press('Escape')
+    }
+    await page.click('.a11yp__toggle')
+    await audit(page, `panel ${width}`)
+    await picture(page, `panel-${width}`)
+    await page.keyboard.press('Escape')
+    await page.evaluate(() => dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt() {}, userChoice: Promise.resolve() })))
+    expect(await page.isVisible('[data-pwa-install]'), 'the footer has no install button')
     await page.click('.strip label:has([value=tideline])')
     await page.waitForFunction(() => document.querySelectorAll('[name=palette]')[1]?.value === 'baltic')
     await page.click('.colours label:has([value=baltic])')
@@ -151,11 +164,11 @@ if (!only) {
 
 if (folder) {
   mkdirSync(folder, { recursive: true })
-  const pictures = only ? paths : ['/', '/pl/', '/wallpapers/', '/wallpapers/rain/', '/install/', '/how-it-stays-light/', '/write-your-own/', '/faq/', '/compare/', '/settings/']
+  const pictures = only ? paths : ['/', '/pl/', '/wallpapers/', '/wallpapers/rain/', '/install/', '/how-it-stays-light/', '/write-your-own/', '/faq/', '/compare/', '/settings/', '/accessibility/']
   for (const path of pictures)
-    for (const width of [1440, 1920, 768, 390]) {
-      const { context, page } = await open({ viewport: { width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 } }, path)
-      const name = join(folder, `${path.replaceAll('/', ' ').trim().replaceAll(' ', '-') || 'home'}-${width}`)
+    for (const [width, colorScheme] of [[1440, 'light'], [1440, 'dark'], [1920, 'light'], [768, 'light'], [390, 'light'], [390, 'dark']]) {
+      const { context, page } = await open({ colorScheme, viewport: { width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 } }, path)
+      const name = join(folder, `${path.replaceAll('/', ' ').trim().replaceAll(' ', '-') || 'home'}-${width}${colorScheme === 'dark' ? '-dark' : ''}`)
       await page.waitForSelector('[data-stage] canvas.shown', { state: 'attached', timeout: 8000 }).catch(() => {})
       await page.waitForTimeout(700)
       await page.screenshot({ path: `${name}.png` })

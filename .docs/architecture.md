@@ -32,3 +32,9 @@ WGSL goes to Metal, Direct3D 12, Vulkan and WebGPU as it is. For browsers with W
 ## Files instead of sockets
 
 One running copy holds a file lock. `slowlight stop` writes a file that the running copy sees within a second, and settings are read again when the modification time of `config.toml` changes. No port is open.
+
+## The website as an app
+
+The accessibility panel (`site/public/a11y/`) and the support button (`site/public/support/`) are copies of the masters in dawidolko/dawidolko; change them there. `site/public/pwa.js` registers `sw.js` and shows the install button of the footer only when the browser offers it. The service worker asks the network first for pages and keeps hashed files; `site/scripts/stamp.mjs` writes the commit into it after each build, so a deploy never serves an old page. The large stills are downloads and are never kept.
+
+"Stop animations" in the panel sets a class on `<html>`; `live.js` treats it like the reduced motion of the system.

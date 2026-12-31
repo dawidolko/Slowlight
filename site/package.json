@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/stamp.mjs dist",
     "preview": "astro preview",
     "stills": "node scripts/stills.mjs",
     "test": "node --test tests/"

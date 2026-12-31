@@ -37,6 +37,11 @@ new IntersectionObserver(
   { threshold: 0.4 },
 ).observe(desk)
 
+document.addEventListener('live:calm', () => {
+  asked = false
+  follow()
+})
+
 let before = 0
 setInterval(() => {
   const frames = live.player?.stats.frames

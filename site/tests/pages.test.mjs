@@ -108,3 +108,20 @@ test('every wallpaper can be found with the filters', () => {
     assert.ok(Object.values(colours).every((colour) => colour in ui.en.filter.colours), `${id}: unknown colour`)
   }
 })
+
+test('the site can be installed, with a manifest for each language', () => {
+  for (const { file, html } of open) {
+    const manifest = file.startsWith('pl/') ? '/manifest-pl.webmanifest' : '/manifest.webmanifest'
+    assert.ok(html.includes(`rel="manifest" href="${manifest}"`), `${file}: manifest`)
+    for (const part of ['/a11y/a11y-panel.js', '/support/support-button.js', '/pwa.js']) assert.ok(html.includes(`src="${part}"`), `${file}: ${part}`)
+    for (const place of ['https://github.com/sponsors/dawidolko', 'https://buycoffee.to/dawidolko', 'data-pwa-install']) assert.ok(html.includes(place), `${file}: ${place}`)
+  }
+  for (const name of ['manifest', 'manifest-pl']) {
+    const { icons, start_url } = JSON.parse(readFileSync(join(dist, `${name}.webmanifest`), 'utf8'))
+    for (const { src } of icons) assert.ok(existsSync(join(dist, src)), src)
+    assert.ok(existsSync(join(dist, start_url, 'index.html')))
+  }
+  const worker = readFileSync(join(dist, 'sw.js'), 'utf8')
+  assert.ok(!worker.includes('__PWA_VERSION__'), 'the version is not stamped')
+  for (const [, path] of worker.matchAll(/^ {2}'(\/[^']+)',$/gm)) assert.ok(existsSync(join(dist, path)), `sw.js: ${path}`)
+})

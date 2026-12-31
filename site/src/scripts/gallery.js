@@ -24,6 +24,7 @@ document.querySelectorAll('[data-scene-card]').forEach((card) => {
     live = null
   }
 
+  document.addEventListener('live:calm', end)
   card.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && begin())
   card.addEventListener('pointerleave', () => !card.matches(':focus-within') && end())
   card.addEventListener('focusin', () => card.matches(':has(:focus-visible)') && begin())

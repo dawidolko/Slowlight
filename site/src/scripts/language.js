@@ -22,5 +22,5 @@ if (globalThis.document) {
   }
   const home = homeFor(location.pathname, chosen())
   if (home) location.replace(home + location.search + location.hash)
-  document.querySelector('.language')?.addEventListener('click', ({ currentTarget }) => store(currentTarget.hreflang))
+  document.querySelectorAll('.language, [data-language]').forEach((link) => link.addEventListener('click', () => store(link.hreflang)))
 }
