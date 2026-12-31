@@ -1,6 +1,6 @@
 /* Marks the part of a guide that is being read in the list "On this page". */
 const links = [...document.querySelectorAll('.places a')]
-const headings = links.map((link) => document.getElementById(link.hash.slice(1)))
+const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
 
 const mark = () => {
   const passed = headings.findLastIndex((heading) => heading.getBoundingClientRect().top < innerHeight / 3)
