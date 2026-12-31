@@ -30,7 +30,6 @@ Light animated wallpapers for Windows, macOS and Linux. Rust, wgpu and one WGSL 
 - A system counts as tested only when CI or a person started the program there and somebody looked at the picture.
 
 <!-- standard:start -->
-
 ## Shared rules
 
 The same in every repository of the owner. Their source is `standard/` in [dawidolko/dawidolko](https://github.com/dawidolko/dawidolko/tree/main/standard).
@@ -42,6 +41,5 @@ The same in every repository of the owner. Their source is `standard/` in [dawid
 - A change that a user can see updates `README.md`, `CHANGELOG.md` and the docs in the same commit.
 - Interface: WCAG 2.2 AA, no sideways scroll at 320 px, reduced motion respected. Look at real pictures before calling it done (skill `ui-review`).
 - Commits are short, in the imperative, and carry no trailers of tools.
-- Skills for this repository: `release`, `repo-standard`, `ui-review`.
-
+- Skills for this repository: `new-wallpaper`, `release`, `repo-standard`, `ui-review`.
 <!-- standard:end -->
