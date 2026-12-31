@@ -2,8 +2,8 @@
 
 use crate::look::{Colours, ROUND, colours, head, strong};
 use eframe::egui::{
-    Align2, Button, Color32, FontId, Frame, Margin, Rect, Response, RichText, Role, Sense, Stroke, StrokeKind, TextWrapMode, Ui, Vec2,
-    WidgetInfo, pos2, vec2,
+    Align2, Button, Color32, FontId, Frame, Margin, Rect, Response, RichText, Role, Sense, Stroke, StrokeKind,
+    TextWrapMode, Ui, Vec2, WidgetInfo, pos2, vec2,
 };
 use slowlight_scenes::Palette;
 
