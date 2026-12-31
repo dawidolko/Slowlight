@@ -6,7 +6,7 @@
 
 > Animated wallpapers that follow the hour of the day and stop when you cannot see them
 
-Each wallpaper is a shader of one to two hundred lines, not a video. One small program draws it on Windows, macOS and Linux: at most 24 frames a second, asleep between them, stopped completely behind windows and on the lock screen, one frame a minute on battery. No network access, no account, no statistics.
+Each wallpaper is one short shader file, not a video. One small program draws it on Windows, macOS and Linux: at most 24 frames a second, asleep between them, stopped completely behind windows and on the lock screen, one frame a minute on battery. No network access, no account, no statistics.
 
 [![CI](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml/badge.svg)](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml)
 [![Website](https://github.com/dawidolko/Slowlight/actions/workflows/site.yml/badge.svg)](https://github.com/dawidolko/Slowlight/actions/workflows/site.yml)

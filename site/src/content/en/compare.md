@@ -26,7 +26,7 @@ Several of these programs do more than Slowlight, and one of them may be the bet
 
 ## Where it is different
 
-- One file of one to two hundred lines draws the wallpaper on all three systems and on this website.
+- One short file of code draws the wallpaper on all three systems and on this website.
 - The picture follows the hour of the day, with light and shadows, not only with a filter over it.
 - It has no network code. You can check this in the [list of its dependencies](https://github.com/dawidolko/Slowlight/blob/main/crates/app/Cargo.toml).
 

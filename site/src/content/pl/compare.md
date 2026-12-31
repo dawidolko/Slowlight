@@ -26,7 +26,7 @@ Kilka z tych programów potrafi więcej niż Slowlight i któryś może być dla
 
 ## Czym się różni
 
-- Jeden plik, od stu do dwustu linii, rysuje tapetę na wszystkich trzech systemach i na tej stronie.
+- Jeden krótki plik z kodem rysuje tapetę na wszystkich trzech systemach i na tej stronie.
 - Obraz idzie za godziną dnia światłem i cieniami, a nie samym filtrem na wierzchu.
 - Nie ma kodu, który łączy się z siecią. Można to sprawdzić na [liście jego zależności](https://github.com/dawidolko/Slowlight/blob/main/crates/app/Cargo.toml).
 
