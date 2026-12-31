@@ -645,10 +645,170 @@ export const wallpapers = {
       ],
     },
   },
+  downtown: {
+    hour: 21.4,
+    night: 13,
+    moods: ['city'],
+    colours: { limestone: 'neutral', adobe: 'warm', 'blueprint-mint': 'green' },
+    en: {
+      title: 'Downtown: isometric city wallpaper that moves',
+      description:
+        'City blocks from above with calm traffic, small parks and windows that follow the hour. Free animated city wallpaper for Windows, macOS and Linux.',
+      summary: 'City blocks from above, with calm traffic and windows that follow the hour.',
+      alt: 'Blocks of a city seen from above at night, with lit windows and cars on the streets',
+      motion: 'Cars cross the city at one calm speed, and the shade of a cloud passes over the roofs.',
+      day: 'The shadows of the houses turn with the sun. In the evening the street lamps and the windows come on, and most people sleep by two.',
+      how: [
+        'The cars on crossing streets are half a block apart, so everyone arrives at a free corner and nobody ever has to stop.',
+        'Houses, trees and shadows are drawn once a minute. A frame moves only the cars and the light.',
+      ],
+    },
+    pl: {
+      title: 'Downtown: animowana tapeta z miastem z góry',
+      description:
+        'Kwartały miasta z góry ze spokojnym ruchem, małymi parkami i oknami zgodnymi z godziną. Darmowa animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Kwartały miasta z góry, ze spokojnym ruchem i oknami zgodnymi z godziną.',
+      alt: 'Kwartały miasta widziane z góry nocą, z oświetlonymi oknami i autami na ulicach',
+      motion: 'Auta jadą przez miasto jednym spokojnym tempem, a po dachach przesuwa się cień chmury.',
+      day: 'Cienie domów obracają się ze słońcem. Wieczorem zapalają się latarnie i okna, a przed drugą większość ludzi już śpi.',
+      how: [
+        'Auta na krzyżujących się ulicach dzieli pół kwartału, więc każde trafia na wolne skrzyżowanie i żadne nie musi stawać.',
+        'Domy, drzewa i cienie rysują się raz na minutę. Klatka przesuwa tylko auta i światło.',
+      ],
+    },
+  },
+  lanterns: {
+    hour: 20.4,
+    night: 13,
+    moods: ['water', 'minimal'],
+    colours: { 'first-light': 'blue', plum: 'violet', bamboo: 'green' },
+    en: {
+      title: 'Lanterns: floating paper lanterns wallpaper',
+      description:
+        'Paper lanterns drift down a slow river and light up when the evening comes. Free animated night wallpaper for Windows, macOS and Linux.',
+      summary: 'Paper lanterns drifting down a river, lit when the evening comes.',
+      alt: 'Glowing paper lanterns floating on a dark river at dusk, with their light on the water',
+      motion: 'The lanterns drift with one current and sway a little. Their light breaks on the ripples, and mist moves along the far shore.',
+      day: 'By day they are only folded paper on blue water. The candles are lit one by one at dusk and burn until the morning.',
+      how: [
+        'Each lantern has a place on a flat river in perspective, so near ones are large and pass sooner than those far away.',
+        'The light on the water is one soft line under each lantern, bent by the same ripples that bend the picture of the shore.',
+      ],
+    },
+    pl: {
+      title: 'Lanterns: tapeta z lampionami na rzece',
+      description:
+        'Papierowe lampiony płyną powolną rzeką i zapalają się, gdy przychodzi wieczór. Darmowa animowana tapeta nocna na Windows, macOS i Linux.',
+      summary: 'Papierowe lampiony płynące rzeką, zapalane wraz z wieczorem.',
+      alt: 'Świecące papierowe lampiony na ciemnej rzece o zmierzchu i ich światło na wodzie',
+      motion: 'Lampiony płyną z jednym prądem i lekko się kołyszą. Ich światło łamie się na falach, a przy dalekim brzegu przesuwa się mgła.',
+      day: 'W dzień to tylko złożony papier na niebieskiej wodzie. Świece zapalają się po kolei o zmierzchu i palą się do rana.',
+      how: [
+        'Każdy lampion ma swoje miejsce na płaskiej rzece w perspektywie, więc bliskie są duże i mijają szybciej niż dalekie.',
+        'Światło na wodzie to jedna miękka smuga pod każdym lampionem, wygięta przez te same fale, które wyginają odbicie brzegu.',
+      ],
+    },
+  },
+  mobile: {
+    hour: 10,
+    night: 23,
+    moods: ['abstract', 'minimal'],
+    colours: { studio: 'red', sorbet: 'warm', monochrome: 'neutral', grove: 'green' },
+    en: {
+      title: 'Mobile: hanging shapes wallpaper with shadows',
+      description:
+        'Coloured shapes on thin wires turn slowly before a sunlit wall, with real shadows. A minimal animated wallpaper for Windows, macOS and Linux.',
+      summary: 'Coloured shapes on wires, turning slowly before a sunlit wall.',
+      alt: 'Red, blue and yellow shapes hanging on thin wires, with their shadows on a pale wall',
+      motion: 'Every rod turns at its own pace, so the shapes pass each other in an order that does not come back for hours.',
+      day: 'The shadows lie where the sun of the hour puts them, long to the side in the morning and low at noon. At night the wall is lit faintly from one side.',
+      how: [
+        'Five rods hang one under another. A rod seen from the side looks shorter as it turns, and the shapes at its ends grow and shrink.',
+        'The shadow is the same mobile drawn twice more with soft edges, moved away from the sun.',
+      ],
+    },
+    pl: {
+      title: 'Mobile: tapeta z wiszącymi kształtami i cieniem',
+      description:
+        'Kolorowe kształty na cienkich drutach obracają się wolno przed oświetloną ścianą. Minimalistyczna animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Kolorowe kształty na drutach, obracające się wolno przed oświetloną ścianą.',
+      alt: 'Czerwone, niebieskie i żółte kształty na cienkich drutach i ich cienie na jasnej ścianie',
+      motion: 'Każdy pręt obraca się własnym tempem, więc kształty mijają się w kolejności, która nie wraca przez wiele godzin.',
+      day: 'Cienie leżą tam, gdzie kładzie je słońce o tej godzinie: rano długie i z boku, w południe nisko. W nocy ściana jest słabo oświetlona z jednej strony.',
+      how: [
+        'Pięć prętów wisi jeden pod drugim. Obracający się pręt wydaje się krótszy, a kształty na jego końcach rosną i maleją.',
+        'Cień to ten sam mobil narysowany jeszcze dwa razy z miękkimi krawędziami i odsunięty od słońca.',
+      ],
+    },
+  },
+  raked: {
+    hour: 17.8,
+    night: 22.5,
+    moods: ['minimal', 'nature'],
+    colours: { 'white-gravel': 'neutral', 'river-sand': 'warm', 'blue-slate': 'blue' },
+    en: {
+      title: 'Raked: animated Japanese rock garden wallpaper',
+      description:
+        'Combed gravel around mossy stones, where the low sun draws every line. A quiet animated zen garden for Windows, macOS and Linux.',
+      summary: 'A dry garden of combed gravel and stones, where the low sun draws every line.',
+      alt: 'Gravel raked in rings around mossy stones, seen from above in warm low light',
+      motion: 'A leaf comes down now and then and its shadow meets it on the ground. The shade of a cloud passes.',
+      day: 'At noon the lines are nearly flat. Towards the evening the sun is low and every ridge of the rake throws a shadow. After dark a stone lantern glows outside the picture.',
+      how: [
+        'Near the stones the lines follow their outline, elsewhere they run along the garden, as a real rake would draw them.',
+        'Gravel, stones and shadows are drawn once a minute. A frame adds four leaves, so this scene is almost free.',
+      ],
+    },
+    pl: {
+      title: 'Raked: animowana tapeta z ogrodem zen',
+      description:
+        'Grabiony żwir wokół omszałych kamieni, na którym niskie słońce rysuje każdą linię. Spokojny animowany ogród zen na Windows, macOS i Linux.',
+      summary: 'Suchy ogród z grabionego żwiru i kamieni, w którym niskie słońce rysuje każdą linię.',
+      alt: 'Żwir zagrabiony w kręgi wokół omszałych kamieni, widziany z góry w ciepłym, niskim świetle',
+      motion: 'Co jakiś czas spada liść, a na ziemi czeka na niego jego cień. Przesuwa się cień chmury.',
+      day: 'W południe linie są prawie płaskie. Pod wieczór słońce stoi nisko i każdy grzbiet rzuca cień. Po zmroku poza obrazem świeci kamienna latarnia.',
+      how: [
+        'Blisko kamieni linie idą za ich kształtem, a dalej biegną wzdłuż ogrodu, tak jak prowadziłyby je prawdziwe grabie.',
+        'Żwir, kamienie i cienie rysują się raz na minutę. Klatka dodaje cztery liście, więc ta scena prawie nic nie kosztuje.',
+      ],
+    },
+  },
+  viaduct: {
+    hour: 19.5,
+    night: 22,
+    moods: ['nature', 'city'],
+    colours: { highland: 'blue', 'autumn-line': 'warm', 'jade-gorge': 'green' },
+    en: {
+      title: 'Viaduct: train and misty valley live wallpaper',
+      description:
+        'A train crosses a stone viaduct over a valley full of mist, with lit windows at night. Free animated wallpaper for Windows, macOS and Linux.',
+      summary: 'A train crossing a stone viaduct high above a valley full of mist.',
+      alt: 'A stone railway viaduct above mist and fir trees at sunset, with a train on it',
+      motion: 'The mist moves behind the bridge and in front of its piers. A train comes every three minutes or so, from one side or the other.',
+      day: 'The light on the stone follows the sun, and the valley turns pink at sunset. After dark the windows of the train light the parapet as it passes.',
+      how: [
+        'Ridges, firs, arches and every course of stone are drawn once a minute, with a number that says what stands where.',
+        'That number lets the mist flow between the layers: behind the bridge, then in front of its feet, and never over the firs that stand near you.',
+      ],
+    },
+    pl: {
+      title: 'Viaduct: tapeta z pociągiem i mglistą doliną',
+      description:
+        'Pociąg jedzie kamiennym wiaduktem nad doliną pełną mgły, a w nocy świecą jego okna. Darmowa animowana tapeta na Windows, macOS i Linux.',
+      summary: 'Pociąg na kamiennym wiadukcie wysoko nad doliną pełną mgły.',
+      alt: 'Kamienny wiadukt kolejowy nad mgłą i jodłami o zachodzie słońca, z jadącym pociągiem',
+      motion: 'Mgła płynie za mostem i przed jego filarami. Pociąg jedzie mniej więcej co trzy minuty, raz z jednej, raz z drugiej strony.',
+      day: 'Światło na kamieniu idzie za słońcem, a o zachodzie dolina różowieje. Po zmroku okna pociągu oświetlają mijaną barierę.',
+      how: [
+        'Grzbiety, jodły, łuki i każda warstwa kamienia rysują się raz na minutę razem z liczbą, która mówi, co gdzie stoi.',
+        'Dzięki tej liczbie mgła płynie między warstwami: za mostem, potem przed jego filarami, ale nigdy przed jodłami, które rosną blisko.',
+      ],
+    },
+  },
 }
 
 /* The first ones, for a varied start. Every other wallpaper follows in the order of this file. */
-const first = ['dunes', 'riverside', 'kelp', 'windowlight', 'cloudsea', 'papercut', 'aurora', 'fluted', 'pond', 'hearth', 'tideline', 'orrery', 'pleat', 'beacon']
+const first = ['dunes', 'riverside', 'kelp', 'windowlight', 'cloudsea', 'papercut', 'viaduct', 'aurora', 'mobile', 'lanterns', 'fluted', 'pond', 'hearth', 'downtown', 'tideline', 'raked', 'orrery', 'pleat', 'beacon']
 
 export const order = [...first, ...Object.keys(wallpapers).filter((id) => !first.includes(id))]
 export const name = (id) => id[0].toUpperCase() + id.slice(1)

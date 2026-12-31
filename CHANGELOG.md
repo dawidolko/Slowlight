@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+Five more wallpapers.
+
+- Viaduct: a train crossing a stone viaduct over a valley full of mist.
+- Mobile: coloured shapes on thin wires that turn slowly before a sunlit wall.
+- Lanterns: paper lanterns drifting down a river, lit when the evening comes.
+- Downtown: city blocks from above with calm traffic. The cars are half a block apart, so nobody ever has to stop.
+- Raked: a dry garden of combed gravel, where the low sun draws every line.
+
 ## 0.3.0 (2026-12-31)
 
 Five more wallpapers, and a website that can be installed.
