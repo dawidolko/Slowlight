@@ -14,6 +14,7 @@ const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.mi
 const [folder, only] = process.argv.slice(2)
 const map = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
 const all = [...map.matchAll(/<loc>https:\/\/slowlight\.dawidolko\.pl([^<]*)</g)].map(([, path]) => path)
+const scenes = all.filter((path) => /^\/wallpapers\/[a-z]+\/$/.test(path)).length
 const paths = only ? only.split(',') : all
 const { base, close } = await serve()
 const browser = await launch()
@@ -76,7 +77,7 @@ async function behind(page, name) {
 
 if (!only)
   for (const width of [390, 1440, 1920])
-    for (const path of ['/?scene=ink&palette=sumi&hour=12', '/?scene=contours&hour=12', '/wallpapers/contours/?hour=12', '/wallpapers/papercut/?palette=paper-white&hour=12']) {
+    for (const path of ['/?scene=ink&palette=sumi&hour=12', '/?scene=contours&hour=12', '/wallpapers/contours/?hour=12', '/wallpapers/papercut/?palette=paper-white&hour=12', '/?scene=pleat&palette=porcelain&hour=12', '/wallpapers/windowlight/?palette=plaster&hour=12']) {
       const { context, page } = await open({ ...small, viewport: { width, height: 900 } }, path)
       await behind(page, `${path} ${width}`)
       if (folder && width !== 1920) {
@@ -133,7 +134,7 @@ if (!only) {
     await page.goto(`${base}/wallpapers/?colour=green&light=night`)
     const names = () => page.locator('[data-scene-card]:visible').count()
     const green = await names()
-    expect(green > 2 && green < 10, `${green} green wallpapers`)
+    expect(green > 2 && green < scenes, `${green} green wallpapers`)
     await page.locator('[data-keep]:visible').first().click()
     await page.click('.chip:has([name=favourites])')
     expect((await names()) === 1, 'the favourite is not kept')
