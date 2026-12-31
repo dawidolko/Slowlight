@@ -35,6 +35,7 @@ fn window(computer: Computer) -> Result<(), String> {
             .with_app_id("pl.dawidolko.slowlight")
             .with_inner_size([1120.0, 740.0])
             .with_min_inner_size([720.0, 480.0])
+            .with_clamp_size_to_monitor_size(true)
             .with_icon(icon),
         ..Default::default()
     };

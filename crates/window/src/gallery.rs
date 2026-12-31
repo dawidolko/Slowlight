@@ -28,7 +28,7 @@ use std::{
         mpsc::{self, Receiver, Sender},
     },
     thread,
-    time::{Duration, Instant, SystemTime},
+    time::{Duration, SystemTime},
 };
 
 const LOOK_AROUND: Duration = Duration::from_secs(1);
@@ -47,6 +47,7 @@ enum Answer {
     Picture(Subject, Result<ColorImage, String>),
     Screens(Vec<String>),
     Done(Result<(), String>),
+    Seen { running: bool, called: bool },
 }
 
 /* Hours on the sliders. They are written to the file when the hand lets go. */
@@ -76,7 +77,6 @@ pub struct Gallery {
     problem: Option<String>,
     sender: Sender<Answer>,
     receiver: Receiver<Answer>,
-    look_at: Instant,
 }
 
 pub fn clock(hour: f64) -> String {
@@ -130,9 +130,9 @@ impl Gallery {
             problem,
             sender,
             receiver,
-            look_at: Instant::now() + LOOK_AROUND,
         };
         gallery.show_current();
+        gallery.watch(context);
         gallery.work(context, |desk| Answer::Screens(desk.screens().unwrap_or_default()));
         gallery
     }
@@ -142,6 +142,30 @@ impl Gallery {
         thread::spawn(move || {
             let _ = sender.send(job(&*desk));
             context.request_repaint();
+        });
+    }
+
+    /*
+     * Looks at the settings file, the program and the clock, and wakes the
+     * window only when one of them has changed. An untouched window draws nothing.
+     */
+    fn watch(&self, context: &Context) {
+        let (desk, sender, context) = (self.desk.clone(), self.sender.clone(), context.clone());
+        thread::spawn(move || {
+            let mut before = None;
+            loop {
+                thread::sleep(LOOK_AROUND);
+                let running = desk.running();
+                let called = control::asked("show");
+                let state = Some((written(), running, (now() * 4.0) as u32));
+                if called || state != before {
+                    before = state;
+                    if sender.send(Answer::Seen { running, called }).is_err() {
+                        return;
+                    }
+                    context.request_repaint();
+                }
+            }
         });
     }
 
@@ -195,20 +219,18 @@ impl Gallery {
                     self.problem = result.err();
                     self.running = self.desk.running();
                 }
+                Answer::Seen { running, called } => {
+                    self.running = running;
+                    if written() != self.written {
+                        self.read();
+                    }
+                    if called {
+                        context.send_viewport_cmd(ViewportCommand::Minimized(false));
+                        context.send_viewport_cmd(ViewportCommand::Focus);
+                    }
+                }
             }
         }
-        if Instant::now() >= self.look_at {
-            self.look_at = Instant::now() + LOOK_AROUND;
-            self.running = self.desk.running();
-            if written() != self.written {
-                self.read();
-            }
-            if control::asked("show") {
-                context.send_viewport_cmd(ViewportCommand::Minimized(false));
-                context.send_viewport_cmd(ViewportCommand::Focus);
-            }
-        }
-        context.request_repaint_after(LOOK_AROUND);
     }
 
     /* A new picture is drawn by the program itself, one at a time, when wallpaper, colours or quarter of an hour change. */
@@ -344,7 +366,7 @@ impl Gallery {
                     .collect();
                 let columns = (((ui.available_width() + GAP) / (CARD + GAP)) as usize).max(2);
                 let width = (ui.available_width() - GAP * (columns - 1) as f32) / columns as f32;
-                let current = self.current().map(|(at, _)| at);
+                let current = self.current().filter(|_| self.running).map(|(at, _)| at);
                 for row in shown.chunks(columns) {
                     ui.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = GAP;

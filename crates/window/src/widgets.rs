@@ -60,7 +60,7 @@ pub fn main_button(ui: &mut Ui, text: &str) -> Response {
     let c = colours(ui.visuals());
     let words = RichText::new(text).font(strong(15.5)).color(c.on_violet);
     let size = vec2(ui.available_width(), 42.0);
-    let response = ui.add(Button::new(words).fill(c.violet).stroke(Stroke::NONE).min_size(size));
+    let response = ui.add_sized(size, Button::new(words).fill(c.violet).stroke(Stroke::NONE));
     focus(ui, &response, c);
     response
 }
