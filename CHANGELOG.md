@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-12-31)
 
 A window, so nobody needs a terminal.
 
@@ -10,6 +10,17 @@ A window, so nobody needs a terminal.
 - The window is a separate program. Closing it gives its memory back, and the wallpaper goes on without it.
 - New lines in the settings file: `hour` keeps the light at one hour, `language` chooses the language of the window.
 - On macOS the download now holds `Slowlight.app` too. `slowlight` works in the terminal as before.
+
+CI opened the window on Windows Server 2025, macOS 26 and Ubuntu 26.04, and we looked at the pictures. Not tried by a person yet:
+
+- a click on the icon and its menu
+- the icon on GNOME, KDE Plasma and Xfce
+- Windows 10 and 11 on a computer at home
+- a Mac with an Intel processor
+- the first start after a download with a browser
+- start with the system after a real login
+- several physical screens
+- screen readers
 
 ## 0.5.0 (2026-12-31)
 

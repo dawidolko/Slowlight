@@ -1,0 +1,24 @@
+---
+/* The window of the program: what it looks like, which version it is and where to get it. */
+import { version } from '../data/site.js'
+import { repository, root, ui } from '../data/ui.js'
+
+const { lang } = Astro.props
+const t = ui[lang].window
+---
+
+<section class="block split window" aria-labelledby="window">
+  <div>
+    <h2 id="window">{t.heading}</h2>
+    <p>{t.text}</p>
+    <p>{t.icon}</p>
+    <p class="actions">
+      <a class="button" href={`${root(lang)}install/`}>{t.get.replace('{version}', version)}</a>
+      <a class="button quiet" href={`${repository}/releases`}>{t.changes}</a>
+    </p>
+    <p class="fine">{t.unsigned} <a href={`${root(lang)}install/`}>{t.guide}</a></p>
+  </div>
+  <figure>
+    <img src={`/window/${lang}-1280.webp`} srcset={`/window/${lang}-720.webp 720w, /window/${lang}-1280.webp 1280w`} sizes="(min-width: 60rem) 55vw, 100vw" width="1280" height="839" alt={t.alt} loading="lazy" decoding="async" />
+  </figure>
+</section>

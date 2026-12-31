@@ -79,6 +79,11 @@ jobs:
           awk -v v="## $version" 'index($0, v) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
           cat >> notes.md <<'N'
 
-          **The programs are not signed.** What your system will say, and what to do, is in the [install guide](https://slowlight.dawidolko.pl/install/). `SHA256SUMS.txt` has the checksums.
+          **The programs are not signed**, so your system may ask before it opens them.
+
+          - macOS: `xattr -dr com.apple.quarantine Slowlight.app` in Terminal, or Open Anyway in System Settings, Privacy & Security.
+          - Windows: choose More info, then Run anyway.
+
+          More is in the [install guide](https://slowlight.dawidolko.pl/install/). `SHA256SUMS.txt` has the checksums.
           N
           gh release create "$GITHUB_REF_NAME" out/* --title "Slowlight $version" --notes-file notes.md

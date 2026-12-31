@@ -54,6 +54,16 @@ export const ui = {
       neighbours: 'Previous and next wallpaper',
       keys: 'The left and right arrow keys go to the previous and the next wallpaper.',
     },
+    window: {
+      heading: 'Choose it in a window',
+      text: 'Every wallpaper with its colours, a preview for this hour, and a choice for each screen. The settings are there too: battery, sunrise and sunset, start with the system.',
+      icon: 'An icon in the menu bar or beside the clock pauses the wallpaper or goes to the next one. Close the window and its memory is free again.',
+      get: 'Download version {version}',
+      changes: 'What is new',
+      unsigned: 'For Windows, macOS and Linux. The programs are not signed.',
+      guide: 'How to open them',
+      alt: 'The window of Slowlight: a gallery of wallpapers, with Leadlight chosen and its three sets of colours beside it',
+    },
     use: {
       heading: 'Get {name} on your desktop',
       system: 'Your system',
@@ -266,6 +276,16 @@ export const ui = {
       copied: 'Skopiowano',
       neighbours: 'Poprzednia i następna tapeta',
       keys: 'Strzałki w lewo i w prawo przechodzą do poprzedniej i następnej tapety.',
+    },
+    window: {
+      heading: 'Wybierz ją w oknie',
+      text: 'Wszystkie tapety z kolorami, podgląd na tę godzinę i wybór dla każdego ekranu. Są tu też ustawienia: bateria, wschód i zachód słońca, start razem z systemem.',
+      icon: 'Ikona na pasku menu albo obok zegara wstrzymuje tapetę lub włącza następną. Po zamknięciu okna jego pamięć znów jest wolna.',
+      get: 'Pobierz wersję {version}',
+      changes: 'Co nowego',
+      unsigned: 'Na Windows, macOS i Linux. Programy nie są podpisane.',
+      guide: 'Jak je otworzyć',
+      alt: 'Okno Slowlight: galeria tapet, wybrana Riverside i obok jej trzy zestawy kolorów',
     },
     use: {
       heading: '{name} na Twoim pulpicie',

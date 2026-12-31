@@ -143,7 +143,19 @@ The window and its icon:
 | macOS 26, Apple silicon | CI, virtual graphics card | The window opens and closes, the icon is in the menu bar |
 | Ubuntu 26.04, X11 with Openbox | CI, software renderer | The window opens and closes, the icon registers with D-Bus; Openbox has no panel to show it |
 | Ubuntu 26.04, Wayland with Sway, two outputs | CI, software renderer | The window opens over the running wallpaper |
-| GNOME, KDE Plasma, Xfce, Windows 10 and 11 at home, a screen reader | nobody yet | [Tell us how it went](https://github.com/dawidolko/Slowlight/issues/new?template=works_or_not.md) |
+
+Not tried by a person yet:
+
+- A click on the icon and its menu
+- The icon on GNOME, KDE Plasma and Xfce
+- Windows 10 and 11 on a computer at home
+- A Mac with an Intel processor
+- The first start after a download with a browser
+- Start with the system after a real login
+- Several physical screens
+- Screen readers
+
+If you try one of them, [tell us how it went](https://github.com/dawidolko/Slowlight/issues/new?template=works_or_not.md).
 
 GNOME shows such icons only with the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/), which Ubuntu brings along. Without it, open the window from a terminal or a launcher.
 

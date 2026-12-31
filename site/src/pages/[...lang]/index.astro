@@ -4,6 +4,7 @@ import Demo from '../../components/Demo.astro'
 import Gallery from '../../components/Gallery.astro'
 import Show from '../../components/Show.astro'
 import Use from '../../components/Use.astro'
+import Window from '../../components/Window.astro'
 import Page from '../../layouts/Page.astro'
 import { everyLanguage } from '../../data/paths.js'
 import { scenes, site, version } from '../../data/site.js'
@@ -45,6 +46,8 @@ const data = [
     </p>
   </Show>
   <Use lang={lang} scene={scenes[0]} />
+
+  <Window lang={lang} />
 
   <section class="block" aria-labelledby="scenes">
     <div class="block-head">
