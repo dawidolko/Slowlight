@@ -38,7 +38,7 @@ Laptop z dwiema kartami używa tej, która bierze mniej prądu. Program trzyma k
 
 ## 6. Trzymaj okno z daleka
 
-Galeria i ikona to osobne programy. Tapeta nic o nich nie wie i kosztuje tyle samo z nimi i bez nich. Okno raz na sekundę sprawdza, czy coś się zmieniło, i tylko wtedy rysuje się od nowa. Gdy je zamkniesz, cała jego pamięć wraca do systemu.
+Galeria i ikona to osobne programy. Tapeta nic o nich nie wie i działa bez nich. Okno raz na sekundę sprawdza, czy coś się zmieniło, i tylko wtedy rysuje się od nowa. Gdy je zamkniesz, cała jego pamięć wraca do systemu.
 
 Tyle zużywały na maszynach testowych CI, które rysują programowo albo na wirtualnej karcie graficznej. Czas procesora dotyczy nietkniętego okna w ciągu 30 sekund.
 

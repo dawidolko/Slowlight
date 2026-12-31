@@ -38,7 +38,7 @@ A laptop with two graphics cards uses the one that draws less power. The program
 
 ## 6. Keep the window out of it
 
-The gallery and the icon are programs of their own. The wallpaper does not know them and costs the same with or without them. The window looks once a second whether something has changed, and draws itself again only then. When you close it, all its memory goes back to the system.
+The gallery and the icon are programs of their own. The wallpaper does not know them and runs without them. The window looks once a second whether something has changed, and draws itself again only then. When you close it, all its memory goes back to the system.
 
 What they used on the test machines of CI, which draw in software or on a virtual graphics card. The processor time is that of the untouched window in 30 seconds.
 
