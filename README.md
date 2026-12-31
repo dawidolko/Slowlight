@@ -1,55 +1,47 @@
 <p align="center">
-  <img src="docs/readme/banner.jpg" alt="Slowlight, drawn over its own wallpaper Dunes at sunset" width="100%">
+  <a href="https://slowlight.dawidolko.pl"><img src="docs/readme/banner.webp" alt="Slowlight: wallpapers that follow the light of your day" width="100%"></a>
 </p>
 
-<h1 align="center">Slowlight</h1>
+# Slowlight
 
-> Animated wallpapers that follow the hour of the day and stop when you cannot see them. One small program for Windows, macOS and Linux.
+> Animated wallpapers that follow the hour of the day and stop when you cannot see them
 
-Each wallpaper is a shader of one to two hundred lines, not a video. It draws at most 24 frames a second, sleeps between them, stops completely behind windows and on the lock screen, and draws one frame a minute on battery. No network access, no account, no statistics.
+Each wallpaper is a shader of one to two hundred lines, not a video. One small program draws it on Windows, macOS and Linux: at most 24 frames a second, asleep between them, stopped completely behind windows and on the lock screen, one frame a minute on battery. No network access, no account, no statistics.
 
 [![CI](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml/badge.svg)](https://github.com/dawidolko/Slowlight/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/dawidolko/Slowlight)](https://github.com/dawidolko/Slowlight/releases/latest)
-[![MIT licence](https://img.shields.io/badge/licence-MIT-a800d1)](LICENSE)
+[![Website](https://github.com/dawidolko/Slowlight/actions/workflows/site.yml/badge.svg)](https://github.com/dawidolko/Slowlight/actions/workflows/site.yml)
+![Rust](https://img.shields.io/badge/Rust-a800d1) ![wgpu](https://img.shields.io/badge/wgpu-a800d1) ![WGSL](https://img.shields.io/badge/WGSL-a800d1) ![WebGPU](https://img.shields.io/badge/WebGPU-a800d1) ![Astro 7](https://img.shields.io/badge/Astro-7-a800d1) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-16A34A) ![Version](https://img.shields.io/github/v/release/dawidolko/Slowlight?label=version&color=blue) ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[See them move in your browser](https://slowlight.dawidolko.pl)** | [Install guide](https://slowlight.dawidolko.pl/install/) | [Settings](https://slowlight.dawidolko.pl/settings/) | [Write your own](https://slowlight.dawidolko.pl/write-your-own/)
+**[See them move in your browser](https://slowlight.dawidolko.pl)** · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Write your own](https://slowlight.dawidolko.pl/write-your-own/)
 
 ![Four wallpapers going from sunrise to night](docs/readme/a-day-in-four-seconds.webp)
 
 A day in four seconds, for Dunes, Papercut, Aurora and Tideline. On your desktop the same day takes a day.
 
-## Install in 30 seconds
+## Features
 
-**macOS**
+- **The light of your hour**: every palette has a day, a dusk and a night, and the picture moves through them with your clock
+- **It stops**: behind windows, on the lock screen, while the display sleeps; on battery it draws one frame a minute
+- **It keeps its budget**: the time of each frame is measured, and a slow graphics card gets a smaller picture
+- **Several screens**: each one starts and stops by itself
+- **Stills and exports**: a picture of any size, a timed set for GNOME, a folder for Lively, Plash or a browser
+- **Your own wallpaper is one file**: the desktop changes each time you save it
+- **A website that shows the real thing**: the same shaders live, a slider for the hour, filters, favourites and an editor, in English and Polish, installable on a phone or a computer
+- **Nothing in the background but the picture**: no network code in the program, your own desktop picture is never changed
 
-```bash
-curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-macos-universal.tar.gz | tar xz
-./slowlight set dunes && ./slowlight start
-```
+## Screenshots
 
-**Windows** (PowerShell)
+| Website, light | Website, dark |
+| --- | --- |
+| ![Home page, light theme](docs/readme/home-desktop-light.webp) | ![Home page, dark theme](docs/readme/home-desktop-dark.webp) |
 
-```powershell
-curl.exe -LO https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-windows-x64.zip
-tar -xf slowlight-windows-x64.zip
-.\slowlight.exe set dunes; .\slowlight.exe start
-```
+| All wallpapers | One wallpaper |
+| --- | --- |
+| ![The gallery with its filters](docs/readme/gallery-desktop-light.webp) | ![The page of Rain](docs/readme/scene-desktop-dark.webp) |
 
-**Linux**
-
-```bash
-curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-linux-x64.tar.gz | tar xz
-./slowlight set dunes && ./slowlight start
-```
-
-`slowlight stop` ends it, `slowlight autostart on` starts it with your session. Your own desktop picture is never changed.
-
-> [!IMPORTANT]
-> **The programs are not signed**, because a certificate costs money every year.
->
-> - macOS: a file fetched with `curl` opens normally. After a download with a browser, run `xattr -d com.apple.quarantine slowlight`, or choose Open Anyway in System Settings, Privacy & Security.
-> - Windows: if SmartScreen appears, choose More info, then Run anyway.
-> - Every release has `SHA256SUMS.txt`, and `cargo install --git https://github.com/dawidolko/Slowlight slowlight` builds it from source.
+| Phone, light | Phone, dark |
+| --- | --- |
+| ![Home page on a phone, light theme](docs/readme/home-mobile-light.webp) | ![Home page on a phone, dark theme](docs/readme/home-mobile-dark.webp) |
 
 ## The wallpapers
 
@@ -164,37 +156,99 @@ slowlight run --window --wallpaper hills.wgsl
 
 It changes each time you save. There is a [live editor](https://slowlight.dawidolko.pl/write-your-own/) in the browser too. To share it, put the file in `wallpapers/` and open a pull request; nothing has to be registered. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Inside
+## Technology Stack
 
-| Part | Made with |
+| Area | Choice |
 | --- | --- |
 | Engine | Rust, [wgpu](https://wgpu.rs) on Metal, Direct3D 12, Vulkan or OpenGL |
-| Windows | [winit](https://github.com/rust-windowing/winit) on macOS, Windows and X11, the [layer shell](https://github.com/Smithay/client-toolkit) on Wayland |
+| Desktop | [winit](https://github.com/rust-windowing/winit) on macOS, Windows and X11, the [layer shell](https://github.com/Smithay/client-toolkit) on Wayland |
+| Wallpapers | WGSL, one file each, with its palettes in the header |
 | Website | [Astro](https://astro.build), the same shaders through WebGPU, or WebGL 2 with GLSL written by [naga](https://github.com/gfx-rs/wgpu/tree/trunk/naga) |
+| Tests | `cargo test`, the Node test runner, Playwright with axe-core, pictures of real desktops in CI |
+| Hosting | GitHub Pages, Content-Security-Policy by meta tag |
 
-```text
-wallpapers/      one .wgsl file for each wallpaper
-shaders/         functions that every wallpaper may call, and the last pass
-crates/scenes/   headers, palettes, clock, shader check, GLSL
-crates/app/      the program
-web/             the player for browsers and for Lively and Plash
-site/            the website: English by default, Polish at /pl/
-.docs/           architecture, roadmap, known weak points
-```
+## Getting Started
+
+### macOS
 
 ```bash
-cargo run --release -p slowlight -- run --window
+curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-macos-universal.tar.gz | tar xz
+./slowlight set dunes && ./slowlight start
+```
+
+### Windows (PowerShell)
+
+```powershell
+curl.exe -LO https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-windows-x64.zip
+tar -xf slowlight-windows-x64.zip
+.\slowlight.exe set dunes; .\slowlight.exe start
+```
+
+### Linux
+
+```bash
+curl -L https://github.com/dawidolko/Slowlight/releases/latest/download/slowlight-linux-x64.tar.gz | tar xz
+./slowlight set dunes && ./slowlight start
+```
+
+`slowlight stop` ends it, `slowlight autostart on` starts it with your session. Your own desktop picture is never changed.
+
+> [!IMPORTANT]
+> **The programs are not signed**, because a certificate costs money every year.
+>
+> - macOS: a file fetched with `curl` opens normally. After a download with a browser, run `xattr -d com.apple.quarantine slowlight`, or choose Open Anyway in System Settings, Privacy & Security.
+> - Windows: if SmartScreen appears, choose More info, then Run anyway.
+> - Every release has `SHA256SUMS.txt`, and `cargo install --git https://github.com/dawidolko/Slowlight slowlight` builds it from source.
+
+### Build it yourself
+
+```bash
+cargo run --release -p slowlight -- run --window    # one wallpaper in a window
 cargo test --workspace
+cargo run -p slowlight-scenes -- site/src/generated  # JSON and GLSL for the website
+cd site && npm ci
+npm run stills -- ../target/release/slowlight --quick
+npm run dev                                          # http://localhost:4321
 ```
 
 ## Accessibility
 
-The website is made for WCAG 2.2 AA: everything works from the keyboard, each motion has a pause, and with reduced motion you see stills. On the desktop, `--still` or `still = true` leaves only the light of the hour.
+The website is made for WCAG 2.2 AA: everything works from the keyboard, each motion has a pause, and with reduced motion you see stills. axe-core reads every page in both themes in CI. The shared accessibility panel adjusts text size, contrast and motion; it does not make a site WCAG compliant and this one does not claim it does. On the desktop, `--still` or `still = true` leaves only the light of the hour. The statement is at [/accessibility/](https://slowlight.dawidolko.pl/accessibility/).
+
+## Project Structure
+
+```text
+Slowlight/
+├── wallpapers/          One .wgsl file for each wallpaper
+├── shaders/             Functions that every wallpaper may call, and the last pass
+├── crates/scenes/       Headers, palettes, clock, shader check, GLSL
+├── crates/app/          The program
+├── web/                 The player for browsers and for Lively and Plash
+├── site/                The website: English by default, Polish at /pl/
+├── docs/                Example settings, research, pictures of this page
+├── .docs/               Architecture, roadmap, known weak points
+├── .tools/              Pictures and tables of this page, checks for CI
+└── tests/               The clock of the website against the engine, texts
+```
+
+## Deployment
+
+A push to `main` renders the pictures, builds the website, opens every page in a real browser and publishes it to GitHub Pages at the domain in `site/public/CNAME`. A tag `v*` builds the programs for the three systems with their checksums and makes the release.
 
 ## Support
 
-If Slowlight is on your desktop, you can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [buycoffee.to](https://buycoffee.to/dawidolko). A star or a report from a desktop that is not in the table helps too.
+Slowlight is free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) (monthly or one-time) or [Buy Coffee](https://buycoffee.to/dawidolko) (one-time, BLIK or card). A star or a report from a desktop that is not in the table helps too.
 
-## Licence
+## Credits
 
-[MIT](LICENSE), code, wallpapers and stills. Copyright 2026 Dawid Olko.
+The typefaces of the website are [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) and [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), both under the SIL Open Font License. All wallpapers are our own work; [research.md](docs/research.md) names the projects whose ideas we learned from.
+
+## License
+
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). It covers the code, the wallpapers and the stills.
+
+## Author
+
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
