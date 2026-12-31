@@ -43,7 +43,7 @@ Galeria i ikona to osobne programy. Tapeta nic o nich nie wie i kosztuje tyle sa
 Tyle zużywały na maszynach testowych CI, które rysują programowo albo na wirtualnej karcie graficznej:
 
 | System | Pamięć otwartego okna | Pamięć ikony | Czas procesora nietkniętego okna w 30 sekund |
-| --- | ---: | ---: | ---: |
+| --- | --- | --- | --- |
 | macOS 26, Apple silicon | 98 MB | 68 MB | 0,01 s |
 | Windows Server 2025 | 71 MB | 13 MB | 0,03 s |
 | Ubuntu 26.04, X11 | 164 MB | 9 MB | poniżej 1 s |

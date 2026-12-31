@@ -43,7 +43,7 @@ The gallery and the icon are programs of their own. The wallpaper does not know 
 What they used on the test machines of CI, which draw in software or on a virtual graphics card:
 
 | System | Memory of the open window | Memory of the icon | Processor time of the untouched window in 30 seconds |
-| --- | ---: | ---: | ---: |
+| --- | --- | --- | --- |
 | macOS 26, Apple silicon | 98 MB | 68 MB | 0.01 s |
 | Windows Server 2025 | 71 MB | 13 MB | 0.03 s |
 | Ubuntu 26.04, X11 | 164 MB | 9 MB | under 1 s |
