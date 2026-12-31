@@ -1,8 +1,5 @@
 /* The command line of Slowlight. */
 
-mod autostart;
-mod config;
-mod control;
 mod cover;
 mod export;
 mod gpu;
@@ -22,6 +19,7 @@ mod wayland;
 use config::Config;
 use lexopt::prelude::*;
 use slowlight_scenes::built_in;
+use slowlight_settings::{autostart, config, control};
 use std::{path::PathBuf, process::ExitCode};
 
 /* A screen counts as covered from this share on, so a thin gap between windows does not keep it running. */
@@ -244,9 +242,13 @@ fn costs(options: &Options, name: Option<&str>) -> Result<(), String> {
     Ok(())
 }
 
+fn here() -> Result<PathBuf, String> {
+    std::env::current_exe().map_err(|e| e.to_string())
+}
+
 fn switch(word: &str) -> Result<(), String> {
     match word {
-        "on" => println!("Slowlight will start with your session: {}", autostart::on()?),
+        "on" => println!("Slowlight will start with your session: {}", autostart::on(&here()?, "run")?),
         "off" => {
             autostart::off()?;
             println!("Slowlight will not start with your session.");
@@ -267,7 +269,7 @@ fn command(options: Options) -> Result<(), String> {
         ["set", name] => set(&options, name)?,
         ["run"] => start_running(options)?,
         ["start"] => {
-            control::start()?;
+            control::start(&here()?)?;
             println!("Slowlight is running. `slowlight stop` ends it.");
         }
         ["stop"] => control::stop()?,

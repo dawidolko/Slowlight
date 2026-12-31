@@ -32,9 +32,15 @@ paused = false
 sunrise = "06:30"
 sunset = "20:00"
 
+# Keep the light at one hour, for example "18:30". Empty means it follows the clock.
+hour = ""
+
 # Several wallpapers in turn, changed every so many hours. Empty means always the one above.
 playlist = []
 change_hours = 24
+
+# Language of the window and its menu: "en" or "pl".
+language = "en"
 
 # A different wallpaper on one screen. `slowlight screens` prints the names.
 # [[screen]]

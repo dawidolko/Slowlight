@@ -1,0 +1,22 @@
+[package]
+name = "slowlight-settings"
+description = "The settings of Slowlight, shared by the wallpaper program and its window"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+slowlight-scenes = { path = "../scenes" }
+serde.workspace = true
+toml.workspace = true
+toml_edit = "0.25"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Registry"] }

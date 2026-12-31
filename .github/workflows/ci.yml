@@ -42,6 +42,14 @@ jobs:
         with: { name: format-patch, path: format.patch }
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
+      - name: Pictures of the window
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers libvulkan1
+          SLOWLIGHT_PICTURES=$PWD/window-pictures cargo test -p slowlight-window pictures_of_the_window
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: runner.os == 'Linux'
+        with: { name: window-pictures, path: window-pictures }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: runner.os == 'Linux'
         with: { node-version: 24 }
@@ -50,6 +58,7 @@ jobs:
         run: |
           cargo run -p slowlight-scenes -- web-data
           WEB_DATA=web-data node --test tests/*.test.mjs
+          node .tools/window/data.mjs --check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: runner.os == 'Linux'
         with:
@@ -76,11 +85,12 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo build --release -p slowlight
+      - run: cargo build --release -p slowlight-window
       - name: Programs for the test
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers libvulkan1 libwayland-client0 \
+          sudo apt-get install -yq --no-install-recommends mesa-vulkan-drivers libvulkan1 dbus systemd libwayland-client0 \
             libx11-xcb1 libxkbcommon-x11-0 libxcursor1 libxi6 xvfb openbox xterm imagemagick sway foot grim fonts-dejavu-core
       - name: Offscreen picture
         shell: bash
@@ -109,6 +119,16 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: .tools/ci/start-windows.ps1 -Program target/release/slowlight.exe -Out shots
+      - name: The window and its icon
+        if: runner.os != 'Windows'
+        run: .tools/ci/window.sh target/release shots
+      - name: The window and its icon on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .tools/ci/window-windows.ps1 -Programs target/release -Out shots
+      - name: Size of the programs
+        shell: bash
+        run: ls -l target/release/slowlight* | grep -v '\.d$' | tee shots/sizes.txt
       - name: Measure
         shell: bash
         run: SLOWLIGHT_HOME=$PWD/shots/home target/release/slowlight measure dunes --size 1920x1080 --for 6 | tee shots/measure.txt
@@ -123,6 +143,8 @@ jobs:
           path: |
             target/release/slowlight
             target/release/slowlight.exe
+            target/release/slowlight-window
+            target/release/slowlight-window.exe
       - name: Check the reports
         shell: bash
         run: node .tools/ci/check-report.mjs $(ls shots/*.json)

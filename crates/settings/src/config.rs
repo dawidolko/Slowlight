@@ -6,6 +6,7 @@ use std::{
     env, fs,
     path::{Path, PathBuf},
 };
+use toml_edit::{ArrayOfTables, DocumentMut, Item, Table, value};
 
 const FIRST: &str = include_str!("../../../docs/config.example.toml");
 
@@ -16,6 +17,15 @@ pub enum OnBattery {
     Still,
     Slow,
     Run,
+}
+
+/* The language of the window and its menu. The command line speaks English. */
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum Language {
+    #[default]
+    En,
+    Pl,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -32,8 +42,10 @@ pub struct Config {
     pub paused: bool,
     pub sunrise: String,
     pub sunset: String,
+    pub hour: String,
     pub playlist: Vec<String>,
     pub change_hours: u32,
+    pub language: Language,
     #[serde(rename = "screen")]
     pub screens: Vec<ScreenChoice>,
 }
@@ -61,8 +73,10 @@ impl Default for Config {
             paused: false,
             sunrise: "06:30".into(),
             sunset: "20:00".into(),
+            hour: String::new(),
             playlist: Vec::new(),
             change_hours: 24,
+            language: Language::En,
             screens: Vec::new(),
         }
     }
@@ -82,6 +96,9 @@ impl Config {
     pub fn parse(text: &str) -> Result<Self, String> {
         let config: Self = toml::from_str(text).map_err(|e| e.to_string())?;
         config.daylight()?;
+        if !config.hour.is_empty() {
+            clock_time(&config.hour)?;
+        }
         Ok(config)
     }
 
@@ -99,6 +116,11 @@ impl Config {
             return Err("sunset has to be at least an hour after sunrise".into());
         }
         Ok((sunrise, sunset))
+    }
+
+    /* The hour that the light stays at, or None while it follows the clock. */
+    pub fn fixed_hour(&self) -> Option<f64> {
+        clock_time(&self.hour).ok()
     }
 
     /*
@@ -158,6 +180,25 @@ pub fn change(text: &str, settings: &[(&str, String)]) -> String {
     lines.join("\n") + "\n"
 }
 
+/* Gives one screen a wallpaper of its own, or with None the common one again. */
+pub fn change_screen(text: &str, screen: &str, choice: Option<(&str, &str)>) -> Result<String, String> {
+    let mut file: DocumentMut = text.parse().map_err(|e: toml_edit::TomlError| e.to_string())?;
+    let list = file.entry("screen").or_insert(Item::ArrayOfTables(ArrayOfTables::new()));
+    let list = list.as_array_of_tables_mut().ok_or("[[screen]] has to be a list of tables")?;
+    list.retain(|table| table.get("name").and_then(Item::as_str) != Some(screen));
+    if let Some((wallpaper, palette)) = choice {
+        let mut table = Table::new();
+        for (key, text) in [("name", screen), ("wallpaper", wallpaper), ("palette", palette)] {
+            table.insert(key, value(text));
+        }
+        list.push(table);
+    }
+    if list.is_empty() {
+        file.remove("screen");
+    }
+    Ok(file.to_string())
+}
+
 pub fn write_first() -> Result<PathBuf, String> {
     let path = file();
     if !path.exists() {
@@ -168,8 +209,17 @@ pub fn write_first() -> Result<PathBuf, String> {
 }
 
 pub fn save(settings: &[(&str, String)]) -> Result<(), String> {
+    rewrite(|text| Ok(change(text, settings)))
+}
+
+pub fn save_screen(screen: &str, choice: Option<(&str, &str)>) -> Result<(), String> {
+    rewrite(|text| change_screen(text, screen, choice))
+}
+
+/* A change that would leave a file with a mistake in it is not written. */
+fn rewrite(next: impl FnOnce(&str) -> Result<String, String>) -> Result<(), String> {
     let path = write_first()?;
-    let text = change(&fs::read_to_string(&path).map_err(|e| e.to_string())?, settings);
+    let text = next(&fs::read_to_string(&path).map_err(|e| e.to_string())?)?;
     Config::parse(&text)?;
     fs::write(&path, text).map_err(|e| e.to_string())
 }
@@ -244,13 +294,33 @@ mod tests {
     }
 
     #[test]
+    fn a_screen_gets_its_own_wallpaper_and_gives_it_back() {
+        let text = "# mine\nwallpaper = \"ink\" # why\n\n[[screen]]\nname = \"DP-1\"\nwallpaper = \"rain\"\n";
+        let two = change_screen(text, "DP \"2\"", Some(("dunes", "namib"))).unwrap();
+        assert!(two.starts_with("# mine\nwallpaper = \"ink\" # why\n"));
+        let config = Config::parse(&two).unwrap();
+        assert_eq!((config.choice("DP \"2\"", 0), config.choice("DP-1", 0)), (("dunes", "namib"), ("rain", "")));
+        let again = change_screen(&two, "DP-1", Some(("pond", ""))).unwrap();
+        assert_eq!(Config::parse(&again).unwrap().screens.len(), 2);
+        let none = change_screen(&change_screen(&again, "DP-1", None).unwrap(), "DP \"2\"", None).unwrap();
+        assert_eq!(Config::parse(&none).unwrap().choice("DP-1", 0).0, "ink");
+        assert!(!none.contains("screen"));
+    }
+
+    #[test]
+    fn the_light_follows_the_clock_unless_an_hour_is_set() {
+        assert_eq!(Config::default().fixed_hour(), None);
+        assert_eq!(Config::parse("hour = \"18:30\"").unwrap().fixed_hour(), Some(18.5));
+    }
+
+    #[test]
     fn a_misspelled_setting_is_an_error() {
         assert!(Config::parse("wallpapr = \"ink\"").unwrap_err().contains("wallpapr"));
     }
 
     #[test]
     fn wrong_times_are_errors() {
-        for wrong in ["sunrise = \"25:00\"", "sunset = \"evening\"", "sunset = \"06:40\""] {
+        for wrong in ["sunrise = \"25:00\"", "hour = \"noon\"", "sunset = \"evening\"", "sunset = \"06:40\""] {
             assert!(Config::parse(wrong).is_err(), "{wrong}");
         }
     }

@@ -190,6 +190,7 @@ impl Screen {
             _ => return,
         };
         let mut moment = Moment::now();
+        moment.hour = config.fixed_hour().unwrap_or(moment.hour);
         if self.mode == Mode::Still {
             moment.seconds = *self.frozen.get_or_insert(moment.seconds);
         }

@@ -6,7 +6,7 @@
 use crate::config::folder;
 use std::{
     fs::{self, File},
-    io::Write,
+    path::Path,
     process::{Command, Stdio},
     time::{Duration, Instant},
 };
@@ -15,36 +15,53 @@ pub struct Running {
     _lock: File,
 }
 
-fn lock_file() -> Result<File, String> {
+fn lock_file(name: &str) -> Result<File, String> {
     fs::create_dir_all(folder()).map_err(|e| e.to_string())?;
-    let path = folder().join("running.lock");
+    let path = folder().join(name);
     File::options().create(true).read(true).append(true).open(path).map_err(|e| e.to_string())
 }
 
+fn is_held(name: &str) -> bool {
+    lock_file(name).is_ok_and(|file| file.try_lock().is_err())
+}
+
+/* Keeps a file locked for as long as the answer lives. None when another copy has it. */
+pub fn hold(name: &str) -> Option<File> {
+    lock_file(name).ok().filter(|file| file.try_lock().is_ok())
+}
+
 pub fn is_running() -> bool {
-    lock_file().is_ok_and(|file| file.try_lock().is_err())
+    is_held("running.lock")
 }
 
 impl Running {
     pub fn begin() -> Result<Self, String> {
-        let lock = lock_file()?;
+        let lock = lock_file("running.lock")?;
         lock.try_lock().map_err(|_| "Slowlight is already running. `slowlight stop` ends it.".to_string())?;
         let _ = fs::remove_file(folder().join("stop"));
         Ok(Self { _lock: lock })
     }
 
     pub fn asked_to_stop() -> bool {
-        let request = folder().join("stop");
-        request.exists() && fs::remove_file(request).is_ok()
+        asked("stop")
     }
+}
+
+/* A request is an empty file with a name. Whoever answers it takes it away. */
+pub fn ask(name: &str) -> Result<(), String> {
+    fs::write(folder().join(name), "").map_err(|e| e.to_string())
+}
+
+pub fn asked(name: &str) -> bool {
+    let request = folder().join(name);
+    request.exists() && fs::remove_file(request).is_ok()
 }
 
 pub fn stop() -> Result<(), String> {
     if !is_running() {
         return Err("Slowlight is not running.".into());
     }
-    let mut request = File::create(folder().join("stop")).map_err(|e| e.to_string())?;
-    request.write_all(b"stop\n").map_err(|e| e.to_string())?;
+    ask("stop")?;
     let begun = Instant::now();
     while is_running() {
         if begun.elapsed() > Duration::from_secs(8) {
@@ -56,11 +73,10 @@ pub fn stop() -> Result<(), String> {
 }
 
 /* Starts `slowlight run` on its own, so that closing the terminal does not end it. */
-pub fn start() -> Result<(), String> {
+pub fn start(program: &Path) -> Result<(), String> {
     if is_running() {
         return Err("Slowlight is already running.".into());
     }
-    let program = std::env::current_exe().map_err(|e| e.to_string())?;
     fs::create_dir_all(folder()).map_err(|e| e.to_string())?;
     let log = File::create(folder().join("last-run.log")).map_err(|e| e.to_string())?;
     let mut command = Command::new(program);
@@ -78,14 +94,15 @@ pub fn start() -> Result<(), String> {
     Ok(())
 }
 
+/* Free of the terminal on macOS and Linux, and without a console window on Windows. */
 #[cfg(unix)]
-fn detach(command: &mut Command) {
+pub fn detach(command: &mut Command) {
     use std::os::unix::process::CommandExt;
     command.process_group(0);
 }
 
 #[cfg(windows)]
-fn detach(command: &mut Command) {
+pub fn detach(command: &mut Command) {
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     command.creation_flags(CREATE_NO_WINDOW);
