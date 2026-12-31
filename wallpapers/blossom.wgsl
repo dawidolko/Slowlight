@@ -33,22 +33,24 @@ night = ["#04141c", "#16404c", "#020a0c", "#a8ccd4", "#3a6a5c", "#205058"]
 
 const PARTS: i32 = 13;
 
-/* Pieces of wood: from, to, and how thick they begin and end. */
-fn part(i: i32) -> array<vec3f, 2> {
-  let wood = array<array<vec3f, 2>, 13>(
-    array<vec3f, 2>(vec3f(-2.60, 0.62, 0.060), vec3f(-1.45, 0.50, 0.046)),
-    array<vec3f, 2>(vec3f(-1.45, 0.50, 0.046), vec3f(-0.62, 0.22, 0.034)),
-    array<vec3f, 2>(vec3f(-0.62, 0.22, 0.034), vec3f(0.10, 0.20, 0.024)),
-    array<vec3f, 2>(vec3f(0.10, 0.20, 0.024), vec3f(0.78, -0.06, 0.015)),
-    array<vec3f, 2>(vec3f(0.78, -0.06, 0.015), vec3f(1.22, -0.05, 0.007)),
-    array<vec3f, 2>(vec3f(-1.45, 0.50, 0.030), vec3f(-0.92, 0.72, 0.018)),
-    array<vec3f, 2>(vec3f(-0.92, 0.72, 0.018), vec3f(-0.30, 0.78, 0.008)),
-    array<vec3f, 2>(vec3f(-0.62, 0.22, 0.020), vec3f(-0.36, -0.12, 0.012)),
-    array<vec3f, 2>(vec3f(-0.36, -0.12, 0.012), vec3f(-0.02, -0.34, 0.006)),
-    array<vec3f, 2>(vec3f(0.10, 0.20, 0.016), vec3f(0.52, 0.46, 0.010)),
-    array<vec3f, 2>(vec3f(0.52, 0.46, 0.010), vec3f(0.98, 0.50, 0.005)),
-    array<vec3f, 2>(vec3f(-1.45, 0.50, 0.024), vec3f(-1.22, 0.08, 0.013)),
-    array<vec3f, 2>(vec3f(-1.22, 0.08, 0.013), vec3f(-0.98, -0.16, 0.005)));
+struct Wood { start: vec3f, end: vec3f }
+
+/* Pieces of wood: where they begin and end, and how thick they are there. */
+fn part(i: i32) -> Wood {
+  let wood = array<Wood, 13>(
+    Wood(vec3f(-2.60, 0.62, 0.060), vec3f(-1.45, 0.50, 0.046)),
+    Wood(vec3f(-1.45, 0.50, 0.046), vec3f(-0.62, 0.22, 0.034)),
+    Wood(vec3f(-0.62, 0.22, 0.034), vec3f(0.10, 0.20, 0.024)),
+    Wood(vec3f(0.10, 0.20, 0.024), vec3f(0.78, -0.06, 0.015)),
+    Wood(vec3f(0.78, -0.06, 0.015), vec3f(1.22, -0.05, 0.007)),
+    Wood(vec3f(-1.45, 0.50, 0.030), vec3f(-0.92, 0.72, 0.018)),
+    Wood(vec3f(-0.92, 0.72, 0.018), vec3f(-0.30, 0.78, 0.008)),
+    Wood(vec3f(-0.62, 0.22, 0.020), vec3f(-0.36, -0.12, 0.012)),
+    Wood(vec3f(-0.36, -0.12, 0.012), vec3f(-0.02, -0.34, 0.006)),
+    Wood(vec3f(0.10, 0.20, 0.016), vec3f(0.52, 0.46, 0.010)),
+    Wood(vec3f(0.52, 0.46, 0.010), vec3f(0.98, 0.50, 0.005)),
+    Wood(vec3f(-1.45, 0.50, 0.024), vec3f(-1.22, 0.08, 0.013)),
+    Wood(vec3f(-1.22, 0.08, 0.013), vec3f(-0.98, -0.16, 0.005)));
   return wood[i];
 }
 
@@ -58,10 +60,10 @@ fn tree(p: vec2f) -> vec3f {
   let q = p + 0.030 * vec2f(noise(p * 2.3), noise(p * 2.3 + 8.0)) + 0.008 * vec2f(noise(p * 11.0), noise(p * 11.0 + 5.0));
   for (var i = 0; i < PARTS; i++) {
     let s = part(i);
-    let ab = s[1].xy - s[0].xy;
-    let h = saturate1(dot(q - s[0].xy, ab) / dot(ab, ab));
-    let off = q - s[0].xy - ab * h;
-    let thick = mix(s[0].z, s[1].z, h);
+    let ab = s.end.xy - s.start.xy;
+    let h = saturate1(dot(q - s.start.xy, ab) / dot(ab, ab));
+    let off = q - s.start.xy - ab * h;
+    let thick = mix(s.start.z, s.end.z, h);
     let d = length(off) - thick;
     if (d < best.x) { best = vec3f(d, dot(off, normalize(vec2f(-ab.y, ab.x))) / thick, f32(i) + h); }
   }

@@ -103,7 +103,7 @@ fn paint(p: vec2f, uv: vec2f) -> vec3f {
   let e = pixel();
   /* The kinds of glass must not be blended, so the baked layer is read at the middle of a texel. */
   let size = vec2f(textureDimensions(bake_texture));
-  let b = textureLoad(bake_texture, vec2i(clamp(uv, vec2f(0.0), vec2f(0.9999)) * size), 0);
+  let b = baked((floor(uv * size) + 0.5) / size);
   let kind = i32(b.x + 0.5);
   var glass = tone(1) * 1.05;
   if (kind == 0) { glass = tone(0); }
