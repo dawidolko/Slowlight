@@ -9,6 +9,7 @@ Five more wallpapers.
 - Lanterns: paper lanterns drifting down a river, lit when the evening comes.
 - Downtown: city blocks from above with calm traffic. The cars are half a block apart, so nobody ever has to stop.
 - Raked: a dry garden of combed gravel, where the low sun draws every line.
+- On a phone the two round buttons have their place in a bar beside "Use this wallpaper", so they no longer lie on the page.
 
 ## 0.3.0 (2026-12-31)
 
