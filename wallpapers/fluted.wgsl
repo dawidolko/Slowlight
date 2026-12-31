@@ -55,7 +55,7 @@ fn behind(p: vec2f) -> vec3f {
   let down = saturate1((line - p.y) / (line + 1.0));
   var ground = mix(tone(2), tone(3), smoothstep(0.0, 1.0, down));
   let glow = exp(-pow((p.x - place.x) * mix(1.6, 1.0, down), 2.0)) * exp(-down * 1.7);
-  ground = mix(ground, mix(tone(4), tone(1), 0.65 * night()), 0.50 * glow * (0.35 + 0.65 * abs(sun_y())) * mix(1.0, 0.5, night()));
+  ground = mix(ground, mix(tone(4), mix(tone(1), tone(5), 0.45), 0.92 * night()), 0.50 * glow * (0.35 + 0.65 * abs(sun_y())) * mix(1.0, 0.5, night()));
   ground = mix(ground, tone(5), 0.26 * exp(-pow((p.x + drift.x) * 1.2, 2.0)) * (1.0 - down * 0.5));
   return mix(ground, sky, smoothstep(-0.012, 0.012, p.y - line));
 }
@@ -73,7 +73,7 @@ fn paint(p: vec2f, uv: vec2f) -> vec3f {
   let edge = smoothstep(0.80, 1.0, abs(u));
   let light = sun_x() * 0.8;
   colour *= 1.0 - 0.17 * edge;
-  colour = mix(colour, tone(4), 0.13 * exp(-pow((u - light * 0.62) * 5.0, 2.0)) * mix(1.0, 0.45, night()));
+  colour = mix(colour, mix(tone(4), tone(5), 0.65 * night()), 0.13 * exp(-pow((u - light * 0.62) * 5.0, 2.0)) * mix(1.0, 0.45, night()));
   colour = mix(colour, tone(1), 0.10 * smoothstep(0.90, 0.985, abs(u)) * step(0.0, u * light + 0.02));
   return colour * (1.0 + 0.012 * noise(p * vec2f(3.0, 40.0)));
 }

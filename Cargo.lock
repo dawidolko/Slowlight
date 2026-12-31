@@ -1650,7 +1650,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -1679,7 +1679,7 @@ dependencies = [
 
 [[package]]
 name = "slowlight-scenes"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "naga",
  "serde",

@@ -595,7 +595,7 @@ export const wallpapers = {
       day: 'The sun climbs over the peaks and changes the side that is lit. At sunset the clouds turn pink, and at night the moon and the stars stay.',
       how: [
         'The edge of every bank is made of rounded bumps with sharp creases between them, and it changes as it moves.',
-        'A pixel high above a bank skips it, and the peaks are drawn once a minute, because rock does not hurry.',
+        'The banks are drawn from the front to the back, and most pixels are full after one or two. The peaks are drawn once a minute, because rock does not hurry.',
       ],
     },
     pl: {
@@ -608,7 +608,7 @@ export const wallpapers = {
       day: 'Słońce wznosi się nad szczytami i zmienia oświetloną stronę. O zachodzie chmury różowieją, a w nocy zostają księżyc i gwiazdy.',
       how: [
         'Krawędź każdej ławicy składa się z okrągłych kłębów z ostrymi zagłębieniami i zmienia się w ruchu.',
-        'Piksel wysoko nad ławicą ją pomija, a szczyty rysują się raz na minutę, bo skała się nie spieszy.',
+        'Ławice rysują się od przodu do tyłu i większość pikseli jest pełna po jednej lub dwóch. Szczyty rysują się raz na minutę, bo skała się nie spieszy.',
       ],
     },
   },

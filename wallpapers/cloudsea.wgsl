@@ -72,52 +72,59 @@ fn sky(p: vec2f) -> vec3f {
   return mix(colour, tone(4), disc);
 }
 
-/* A billowed line: rounded bumps upwards and sharp creases between them. */
-fn billow(x: f32, y: f32) -> f32 {
-  let a = abs(noise(vec2f(x, y)));
-  let b = abs(noise(vec2f(x * 2.3 + 7.0, y * 2.1 + 3.0)));
-  let c = abs(noise(vec2f(x * 5.1 + 2.0, y * 4.6 + 9.0)));
-  let d = abs(noise(vec2f(x * 11.0 + 5.0, y * 9.4 + 1.0)));
-  return min(1.75 * (0.46 * a + 0.30 * b + 0.16 * c + 0.08 * d), 1.0);
+/* Round bumps with creases between them, the same size across and up, so nothing looks combed. */
+fn billow(q: vec2f, t: f32) -> f32 {
+  let a = abs(noise(q + vec2f(0.0, t)));
+  let b = abs(noise(q * 2.1 + vec2f(7.0 + t, 3.0)));
+  let c = abs(noise(q * 4.3 + vec2f(2.0, 9.0 - t)));
+  return min(1.9 * (0.58 * a + 0.29 * b + 0.13 * c), 1.0);
 }
 
 fn paint(p: vec2f, uv: vec2f) -> vec3f {
   let t = seconds();
-  var colour = sky(p);
-  let rock = baked(uv);
   let sun_ = sun_at();
-  for (var i = 0; i < BANKS; i++) {
+  let toward = exp(-abs(p.x - sun_.x) * 0.85);
+  let high_sun = vec2f(clamp((sun_.x - p.x) * 0.8, -0.8, 0.8), 0.75) * 0.17;
+  var colour = vec3f(0.0);
+  var clear = 1.0;
+  /* From the front to the back: most pixels are full after one or two banks. */
+  for (var i = BANKS - 1; i >= 0; i--) {
     let k = f32(i) / f32(BANKS - 1);
-    if (i == 3 && rock.x > 0.0) {
+    let depth = pow(k, 1.55);
+    let level = mix(LINE + 0.015, -1.10, depth);
+    let tall = mix(0.035, 0.44, depth);
+    if (p.y < level + tall * 1.25) {
+      let size = mix(7.5, 1.45, pow(k, 0.7));
+      let roll = t * mix(0.0035, 0.011, k) * size * 0.45;
+      let q = vec2f(p.x * size + k * 31.0 - roll, (p.y - level) * size + k * 17.0);
+      let swell = noise(vec2f(q.x * 0.28 + 5.0, k * 5.0 + t * 0.006));
+      let puff = billow(q, t * 0.010);
+      let inside = 0.50 * swell + 1.10 * puff - 0.40 - (p.y - level) / tall;
+      let blur = mix(0.16, 0.085, k);
+      let cover = smoothstep(-blur, blur, inside);
+      if (cover > 0.0) {
+        let relief = puff - billow(q + high_sun, t * 0.010);
+        let deep = max(inside, 0.0);
+        var light = 0.05 + 0.62 * exp(-deep * 1.1) + 0.85 * relief + 0.16 * puff;
+        light = saturate1(light + 0.18 * toward * exp(-deep * 3.0));
+        var bank = mix(tone(3), tone(2), light);
+        bank = mix(bank, tone(4), 0.26 * toward * light * light * mix(1.0, 0.5, night()));
+        bank = mix(bank, tone(1), (1.0 - k) * 0.42);
+        colour += clear * cover * bank;
+        clear *= 1.0 - cover;
+      }
+    }
+    if (clear < 0.004) { return colour / (1.0 - clear); }
+    if (i == 3) {
+      let rock = baked(uv);
       let side = saturate1(0.5 + rock.y * sign(sun_x() + 0.001) * -0.60 * smoothstep(0.0, 0.3, abs(sun_x())) + 0.10 * rock.y);
       let stone = tone(5) * (0.35 + 1.05 * side);
       let white = mix(tone(3), tone(2), side) * mix(0.96, 0.62, night());
       var hill = mix(stone, white, rock.z);
       hill = mix(hill, tone(1), 0.14 + 0.30 * smoothstep(0.10, 0.55, rock.w));
-      colour = mix(colour, hill, rock.x);
+      colour += clear * rock.x * hill;
+      clear *= 1.0 - rock.x;
     }
-    let depth = pow(k, 1.55);
-    let level = mix(LINE + 0.015, -1.10, depth);
-    let size = mix(7.5, 1.35, pow(k, 0.7));
-    let roll = t * mix(0.0035, 0.011, k) * size * 0.45;
-    let tall = mix(0.035, 0.42, depth);
-    /* Below its own edge a bank is one tone, so a pixel far under it needs no more work. */
-    if (p.y > level + tall) { continue; }
-    let swell = noise(vec2f(p.x * size * 0.28 + k * 11.0 - roll * 0.3, k * 5.0 + t * 0.006));
-    let puff = billow(p.x * size + k * 31.0 - roll, k * 17.0 + p.y * size * 0.55 + t * 0.012);
-    let edge = level + tall * (0.42 * swell + 0.95 * puff - 0.42);
-    let inside = edge - p.y;
-    let blur = mix(0.004, 0.016, k) * (1.4 - puff);
-    let cover = smoothstep(-blur, blur, inside);
-    if (cover <= 0.0) { continue; }
-    let toward = exp(-abs(p.x - sun_.x) * 0.85);
-    let crease = smoothstep(0.08, 0.72, puff);
-    var light = exp(-max(inside, 0.0) / (tall * 0.62)) * (0.22 + 0.90 * crease);
-    light = saturate1(light + 0.20 * toward * exp(-max(inside, 0.0) / (tall * 0.25)));
-    var bank = mix(tone(3), tone(2), light);
-    bank = mix(bank, tone(4), 0.26 * toward * light * light * mix(1.0, 0.5, night()));
-    bank = mix(bank, tone(1), (1.0 - k) * 0.42);
-    colour = mix(colour, bank, cover);
   }
-  return colour;
+  return colour + clear * sky(p);
 }

@@ -77,7 +77,7 @@ async function behind(page, name) {
 
 if (!only)
   for (const width of [390, 1440, 1920])
-    for (const path of ['/?scene=ink&palette=sumi&hour=12', '/?scene=contours&hour=12', '/wallpapers/contours/?hour=12', '/wallpapers/papercut/?palette=paper-white&hour=12', '/?scene=pleat&palette=porcelain&hour=12', '/wallpapers/windowlight/?palette=plaster&hour=12']) {
+    for (const path of ['/?scene=ink&palette=sumi&hour=12', '/?scene=contours&hour=12', '/wallpapers/contours/?hour=12', '/wallpapers/papercut/?palette=paper-white&hour=12', '/?scene=pleat&palette=porcelain&hour=12', '/wallpapers/windowlight/?palette=plaster&hour=12', '/?scene=hearth&hour=12', '/wallpapers/fluted/?palette=smoke&hour=12', '/wallpapers/cloudsea/?hour=12']) {
       const { context, page } = await open({ ...small, viewport: { width, height: 900 } }, path)
       await behind(page, `${path} ${width}`)
       if (folder && width !== 1920) {
