@@ -19,12 +19,12 @@ const list = {
 ---
 
 <Page lang={lang} path="wallpapers/" title={t.gallery.title} description={t.gallery.description} data={[breadcrumbs(crumbs), list]}>
-  <div class="block first-block">
+  <div class="inner-head">
     <Crumbs lang={lang} items={crumbs} />
-    <div class="block-head">
-      <h1>{t.gallery.heading}</h1>
-      <p>{t.gallery.lead}</p>
-    </div>
+    <h1>{t.gallery.heading}</h1>
+    <p>{t.gallery.lead}</p>
+  </div>
+  <div class="block">
     <Gallery lang={lang} level="h2" filters />
   </div>
 </Page>

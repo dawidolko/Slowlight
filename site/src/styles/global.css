@@ -225,19 +225,7 @@ fieldset {
 
 .heart {
   flex: none;
-  fill: light-dark(#d6336c, #ff8fb3);
-}
-
-.icon.github {
-  fill: currentcolor;
-}
-
-:is(.cup, .download) {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: light-dark(#d6336c, #ff8fb3);
 }
 
 .support-button {
@@ -334,7 +322,7 @@ fieldset {
   margin: 0 0 0.6rem;
 }
 
-/* The footer. The two round buttons float over its lower left corner, so the last row leaves them room. */
+/* The footer. The two round buttons float over its lower left corner: in the margin on a desktop, beside the last row on a phone. */
 
 .bottom {
   margin-top: 4rem;
@@ -344,7 +332,12 @@ fieldset {
 
 .bottom-grid {
   display: grid;
-  gap: 2.25rem 4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+
+.bottom-about {
+  grid-column: 1 / -1;
 }
 
 .bottom p {
@@ -392,9 +385,8 @@ fieldset {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1.75rem;
-  min-height: 7rem;
   margin-top: 2rem;
-  padding: 1rem 0 0 calc(5.25rem - min(var(--edge), 5.25rem));
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
@@ -1018,7 +1010,7 @@ img[data-first] {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border: 10px solid #17141a;
+  border: 10px solid light-dark(#17141a, #4a4550);
   border-radius: 10px;
   background: #17141a;
 }
@@ -1064,8 +1056,18 @@ img[data-first] {
 
 /* Sections */
 
+.band {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--wash);
+}
+
 .block {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--edge) 0;
+}
+
+.inner-head + .block {
+  padding-top: 0;
 }
 
 .first-block {
@@ -1385,7 +1387,6 @@ figcaption {
 /* Guides */
 
 .inner,
-.inner-head,
 .inner-wide {
   max-width: 120rem;
   margin-inline: auto;
@@ -1393,7 +1394,15 @@ figcaption {
 }
 
 .inner-head {
-  padding-block: 1.25rem 2rem;
+  margin-bottom: 2.75rem;
+  padding: 1rem max(var(--edge), calc(50% - 60rem + var(--edge))) 2.25rem;
+  background: var(--wash);
+}
+
+.inner-head p {
+  max-width: 46rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.15rem;
 }
 
 .inner {
@@ -1410,11 +1419,25 @@ figcaption {
 
 .places li a {
   display: block;
-  padding: 0.5rem 0;
+  padding: 0.45rem 0 0.45rem 0.9rem;
+  border-left: 3px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.places li a:hover {
+  border-color: var(--soft);
+  text-decoration: underline;
+}
+
+.places li [aria-current] {
+  border-color: var(--violet);
+  background: var(--wash);
+  font-weight: 600;
 }
 
 .places-name {
-  margin: 0;
+  margin: 0 0 0.5rem;
   font-weight: 600;
 }
 
@@ -1480,6 +1503,12 @@ figcaption {
   display: grid;
   gap: 2.25rem;
   align-content: start;
+}
+
+.help section {
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-radius: 8px;
+  background: var(--wash);
 }
 
 .help section h2 {
@@ -1676,10 +1705,6 @@ td {
     padding-left: calc(5rem - var(--edge));
   }
 
-  .bottom .bottom-last p {
-    flex: none;
-  }
-
   body:has(.show-scene) :is(.a11yp, .supb) {
     translate: 0 -4.6rem;
   }
@@ -1722,7 +1747,12 @@ td {
   }
 }
 
+/* The margin holds the two round buttons, so they never lie on the page. */
 @media (min-width: 52.01rem) {
+  :root {
+    --edge: clamp(5rem, 5.5vw, 7rem);
+  }
+
   .top nav {
     display: flex;
   }
@@ -1738,17 +1768,13 @@ td {
 }
 
 @media (min-width: 40rem) {
+  .bottom-grid {
+    gap: 2.25rem 4rem;
+  }
+
   .gallery,
   .palettes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bottom-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bottom-about {
-    grid-column: 1 / -1;
   }
 
   .help {

@@ -39,6 +39,7 @@ if (questions)
   <div class="inner-head">
     <Crumbs lang={lang} items={crumbs} />
     <h1>{about.heading}</h1>
+    <p>{about.description}</p>
   </div>
   {guide === 'write-your-own' && <div class="inner-wide"><Editor lang={lang} /></div>}
   <div class:list={['inner', guide === 'compare' && 'two']}>
@@ -51,7 +52,7 @@ if (questions)
         </search>
       )}
       <p class="places-name">{t.page}</p>
-      <ul>{places.map(({ slug, label }) => <li><a href={`#${slug}`}>{label}</a></li>)}</ul>
+      <ul>{places.map(({ slug, label }, i) => <li><a href={`#${slug}`} aria-current={i ? undefined : 'location'}>{label}</a></li>)}</ul>
     </nav>
     <article class="prose">
       {questions ? groups.map(({ label, slug, list }) => (
@@ -66,6 +67,9 @@ if (questions)
     {guide !== 'compare' && <Aside lang={lang} guide={guide} />}
   </div>
 </Page>
+<script>
+  import '../../scripts/places.js'
+</script>
 {questions && (
   <script>
     import '../../scripts/faq.js'

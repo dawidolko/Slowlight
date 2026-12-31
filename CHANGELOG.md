@@ -13,6 +13,7 @@ Five more wallpapers, and a website that can be installed.
 - An accessibility panel for the size of the text, contrast and motion, and a page that says what works and what does not yet.
 - Support in the header, the footer and beside the panel: GitHub Sponsors or Buy Coffee.
 - A larger footer with all pages and the links of the project.
+- Guides have a clear head, and the list beside them marks the part you are reading.
 
 ## 0.2.0 (2026-12-31)
 
