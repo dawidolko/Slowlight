@@ -165,11 +165,11 @@ if (!only) {
 
 if (folder) {
   mkdirSync(folder, { recursive: true })
-  const pictures = only ? paths : ['/', '/pl/', '/wallpapers/', '/wallpapers/rain/', '/install/', '/how-it-stays-light/', '/write-your-own/', '/faq/', '/compare/', '/settings/', '/accessibility/']
+  const pictures = only ? paths : ['/', '/?hour=18.7', '/pl/', '/wallpapers/', '/wallpapers/rain/', '/install/', '/how-it-stays-light/', '/write-your-own/', '/faq/', '/compare/', '/settings/', '/accessibility/']
   for (const path of pictures)
     for (const [width, colorScheme] of [[1440, 'light'], [1440, 'dark'], [1920, 'light'], [768, 'light'], [390, 'light'], [390, 'dark']]) {
       const { context, page } = await open({ colorScheme, viewport: { width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 } }, path)
-      const name = join(folder, `${path.replaceAll('/', ' ').trim().replaceAll(' ', '-') || 'home'}-${width}${colorScheme === 'dark' ? '-dark' : ''}`)
+      const name = join(folder, `${path === '/?hour=18.7' ? 'evening' : path.replaceAll('/', ' ').trim().replaceAll(' ', '-') || 'home'}-${width}${colorScheme === 'dark' ? '-dark' : ''}`)
       await page.waitForSelector('[data-stage] canvas.shown', { state: 'attached', timeout: 8000 }).catch(() => {})
       await page.waitForTimeout(700)
       await page.screenshot({ path: `${name}.png` })
