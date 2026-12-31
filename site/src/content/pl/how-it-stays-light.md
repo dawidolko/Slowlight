@@ -40,9 +40,9 @@ Laptop z dwiema kartami używa tej, która bierze mniej prądu. Program trzyma k
 
 Galeria i ikona to osobne programy. Tapeta nic o nich nie wie i kosztuje tyle samo z nimi i bez nich. Okno raz na sekundę sprawdza, czy coś się zmieniło, i tylko wtedy rysuje się od nowa. Gdy je zamkniesz, cała jego pamięć wraca do systemu.
 
-Tyle zużywały na maszynach testowych CI, które rysują programowo albo na wirtualnej karcie graficznej:
+Tabela pokazuje pamięć otwartego okna, pamięć ikony i czas procesora, który nietknięte okno zużyło w 30 sekund. Maszyny testowe CI rysują programowo albo na wirtualnej karcie graficznej.
 
-| System | Pamięć otwartego okna | Pamięć ikony | Czas procesora nietkniętego okna w 30 sekund |
+| System | Okno | Ikona | Procesor |
 | --- | --- | --- | --- |
 | macOS 26, Apple silicon | 98 MB | 68 MB | 0,01 s |
 | Windows Server 2025 | 71 MB | 13 MB | 0,03 s |

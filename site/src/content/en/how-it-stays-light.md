@@ -40,9 +40,9 @@ A laptop with two graphics cards uses the one that draws less power. The program
 
 The gallery and the icon are programs of their own. The wallpaper does not know them and costs the same with or without them. The window looks once a second whether something has changed, and draws itself again only then. When you close it, all its memory goes back to the system.
 
-What they used on the test machines of CI, which draw in software or on a virtual graphics card:
+The table shows the memory of the open window, the memory of the icon, and the processor time that the untouched window used in 30 seconds. The test machines of CI draw in software or on a virtual graphics card.
 
-| System | Memory of the open window | Memory of the icon | Processor time of the untouched window in 30 seconds |
+| System | Window | Icon | Processor |
 | --- | --- | --- | --- |
 | macOS 26, Apple silicon | 98 MB | 68 MB | 0.01 s |
 | Windows Server 2025 | 71 MB | 13 MB | 0.03 s |

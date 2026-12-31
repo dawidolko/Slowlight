@@ -990,6 +990,10 @@ img[data-first] {
 
 /* The window of the program */
 
+.window h2 {
+  margin-bottom: 0.9rem;
+}
+
 .window .actions {
   display: flex;
   flex-wrap: wrap;
