@@ -23,6 +23,8 @@ Strona powstaje zgodnie z WCAG 2.2 na poziomie AA. Automat (axe-core) czyta każ
 
 ## Większy tekst i inne kolory
 
+Przycisk z księżycem albo słońcem w nagłówku przełącza jasny i ciemny motyw. Dopóki go nie użyjesz, strona idzie za ustawieniem systemu.
+
 Okrągły przycisk w lewym dolnym rogu otwiera panel dostępności. Zmienia rozmiar tekstu, kontrast i czcionkę oraz podkreśla linki. Wybór zostaje na tym urządzeniu. Panel to wygoda, strony mają działać bez niego.
 
 Podstrony mieszczą się na ekranie o szerokości 320 pikseli bez przewijania na boki.

@@ -23,6 +23,8 @@ No wallpaper flashes. The beam of Beacon and the lights of Rain move slowly on p
 
 ## Larger text and other colours
 
+The button with a moon or a sun in the header switches between the light and the dark theme. Until you use it, the website follows your system.
+
 The round button at the bottom left opens the accessibility panel. It changes the size of the text, the contrast and the font, and underlines links. Your choice stays on this device. The panel is a convenience; the pages have to work without it.
 
 Pages fit a screen that is 320 pixels wide without scrolling sideways.

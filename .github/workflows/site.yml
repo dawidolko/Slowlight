@@ -89,6 +89,10 @@ jobs:
         if: always()
         run: node tests/day.browser.mjs day
         working-directory: site
+      - name: Light and dark, as the visitor chooses
+        if: always()
+        run: node tests/theme.browser.mjs look/theme
+        working-directory: site
       - name: Accessible, narrow enough, no errors
         if: always()
         run: node tests/audit.browser.mjs look

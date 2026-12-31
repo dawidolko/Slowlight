@@ -15,6 +15,14 @@
   --edge: clamp(1rem, 4vw, 4rem);
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 *,
 ::before,
 ::after {
@@ -221,6 +229,13 @@ fieldset {
   fill: var(--violet);
 }
 
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-left: auto;
+}
+
 /* Support: the button in the header, its panel, and the two ways to do it */
 
 .heart {
@@ -233,7 +248,6 @@ fieldset {
   align-items: center;
   gap: 0.45rem;
   min-height: 2.5rem;
-  margin-left: auto;
   padding: 0 0.9rem;
   border: 1px solid var(--soft);
   border-radius: 6px;
@@ -256,6 +270,36 @@ fieldset {
   border-radius: 8px;
   background: var(--page);
   color: var(--ink);
+}
+
+/* The theme. Without a script the system decides and there is no button. */
+
+.theme-button {
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: -0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+[data-theme] .theme-button {
+  display: grid;
+}
+
+.theme-button:hover {
+  background: var(--wash);
+  color: var(--violet);
+}
+
+[data-theme='light'] .sun,
+[data-theme='dark'] .moon,
+.top .menu-language {
+  display: none;
 }
 
 .ways {
@@ -320,6 +364,10 @@ fieldset {
   align-items: center;
   gap: 0.45rem;
   margin: 0 0 0.6rem;
+}
+
+.supb .supb__text small {
+  opacity: 1;
 }
 
 /* The footer. The two round buttons float over its lower left corner: in the margin on a desktop, beside the last row on a phone. */
@@ -1692,6 +1740,19 @@ td {
 }
 
 @media (max-width: 52rem) {
+  .top,
+  .tools {
+    column-gap: 1rem;
+  }
+
+  .tools {
+    margin-left: 0;
+  }
+
+  .theme-button {
+    margin-inline: -0.25rem;
+  }
+
   .menu-button {
     display: inline-block;
     min-width: 2.75rem;
@@ -1837,6 +1898,23 @@ td {
   }
 }
 
+@media (max-width: 26rem) {
+  .top,
+  .tools {
+    column-gap: 0.7rem;
+  }
+}
+
+@media (max-width: 22.49rem) {
+  .top .language {
+    display: none;
+  }
+
+  .top .menu-language {
+    display: inline-flex;
+  }
+}
+
 /* The margin holds the two round buttons, so they never lie on the page. */
 @media (min-width: 52.01rem) {
   :root {
@@ -1854,6 +1932,17 @@ td {
 
   .show-scene .scene::after {
     mask-image: linear-gradient(to top, #000 55%, #0000);
+  }
+}
+
+@media (min-width: 52.01rem) and (max-width: 80rem) {
+  .top,
+  .tools {
+    column-gap: 1.25rem;
+  }
+
+  .top nav {
+    column-gap: 1.1rem;
   }
 }
 

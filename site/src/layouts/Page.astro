@@ -1,8 +1,9 @@
 ---
 /*
- * Head, header and footer of every page. The policy allows no inline script or
- * style. The accessibility panel, the support button and the installable app are
- * the shared parts of the family; their files are copies and stay in public/.
+ * Head, header and footer of every page. The policy allows no inline style and
+ * only the two inline scripts of data/early.js. The accessibility panel, the
+ * support button and the installable app are the shared parts of the family;
+ * their files are copies and stay in public/.
  */
 import head from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url'
 import text from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url'
@@ -10,7 +11,7 @@ import '../styles/fonts.css'
 import '../styles/global.css'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
-import { allowed } from '../data/early.js'
+import { allowed, theme } from '../data/early.js'
 import { site } from '../data/site.js'
 import { root, ui } from '../data/ui.js'
 
@@ -55,6 +56,7 @@ const policy =
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151316" media="(prefers-color-scheme: dark)" />
+    {!bare && <script is:inline set:html={theme} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href={lang === 'pl' ? '/manifest-pl.webmanifest' : '/manifest.webmanifest'} />

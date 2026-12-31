@@ -27,7 +27,7 @@ A day in four seconds, for Dunes, Papercut, Aurora and Tideline. On your desktop
 - **Several screens**: each one starts and stops by itself
 - **Stills and exports**: a picture of any size, a timed set for GNOME, a folder for Lively, Plash or a browser
 - **Your own wallpaper is one file**: the desktop changes each time you save it
-- **A website that shows the real thing**: the same shaders live, a slider for the hour, filters, favourites and an editor, in English and Polish, installable on a phone or a computer
+- **A website that shows the real thing**: the same shaders live, a slider for the hour, filters, favourites and an editor, in a light and a dark theme, in English and Polish, installable on a phone or a computer
 - **Nothing in the background but the picture**: no network code in the program, your own desktop picture is never changed
 
 ## Screenshots
@@ -260,7 +260,7 @@ npm run dev                                          # http://localhost:4321
 
 ## Accessibility
 
-The website is made for WCAG 2.2 AA: everything works from the keyboard, each motion has a pause, and with reduced motion you see stills. axe-core reads every page in both themes in CI. The shared accessibility panel adjusts text size, contrast and motion; it does not make a site WCAG compliant and this one does not claim it does. On the desktop, `--still` or `still = true` leaves only the light of the hour. The statement is at [/accessibility/](https://slowlight.dawidolko.pl/accessibility/).
+The website is made for WCAG 2.2 AA: everything works from the keyboard, each motion has a pause, and with reduced motion you see stills. The switch in the header changes between the light and the dark theme; until you use it, the site follows your system. axe-core reads every page in both themes in CI. The shared accessibility panel adjusts text size, contrast and motion; it does not make a site WCAG compliant and this one does not claim it does. On the desktop, `--still` or `still = true` leaves only the light of the hour. The statement is at [/accessibility/](https://slowlight.dawidolko.pl/accessibility/).
 
 ## Project Structure
 
