@@ -192,6 +192,7 @@ export const ui = {
       scale: 'Drawn size',
       gpu: 'Graphics card per frame',
       cpu: 'Processor per frame',
+      missing: 'Newer than this run and not measured yet:',
     },
     support: {
       label: 'Support',
@@ -404,6 +405,7 @@ export const ui = {
       scale: 'Rysowany rozmiar',
       gpu: 'Karta graficzna na klatkę',
       cpu: 'Procesor na klatkę',
+      missing: 'Nowsze niż ten pomiar i jeszcze niezmierzone:',
     },
     support: {
       label: 'Wesprzyj',

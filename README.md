@@ -97,6 +97,8 @@ Each one has at least three palettes, and each palette has a day, a dusk and a n
 | Polaris | 12 | 75% | 10.70 ms | 0.65 ms |
 
 Measured on 31 December 2026 with `slowlight measure --size 2560x1440 --hour 13 --for 10` on an Apple M3 Pro (macOS 26.6.2, on mains power, other programs running). The first half of each run is left out. A card with so little to do runs at a low clock, which makes each frame longer, not more expensive. The whole run of 200 seconds used 7.1 seconds of processor time.
+
+Viaduct, Mobile, Lanterns, Downtown and Raked came after this run and are not measured yet.
 <!-- measured:end -->
 
 Measure your own computer with `slowlight measure`. The long version is in [How it stays light](https://slowlight.dawidolko.pl/how-it-stays-light/).

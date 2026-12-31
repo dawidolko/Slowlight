@@ -2,13 +2,14 @@
 /* The table of real measurements. It is empty, and not shown, until there are some. */
 import measured from '../data/measured.json'
 import { ui } from '../data/ui.js'
-import { name } from '../data/wallpapers.js'
+import { name, order } from '../data/wallpapers.js'
 
 const { lang } = Astro.props
 const t = ui[lang].measured
 const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const date = (day) => new Intl.DateTimeFormat(lang === 'pl' ? 'pl' : 'en-GB', { dateStyle: 'long' }).format(new Date(day))
 const caption = (run) => Object.entries({ ...run, date: date(run.date) }).reduce((text, [key, value]) => text.replace(`{${key}}`, value), t.caption)
+const missing = measured.length ? order.filter((id) => measured.every(({ rows }) => rows.every(([row]) => row !== id))) : []
 ---
 
 {measured.map((run) => (
@@ -24,3 +25,4 @@ const caption = (run) => Object.entries({ ...run, date: date(run.date) }).reduce
     </table>
   </div>
 ))}
+{missing.length > 0 && <p class="note">{t.missing} {missing.map(name).join(', ')}.</p>}
